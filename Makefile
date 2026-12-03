@@ -134,7 +134,7 @@ reproduce-paper:
 	$(MAKE) manuscript-check
 
 quality:
-	$(PYTHON) -m ruff check --ignore E501 $(LINT_PATHS)
+	$(PYTHON) -m ruff check $(LINT_PATHS)
 	$(PYTHON) -m ruff format --check $(FORMAT_PATHS)
 
 check:
