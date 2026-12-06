@@ -24,6 +24,9 @@ public:
 
     virtual std::pair<std::vector<double>, std::vector<double>> to_bins() const = 0;
 
+    // Discrete candidate radii and their probabilities for RSA reporting.
+    virtual std::pair<std::vector<double>, std::vector<double>> proposal_bins() const;
+
 protected:
     double apply_binning(double value) const;
 

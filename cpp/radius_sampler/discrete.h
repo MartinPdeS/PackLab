@@ -13,6 +13,8 @@ public:
 
     std::pair<std::vector<double>, std::vector<double>> to_bins() const override;
 
+    std::pair<std::vector<double>, std::vector<double>> proposal_bins() const override;
+
 private:
     std::vector<double> radii;
     std::vector<double> cumulative_probability;

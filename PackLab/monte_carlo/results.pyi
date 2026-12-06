@@ -1,5 +1,18 @@
 from pathlib import Path
 from typing import Any
+import numpy as np
+from TypedUnit.units import Length
+
+class PackingComposition:
+    class_indices: np.ndarray
+    mean_radii: Length
+    counts: np.ndarray
+    number_fractions: np.ndarray
+    solid_volume_shares: np.ndarray
+    volume_fractions: np.ndarray
+    requested_number_fractions: np.ndarray | None
+    requested_solid_volume_shares: np.ndarray | None
+    requested_volume_fractions: np.ndarray | None
 
 class PackingResult:
     binding: Any
@@ -12,6 +25,14 @@ class PackingResult:
     domain: Any
     partial_volume_fractions: Any
     partial_volumes: Any
+    @property
+    def composition(self) -> PackingComposition: ...
+    @property
+    def achieved_volume_fraction(self) -> float: ...
+    @property
+    def stop_reason(self) -> str | None: ...
+    @property
+    def target_reached(self) -> bool | None: ...
     def __init__(
         self, binding: Any, source: str | None = ..., run_metadata: dict[str, Any] | None = ...
     ) -> None: ...

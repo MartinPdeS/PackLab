@@ -8,6 +8,10 @@ from PackLab.analytical import PercusYevickResult
 from PackLab.monte_carlo import EmpiricalStructure
 
 
+class _ScatteringRangeError(ValueError):
+    """Report a correlation grid that cannot cover the sampled momentum transfer."""
+
+
 @dataclass(slots=True)
 class ScatteringData:
     """Far-field scattering data for a single particle diameter.
@@ -60,6 +64,40 @@ class AngularScatteringResult:
     azimuth_angles: Angle
     differential_scattering_coefficient: Any
 
+    def _integrate_azimuth(self) -> Any:
+        """Integrate over the available azimuth angles in radians."""
+        azimuth = self.azimuth_angles.to("radian").magnitude
+        differential = self.differential_scattering_coefficient
+        values = np.trapezoid(differential.magnitude, x=azimuth, axis=1)
+        return values * differential.units
+
+    def azimuth_average(self) -> Any:
+        """Average the differential scattering coefficient at each polar angle.
+
+        Returns
+        -------
+        pint.Quantity, shape (n_polar,)
+            Mean over the sampled azimuth interval, in inverse length per steradian.
+        """
+        azimuth = self.azimuth_angles.to("radian").magnitude
+        return self._integrate_azimuth() / (azimuth[-1] - azimuth[0])
+
+    def integrate_solid_angle(self) -> Any:
+        """Integrate the differential scattering coefficient over the sampled solid angle.
+
+        The polar integral uses the solid-angle weight ``sin(polar_angle)``.
+        A partial polar grid gives the coefficient for that angular interval.
+
+        Returns
+        -------
+        pint.Quantity
+            Integrated scattering coefficient in inverse meters.
+        """
+        polar = self.polar_angles.to("radian").magnitude
+        azimuth_integral = self._integrate_azimuth()
+        total = np.trapezoid(azimuth_integral.magnitude * np.sin(polar), x=polar)
+        return (total * azimuth_integral.units * ureg.steradian).to("1/meter")
+
 
 # Convention note:
 # In typical scattering convention, the polar scattering angle is in [0, pi]
@@ -103,6 +141,37 @@ class ScatteringDataset(list):
         """Return the unit-bearing angles measured from the forward direction."""
         return self.phi
 
+    @property
+    def required_wavenumber_range(self) -> Any:
+        """Return the minimum and maximum momentum transfers on the polar grid.
+
+        Returns
+        -------
+        pint.Quantity, shape (2,)
+            Inclusive reciprocal-space bounds in inverse meters.
+        """
+        phi = self._validated_phi()
+        return self._scattering_wavenumbers(polar_angles=phi[[0, -1]]).to("1/meter")
+
+    def _scattering_wavenumbers(self, *, polar_angles: np.ndarray) -> Any:
+        """Return momentum-transfer magnitudes for polar angles in radians."""
+        return 2 * self.k * np.sin(polar_angles / 2)
+
+    @staticmethod
+    def _structure_range_guidance(*, structure: PercusYevickResult | EmpiricalStructure) -> str:
+        """Describe how the structure method sets its usable reciprocal-space grid."""
+        if isinstance(structure, EmpiricalStructure):
+            return (
+                "The empirical grid's upper bound depends on radial bin width, and its reciprocal "
+                "resolution depends on the sampled correlation range. Increase n_bins for finer "
+                "radial bins and check convergence against bin count and box size before extending "
+                "coverage. A custom wavenumber grid must cover the required range."
+            )
+        return (
+            "Recompute Percus–Yevick with an explicit wavenumber grid that spans "
+            "dataset.required_wavenumber_range."
+        )
+
     def _validate_structure_species(self, *, structure: PercusYevickResult | EmpiricalStructure) -> None:
         """Check that the optical data matches the structure species in order."""
         if any(not isinstance(data, ScatteringData) or data.diameter is None for data in self):
@@ -143,12 +212,16 @@ class ScatteringDataset(list):
         if not include_correlations:
             return self.get_mu_independant(densities=structure.densities)
 
-        coefficient = self.get_mu(
-            densities=structure.densities,
-            H=structure.H,
-            wavenumber=structure.wavenumber,
-            theta_points=azimuth_samples,
-        ).to("1/meter")
+        try:
+            coefficient = self.get_mu(
+                densities=structure.densities,
+                H=structure.H,
+                wavenumber=structure.wavenumber,
+                theta_points=azimuth_samples,
+            ).to("1/meter")
+        except _ScatteringRangeError as error:
+            guidance = self._structure_range_guidance(structure=structure)
+            raise ValueError(f"{error} {guidance}") from error
         return np.real(coefficient.magnitude) * coefficient.units
 
     def angular_scattering(
@@ -183,12 +256,16 @@ class ScatteringDataset(list):
             correlation = np.zeros((len(self), len(self), 2))
             wavenumber = np.array([0.0, 2.0]) * self.k
 
-        polar, azimuth, differential = self.get_phase_function(
-            densities=structure.densities,
-            H=correlation,
-            wavenumber=wavenumber,
-            theta_points=azimuth_samples,
-        )
+        try:
+            polar, azimuth, differential = self.get_phase_function(
+                densities=structure.densities,
+                H=correlation,
+                wavenumber=wavenumber,
+                theta_points=azimuth_samples,
+            )
+        except _ScatteringRangeError as error:
+            guidance = self._structure_range_guidance(structure=structure)
+            raise ValueError(f"{error} {guidance}") from error
         differential = differential.to("1/meter/steradian")
         return AngularScatteringResult(
             polar_angles=polar * ureg.radian,
@@ -593,20 +670,26 @@ class ScatteringDataset(list):
         * `self.phi` spans [0, pi] and is the polar scattering angle
         * `wavenumber` is provided in increasing order
         """
-        self._validate_mixture_inputs(
+        _, correlation, wavenumber_grid = self._validate_mixture_inputs(
             densities=np.ones(len(self)) / ureg.meter**3,
             H=H,
             wavenumber=wavenumber,
         )
         phi_evaluate = self._validated_phi()
 
-        evaluation_wavenumber = 2 * self.k * np.sin(phi_evaluate / 2)
-
-        wavenumber_grid = wavenumber.to("1/meter").magnitude
+        evaluation_wavenumber = self._scattering_wavenumbers(polar_angles=phi_evaluate)
         evaluation_wavenumber_magnitude = evaluation_wavenumber.to("1/meter").magnitude
+        available_low, available_high = map(float, wavenumber_grid[[0, -1]])
+        required_low, required_high = map(float, evaluation_wavenumber_magnitude[[0, -1]])
+        if required_low < available_low or required_high > available_high:
+            raise _ScatteringRangeError(
+                "Structure wavenumber grid does not cover the scattering wavevector range. "
+                f"Available range [{available_low}, {available_high}] 1/m. "
+                f"Required range [{required_low}, {required_high}] 1/m."
+            )
 
         interpolated_H = self.interpolate_last_axis_linear(
-            H,
+            correlation,
             wavenumber_grid,
             evaluation_wavenumber_magnitude,
         )

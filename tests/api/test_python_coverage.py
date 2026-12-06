@@ -1,5 +1,6 @@
 """Additional branch coverage for the Python-facing workflow helpers."""
 
+from dataclasses import replace
 import json
 
 import matplotlib
@@ -166,6 +167,33 @@ def test_empirical_structure_supports_automatic_and_manual_grids():
         empirical_structure(owner, n_bins=8, wavenumber="bad")
     with pytest.raises(ValueError, match="samples_per_oscillation"):
         empirical_structure(owner, n_bins=8, samples_per_oscillation=1)
+
+
+def test_empirical_structure_diagnostic_flags_only_appreciable_negative_modes():
+    """Use covariance eigenvalues, rather than entry signs, and keep inputs intact."""
+    with pytest.warns(RuntimeWarning, match="finite-configuration"):
+        structure = empirical_structure(_StructureOwner(), n_bins=8)
+    matrices = np.array([
+        [[1.0, -0.8], [-0.8, 1.0]],
+        [[1.0, 2.0], [2.0, 1.0]],
+        [[1.0, 1.0 + 1e-10], [1.0 + 1e-10, 1.0]],
+    ])
+    factors = np.moveaxis(matrices, 0, -1)
+    wavenumber = np.array([0.0, 1.0, 2.0]) / ureg.meter
+    structure = replace(structure, wavenumber=wavenumber, S=factors.copy())
+    diagnostic = structure.diagnose_structure_factors()
+
+    np.testing.assert_allclose(diagnostic.minimum_eigenvalues, [0.2, -1.0, -1e-10], atol=1e-15)
+    np.testing.assert_array_equal(diagnostic.negative_mask, [False, True, False])
+    assert diagnostic.has_negative_modes
+    np.testing.assert_array_equal(diagnostic.flagged_wavenumbers.magnitude, [1.0])
+    assert diagnostic.flagged_wavenumbers.units == ureg.meter**-1
+    np.testing.assert_array_equal(structure.structure_factors, factors)
+
+    strict = structure.diagnose_structure_factors(absolute_tolerance=0.0, relative_tolerance=0.0)
+    np.testing.assert_array_equal(strict.negative_mask, [False, True, True])
+    with pytest.raises(ValueError, match="finite and nonnegative"):
+        structure.diagnose_structure_factors(relative_tolerance=-1)
 
 
 def test_persistence_array_and_quantity_validation():

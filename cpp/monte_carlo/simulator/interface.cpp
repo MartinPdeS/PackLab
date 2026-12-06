@@ -86,8 +86,8 @@ static std::shared_ptr<SphereConfiguration> configuration_from_arrays(
     return configuration;
 }
 
-py::object run_and_wrap(Simulator& self) {
-    auto cpp_result = self.run();  // whatever your C++ returns
+py::object run_and_wrap(Simulator &self) {
+    auto cpp_result = self.run(); // whatever your C++ returns
 
     py::object ResultClass = py::module_::import("PackLab.monte_carlo.results").attr("PackingResult");
 
@@ -95,14 +95,20 @@ py::object run_and_wrap(Simulator& self) {
     metadata["random_seed"] = self.get_options()->random_seed;
     metadata["maximum_attempts"] = self.get_options()->maximum_attempts;
     metadata["maximum_spheres"] = self.get_options()->maximum_spheres;
+    metadata["maximum_consecutive_rejections"] = self.get_options()->maximum_consecutive_rejections;
+    metadata["stop_reason"] = self.stop_reason();
     metadata["target_packing_fraction"] = self.get_options()->target_packing_fraction;
-    return ResultClass(
-        py::arg("binding") = py::cast(std::move(cpp_result)),
-        py::arg("source") = "rsa",
-        py::arg("run_metadata") = metadata
-    );
-}
+    auto [number_fractions, solid_volume_shares] = self.requested_composition();
 
+    if (!number_fractions.empty()) {
+        py::dict composition;
+        composition["number_fractions"] = py::cast(std::move(number_fractions));
+        composition["solid_volume_shares"] = py::cast(std::move(solid_volume_shares));
+        metadata["requested_composition"] = std::move(composition);
+    }
+
+    return ResultClass(py::arg("binding") = py::cast(std::move(cpp_result)), py::arg("source") = "rsa", py::arg("run_metadata") = metadata);
+}
 PYBIND11_MODULE(simulator, module) {
     module.doc() = "Random sequential addition of non overlapping spheres in a 3D box";
 

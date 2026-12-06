@@ -17,7 +17,7 @@ Scattering calculations additionally require PyMieSim:
 PackLab uses Pint-compatible quantities. Give all dimensional inputs units;
 results retain them as well.
 
-Minimal RSA simulation
+Get particle positions
 ----------------------
 
 The following creates a small periodic packing of spheres with uniformly
@@ -45,24 +45,78 @@ increase the domain size and proposal budget for production work.
        target_packing_fraction=0.08,
    )
    result = monte_carlo.RSASimulator(domain=domain, radius_sampler=sampler, options=options).run()
-   print(result.statistics.packing_fraction_geometry)
+   print(result.positions.shape, result.stop_reason)
+   assert result.target_reached
+   assert 0.08 <= result.achieved_volume_fraction < 0.081
 
-The printed geometric packing fraction should be close to 0.08.
-``PackingResult`` stores the accepted centres, sampled radii, and derived
-statistics. The default sampler draws continuous radii and groups them into
-one class for correlation estimates. Choose a positive ``bins`` value to
-sample discretized radii and resolve correlations by radius class. See
-:doc:`monte_carlo` for inspecting and plotting a result, and
-:doc:`gallery/index` for complete runnable examples.
+The position array has one row per sphere and three columns, with length units.
+``target_reached`` distinguishes an achieved target from a run that ended on
+an attempt or rejection limit. The sampler draws continuous radii and groups
+them into one class for correlations. See :doc:`monte_carlo` for sampling,
+statistics, and plots.
 
-Choosing a workflow
--------------------
+Compute a structure factor
+--------------------------
 
-Use :mod:`PackLab.monte_carlo` when you need an explicit configuration or a
-specific radius distribution. Use :mod:`PackLab.analytical` for fast
-Percus--Yevick predictions over a wave-vector grid. The two workflows can be
-compared through their pair correlations or structure factors, but they are not
-interchangeable models.
+Use Percus--Yevick for the bulk equilibrium structure of a hard-sphere mixture.
+The output contains one reciprocal-space curve for each pair of species.
+
+.. code-block:: python
+
+   import numpy as np
+   from PackLab import analytical, ureg
+
+   solver = analytical.PercusYevickSolver.from_composition(
+       radii=[75, 125] * ureg.nanometer,
+       number_fractions=[0.6, 0.4],
+       volume_fraction=0.12,
+   )
+   structure = solver.compute_structure_factors()
+   print(structure.wavenumber.shape, structure.structure_factors.shape)
+
+   # The cutoff for a pair of 75 nm spheres is 150 nm.
+   check = solver.compute(distances=[50, 100, 200] * ureg.nanometer)
+   np.testing.assert_array_equal(check.pair_correlations[0, 0, :2], [0, 0])
+
+Use ``compute_structure_factors()`` when you only need reciprocal space.
+Use ``compute(distances=...)`` when you also need real-space correlations.
+See :doc:`analytical` for grid controls and model assumptions.
+
+Predict scattering
+------------------
+
+With the scattering extra installed, combine equilibrium structure with
+single-particle optical amplitudes. The default polar grid covers the full sphere.
+
+.. code-block:: python
+
+   import numpy as np
+   from PackLab import analytical, scattering, ureg
+
+   radii = [75, 125] * ureg.nanometer
+   solver = analytical.PercusYevickSolver.from_composition(
+       radii=radii,
+       number_fractions=[0.6, 0.4],
+       volume_fraction=0.12,
+   )
+   structure = solver.compute_structure_factors()
+   dataset = scattering.compute_scattering_amplitudes(
+       wavelength=532 * ureg.nanometer,
+       diameters=2 * radii,
+       material=1.59,
+       medium=1.33,
+   )
+   angular = dataset.angular_scattering(structure=structure)
+   total = dataset.scattering_coefficient(structure=structure)
+   np.testing.assert_allclose(
+       angular.integrate_solid_angle().to("1/meter").magnitude,
+       total.to("1/meter").magnitude,
+       rtol=1e-4,
+   )
+
+The total integrates over all directions. The angular integral approaches it
+as the sampling grid is refined. See :doc:`scattering` for plotting and what
+to do when the structure grid does not cover the optical angles.
 
 Further guides
 --------------

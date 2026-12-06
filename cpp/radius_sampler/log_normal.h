@@ -14,6 +14,8 @@ public:
 
     std::pair<std::vector<double>, std::vector<double>> to_bins() const override;
 
+    std::pair<std::vector<double>, std::vector<double>> proposal_bins() const override;
+
 private:
     double mu_value_ = 0.0;
     double sigma_value_ = 0.0;

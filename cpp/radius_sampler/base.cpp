@@ -94,3 +94,13 @@ double RadiusSampler::apply_binning(double value) const
     // Return midpoint of bin
     return 0.5 * (bin_edges_[idx] + bin_edges_[idx + 1]);
 }
+
+std::pair<std::vector<double>, std::vector<double>> RadiusSampler::proposal_bins() const {
+    if (bin_edges_.empty())
+        return {};
+
+    if (bin_edges_.front() == bin_edges_.back())
+        return {{bin_edges_.front()}, {1.0}};
+
+    return to_bins();
+}

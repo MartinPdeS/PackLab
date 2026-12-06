@@ -21,6 +21,7 @@ void Simulator::reset() {
     // sphere_configuration = SphereConfiguration{};
     sphere_configuration = std::make_shared<SphereConfiguration>();
     this->statistics = Statistics{};
+    last_stop_reason = nullptr;
 
     maximum_radius_observed = 0.0;
     spatial_grid_initialized = false;
@@ -194,29 +195,75 @@ bool Simulator::attempt_single_insertion_with_radius(double radius) {
     return true;
 }
 
+const char *Simulator::stopping_criterion() const {
+    if (options->maximum_spheres > 0 && sphere_configuration->radii_values.size() >= options->maximum_spheres)
+        return "maximum_spheres";
 
+    if (options->target_packing_fraction > 0.0 && statistics.packing_fraction_simulator >= options->target_packing_fraction)
+        return "target_packing_fraction";
+
+    if (options->maximum_consecutive_rejections > 0 && statistics.consecutive_rejections >= options->maximum_consecutive_rejections)
+        return "maximum_consecutive_rejections";
+
+    return nullptr;
+}
+
+const char *Simulator::stop_reason() const {
+    return last_stop_reason;
+}
+
+std::pair<std::vector<double>, std::vector<double>> Simulator::requested_composition() const {
+    const auto number_of_classes = radius_sampler->number_of_bins();
+
+    if (number_of_classes == 0)
+        return {{1.0}, {1.0}};
+
+    const auto [radii, probabilities] = radius_sampler->proposal_bins();
+
+    if (radii.empty())
+        return {};
+
+    std::vector<double> number_fractions(number_of_classes, 0.0);
+    std::vector<double> solid_volume_shares(number_of_classes, 0.0);
+    const double radius_scale = *std::max_element(radii.begin(), radii.end());
+
+    for (std::size_t index = 0; index < radii.size(); ++index) {
+        const auto radius_class = static_cast<std::size_t>(radius_sampler->bin_index(radii[index]));
+        const double relative_radius = radii[index] / radius_scale;
+        const double probability = probabilities[index];
+        number_fractions.at(radius_class) += probability;
+        solid_volume_shares.at(radius_class) += probability * relative_radius * relative_radius * relative_radius;
+    }
+
+    return {
+        radius_sampler->normalize_weights(std::move(number_fractions)),
+        radius_sampler->normalize_weights(std::move(solid_volume_shares)),
+    };
+}
 Result Simulator::run() {
     std::optional<double> pending_radius;
 
     for (std::size_t attempt_index = 0; attempt_index < options->maximum_attempts; ++attempt_index) {
-        if (options->maximum_spheres > 0 && sphere_configuration->radii_values.size() >= options->maximum_spheres)
-            break;
-
-        if (options->target_packing_fraction > 0.0 && this->statistics.packing_fraction_simulator >= options->target_packing_fraction)
-            break;
-
-        if (options->maximum_consecutive_rejections > 0 && this->statistics.consecutive_rejections >= options->maximum_consecutive_rejections)
+        if (stopping_criterion() != nullptr)
             break;
 
         if (!pending_radius) {
             pending_radius = radius_sampler->sample_radius(random_generator);
         }
+
         if (attempt_single_insertion_with_radius(*pending_radius) || !options->enforce_radii_distribution) {
             pending_radius.reset();
         }
     }
 
+    // An insertion on the last allowed attempt can still meet another stopping criterion.
+    last_stop_reason = stopping_criterion();
+
+    if (last_stop_reason == nullptr)
+        last_stop_reason = "maximum_attempts";
+
     const auto& radii = sphere_configuration->radii_values;
+
     if (!radii.empty()) {
         std::vector<double> radii_copy = radii;
         std::sort(radii_copy.begin(), radii_copy.end());

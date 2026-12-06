@@ -1,9 +1,10 @@
+from dataclasses import dataclass
 from functools import cached_property
 from functools import wraps
 import numpy as np
 import matplotlib.pyplot as plt
 import plotly.graph_objects as go
-from TypedUnit.units import ureg
+from TypedUnit.units import Length, ureg
 
 
 def post_mpl_plot(plot_function):
@@ -17,6 +18,48 @@ def post_mpl_plot(plot_function):
         return figure
 
     return wrapper
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class PackingComposition:
+    """Requested and achieved composition on the same radius-class axis.
+
+    Attributes
+    ----------
+    class_indices : ndarray of int, shape (n_classes,)
+        Class labels used by the packing, including empty classes.
+    mean_radii : Length, shape (n_classes,)
+        Mean accepted radius in each class. Empty classes have NaN radii.
+    counts : ndarray of int, shape (n_classes,)
+        Number of accepted spheres per class.
+    number_fractions : ndarray, shape (n_classes,)
+        Fraction of accepted spheres per class.
+    solid_volume_shares : ndarray, shape (n_classes,)
+        Fraction of occupied volume contributed by each class.
+    volume_fractions : ndarray, shape (n_classes,)
+        Fraction of the entire box occupied by each class.
+    requested_number_fractions, requested_solid_volume_shares : ndarray or None
+        Candidate distribution on the same class axis, if recorded.
+    requested_volume_fractions : ndarray or None
+        Candidate solid-volume shares scaled by the total RSA packing target,
+        when both the proposal distribution and target are available.
+
+    Notes
+    -----
+    An empty packing has zero achieved number fractions and solid-volume
+    shares. The requested fractions describe the sampler before geometric
+    rejection. The simulator does not set a requested count per class.
+    """
+
+    class_indices: np.ndarray
+    mean_radii: Length
+    counts: np.ndarray
+    number_fractions: np.ndarray
+    solid_volume_shares: np.ndarray
+    volume_fractions: np.ndarray
+    requested_number_fractions: np.ndarray | None
+    requested_solid_volume_shares: np.ndarray | None
+    requested_volume_fractions: np.ndarray | None
 
 
 class PackingResult:
@@ -42,6 +85,93 @@ class PackingResult:
         self.binding = binding
         self.source = source or "unknown"
         self.run_metadata = dict(run_metadata or {})
+
+    def __repr__(self) -> str:
+        """Summarize the configuration and any recorded RSA stopping outcome."""
+        summary = (
+            f"PackingResult(source={self.source!r}, spheres={self.statistics.sphere_count}, "
+            f"achieved_volume_fraction={self.achieved_volume_fraction:.6g}"
+        )
+        if self.stop_reason is not None:
+            summary += f", stop_reason={self.stop_reason!r}"
+        if self.target_reached is not None:
+            summary += f", target_reached={self.target_reached}"
+        return summary + ")"
+
+    @property
+    def achieved_volume_fraction(self) -> float:
+        """Return the geometric fraction of the box occupied by the spheres."""
+        return self.statistics.packing_fraction_geometry
+
+    @property
+    def stop_reason(self) -> str | None:
+        """Return the RSA stopping criterion, or None when no reason was recorded.
+
+        RSA reports the option name. If several criteria are satisfied, the
+        precedence is maximum spheres, target fraction, consecutive rejections,
+        then maximum attempts.
+        """
+        return self.run_metadata.get("stop_reason")
+
+    @property
+    def target_reached(self) -> bool | None:
+        """Report whether the final packing met its requested RSA volume fraction.
+
+        A result with no active target has no target outcome and returns None.
+        """
+        target = self.run_metadata.get("target_packing_fraction", 0.0)
+        if target <= 0.0:
+            return None
+        return self.achieved_volume_fraction >= target
+
+    @cached_property
+    def composition(self) -> PackingComposition:
+        """Compare realized radius-class counts and fractions with any recorded RSA request."""
+        requested = self.run_metadata.get("requested_composition")
+        box_fractions = self.partial_volume_fractions
+        number_of_classes = len(box_fractions)
+        if requested is not None:
+            number_of_classes = max(number_of_classes, len(requested["number_fractions"]))
+
+        radii_m = np.asarray(self.radii.to("meter").magnitude)
+        classes = np.asarray(self.sphere_configuration.classes_index, dtype=np.intp)
+        if not classes.size:
+            classes = np.zeros(radii_m.size, dtype=np.intp)
+        counts = np.bincount(classes, minlength=number_of_classes)
+        radius_sums = np.bincount(classes, weights=radii_m, minlength=number_of_classes)
+        mean_radii = np.divide(
+            radius_sums, counts, out=np.full(number_of_classes, np.nan), where=counts > 0
+        )
+        volume_fractions = np.zeros(number_of_classes)
+        volume_fractions[: len(box_fractions)] = box_fractions
+        occupied_fraction = volume_fractions.sum()
+        solid_volume_shares = (
+            volume_fractions / occupied_fraction if occupied_fraction > 0 else volume_fractions.copy()
+        )
+
+        requested_number_fractions = requested_volume_shares = requested_box_fractions = None
+        if requested is not None:
+            requested_number_fractions = np.zeros(number_of_classes)
+            requested_volume_shares = np.zeros(number_of_classes)
+            requested_number = requested["number_fractions"]
+            requested_volume = requested["solid_volume_shares"]
+            requested_number_fractions[: len(requested_number)] = requested_number
+            requested_volume_shares[: len(requested_volume)] = requested_volume
+            target = self.run_metadata.get("target_packing_fraction", 0.0)
+            if target > 0.0:
+                requested_box_fractions = target * requested_volume_shares
+
+        return PackingComposition(
+            class_indices=np.arange(number_of_classes),
+            mean_radii=mean_radii * ureg.meter,
+            counts=counts,
+            number_fractions=counts / radii_m.size if radii_m.size else np.zeros(number_of_classes),
+            solid_volume_shares=solid_volume_shares,
+            volume_fractions=volume_fractions,
+            requested_number_fractions=requested_number_fractions,
+            requested_solid_volume_shares=requested_volume_shares,
+            requested_volume_fractions=requested_box_fractions,
+        )
 
     def save(self, path, **kwargs) -> None:
         """

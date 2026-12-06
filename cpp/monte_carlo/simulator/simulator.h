@@ -37,9 +37,13 @@ public:
 
     /*
     Run the simulation.
-    @return True if the simulation ran successfully, false otherwise.
+    @return A snapshot of the configuration and run statistics.
     */
     Result run();
+
+    [[nodiscard]] const char *stop_reason() const;
+
+    [[nodiscard]] std::pair<std::vector<double>, std::vector<double>> requested_composition() const;
 
     [[nodiscard]] std::shared_ptr<Options> get_options() const { return options; }
 
@@ -58,6 +62,8 @@ public:
 
 
 private:
+    [[nodiscard]] const char *stopping_criterion() const;
+
     /*
     Check if a sphere fits inside the domain considering walls (non-periodic boundaries).
     @param center_position The center position of the sphere.
@@ -105,6 +111,7 @@ private:
 
     double maximum_radius_observed = 0.0;
     bool spatial_grid_initialized = false;
+    const char *last_stop_reason = nullptr;
 
     std::unique_ptr<SpatialGridIndex> spatial_grid_index;
 };

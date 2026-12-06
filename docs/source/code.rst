@@ -57,6 +57,13 @@ Results and visualisation
    :members:
    :member-order: bysource
 
+Empirical structure
+~~~~~~~~~~~~~~~~~~~
+
+.. automodule:: PackLab.monte_carlo.structure
+   :members:
+   :member-order: bysource
+
 Statistics and ensemble estimates
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

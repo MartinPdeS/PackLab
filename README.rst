@@ -39,8 +39,9 @@ positions, choose a sampling method that matches the physical process:
 .. figure:: https://raw.githubusercontent.com/MartinPdeS/PackLab/HEAD/docs/images/readme_scattering_comparison.png
 
    At a vacuum wavelength of 532 nm and a particle volume fraction of 0.12,
-   the Percus–Yevick correction suppresses forward scattering in this binary
-   mixture. Both curves use a 60:40 number mixture of 75 nm and 125 nm
+   the Percus–Yevick correction lowers forward scattering by about 59%.
+   The inset shows the percentage change relative to independent scattering
+   at each angle. Both curves use a 60:40 number mixture of 75 nm and 125 nm
    radius spheres (particle index 1.59, medium index 1.33).
 
 Installation

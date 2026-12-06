@@ -86,6 +86,8 @@ def test_basic_rsa_run():
     # Statistics exist and are finite
     assert stats.sphere_count == positions.shape[0]
     assert np.isfinite(stats.packing_fraction_simulator or stats.packing_fraction_geometry)
+    np.testing.assert_array_equal(result.composition.requested_number_fractions, [1.0] + [0.0] * 9)
+
 
 
 # ==========================================================
@@ -241,6 +243,98 @@ def test_metropolis_equilibrates_an_rsa_configuration_without_overlap():
     )
 
 
+@pytest.mark.parametrize(
+    ("radius", "criteria", "expected_reason", "expected_target"),
+    [
+        (0.1, {"maximum_attempts": 1, "target_packing_fraction": 0.1}, "maximum_attempts", False),
+        (0.1, {"maximum_attempts": 1, "target_packing_fraction": 0.001}, "target_packing_fraction", True),
+        (0.1, {"maximum_spheres": 1, "target_packing_fraction": 0.001}, "maximum_spheres", True),
+        (0.6, {"maximum_consecutive_rejections": 1}, "maximum_consecutive_rejections", None),
+    ],
+)
+def test_rsa_reports_why_it_stopped(radius, criteria, expected_reason, expected_target):
+    """Report the stopping criterion even when it is met on the last attempt."""
+    domain = monte_carlo.PackingDomain(
+        length_x=1 * ureg.meter,
+        length_y=1 * ureg.meter,
+        length_z=1 * ureg.meter,
+        use_periodic_boundaries=True,
+    )
+    options = monte_carlo.RSAOptions(random_seed=42, **criteria)
+    sampler = samplers.ConstantRadiusSampler(radius=radius * ureg.meter)
+    simulator = monte_carlo.RSASimulator(domain=domain, radius_sampler=sampler, options=options)
+    packing = simulator.run()
+    simulator.reset()
+
+    assert packing.stop_reason == expected_reason
+    assert packing.target_reached is expected_target
+    assert packing.achieved_volume_fraction == packing.statistics.packing_fraction_geometry
+    assert f"stop_reason={expected_reason!r}" in repr(packing)
+    if expected_target is not None:
+        assert f"target_reached={expected_target}" in repr(packing)
+
+
+def test_rsa_composition_aligns_discrete_radii_and_preserves_empty_classes():
+    """Aggregate requested and accepted radii using the simulator's actual classes."""
+    domain = monte_carlo.PackingDomain(
+        length_x=5 * ureg.micrometer,
+        length_y=5 * ureg.micrometer,
+        length_z=5 * ureg.micrometer,
+        use_periodic_boundaries=True,
+    )
+    requested_radii = np.array([100.0, 120.0, 300.0])
+    weights = np.array([0.2, 0.3, 0.5])
+    sampler = samplers.DiscreteRadiusSampler(radii=requested_radii * ureg.nanometer, weights=weights)
+    options = monte_carlo.RSAOptions(random_seed=42, maximum_spheres=6, target_packing_fraction=0.15)
+    result = monte_carlo.RSASimulator(domain=domain, radius_sampler=sampler, options=options).run()
+    report = result.composition
+
+    weighted_volumes = weights * requested_radii**3
+    expected_shares = np.array([weighted_volumes[:2].sum(), 0.0, weighted_volumes[2]]) / weighted_volumes.sum()
+    np.testing.assert_array_equal(report.class_indices, [0, 1, 2])
+    np.testing.assert_allclose(report.requested_number_fractions, [0.5, 0.0, 0.5])
+    np.testing.assert_allclose(report.requested_solid_volume_shares, expected_shares)
+    np.testing.assert_allclose(report.requested_volume_fractions, 0.15 * expected_shares)
+
+    accepted = result.radii.to("nanometer").magnitude
+    is_small = accepted < 200
+    np.testing.assert_array_equal(report.counts, [is_small.sum(), 0, (~is_small).sum()])
+    np.testing.assert_allclose(report.number_fractions, report.counts / accepted.size)
+    np.testing.assert_allclose(report.volume_fractions, result.partial_volume_fractions)
+    assert report.volume_fractions.sum() == pytest.approx(result.achieved_volume_fraction)
+    assert report.solid_volume_shares.sum() == pytest.approx(1.0)
+    assert np.isnan(report.mean_radii[1].magnitude)
+
+
+def test_empty_rsa_composition_includes_the_clipped_lognormal_tail():
+    """Use proposal probabilities and preserve target fractions even with no insertions."""
+    domain = monte_carlo.PackingDomain(
+        length_x=5 * ureg.micrometer,
+        length_y=5 * ureg.micrometer,
+        length_z=5 * ureg.micrometer,
+        use_periodic_boundaries=True,
+    )
+    sampler = samplers.LogNormalRadiusSampler(
+        median_radius=100 * ureg.nanometer,
+        geometric_standard_deviation=2.0,
+        maximum_radius_clip=200 * ureg.nanometer,
+        bins=2,
+    )
+    options = monte_carlo.RSAOptions(maximum_attempts=0)
+    result = monte_carlo.RSASimulator(domain=domain, radius_sampler=sampler, options=options).run()
+    report = result.composition
+
+    # The median is the first bin edge above zero. The upper half, including
+    # every clipped draw, is proposed at the midpoint of the last bin.
+    np.testing.assert_allclose(report.requested_number_fractions, [0.5, 0.5])
+    np.testing.assert_allclose(report.requested_solid_volume_shares, [1 / 28, 27 / 28])
+    np.testing.assert_array_equal(report.counts, [0, 0])
+    np.testing.assert_array_equal(report.number_fractions, [0, 0])
+    np.testing.assert_array_equal(report.solid_volume_shares, [0, 0])
+    assert np.isnan(report.mean_radii.magnitude).all()
+    assert report.requested_volume_fractions is None
+
+
 def test_metropolis_from_packing_preserves_the_snapshot():
     """A packing carries its own box and can seed independent Metropolis moves."""
     domain = monte_carlo.PackingDomain(
@@ -265,6 +359,8 @@ def test_metropolis_from_packing_preserves_the_snapshot():
     assert equilibrated.domain.use_periodic_boundaries == packing.domain.use_periodic_boundaries
     assert simulator.statistics.attempted_moves == 2 * len(initial_positions)
     np.testing.assert_array_equal(packing.positions.magnitude, initial_positions)
+    np.testing.assert_array_equal(equilibrated.composition.counts, packing.composition.counts)
+    assert equilibrated.composition.requested_number_fractions is None
 
 
 def test_metropolis_reset_reproduces_a_seeded_trajectory():
@@ -333,6 +429,8 @@ def test_packing_archive_roundtrip_reconstructs_a_metropolis_usable_configuratio
     assert result.source == "rsa"
     assert loaded.source == "rsa"
     assert loaded.run_metadata["random_seed"] == 8
+    assert loaded.run_metadata["stop_reason"] == "maximum_spheres"
+    assert loaded.run_metadata["requested_composition"]["number_fractions"] == [1.0]
     assert loaded.metadata["user_metadata"]["description"] == "round trip"
     np.testing.assert_allclose(
         loaded.positions.to("meter").magnitude, result.positions.to("meter").magnitude
@@ -347,7 +445,10 @@ def test_packing_archive_roundtrip_reconstructs_a_metropolis_usable_configuratio
     simulator = monte_carlo.MetropolisSimulator(
         loaded.domain, loaded.sphere_configuration, metropolis_options
     )
-    assert simulator.run_sweeps(1).source == "metropolis"
+    equilibrated = simulator.run_sweeps(1)
+    assert equilibrated.source == "metropolis"
+    assert equilibrated.stop_reason is None
+    assert equilibrated.target_reached is None
 
 
 def test_packing_archive_rejects_overlapping_particles(packing_archive_path):

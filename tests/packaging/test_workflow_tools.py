@@ -52,11 +52,11 @@ def test_release_versions_are_aligned() -> None:
     assert len(set(declared.values())) == 1
 
 
-def run_first_documented_example(*, page: str) -> dict:
-    """Execute the first Python code block on a documentation page."""
+def run_documented_example(*, page: str, index: int = 0) -> dict:
+    """Execute a Python code block on a documentation page."""
     path = REPOSITORY_ROOT / "docs" / "source" / f"{page}.rst"
-    _, _, code_and_text = path.read_text().partition(".. code-block:: python\n\n")
-    code_block = re.match(r"(?: {3}[^\n]*\n|\n)+", code_and_text)
+    blocks = path.read_text().split(".. code-block:: python\n\n")[1:]
+    code_block = re.match(r"(?: {3}[^\n]*\n|\n)+", blocks[index])
     assert code_block is not None, f"No Python example found in {path}"
     namespace = {}
     exec(compile(dedent(code_block[0]), str(path), "exec"), namespace)
@@ -65,7 +65,7 @@ def run_first_documented_example(*, page: str) -> dict:
 
 def test_getting_started_runs_rsa_with_continuous_radii() -> None:
     """The documented sampler keeps distinct radii in one correlation class."""
-    result = run_first_documented_example(page="getting_started")["result"]
+    result = run_documented_example(page="getting_started")["result"]
 
     assert result.statistics.packing_fraction_geometry == pytest.approx(0.08, abs=0.001)
     assert set(result.sphere_configuration.classes_index) == {0}
@@ -75,9 +75,22 @@ def test_getting_started_runs_rsa_with_continuous_radii() -> None:
     assert correlations.shape == (1, 1, 20)
 
 
+def test_getting_started_structure_outputs():
+    """Run the structure-factor quickstart and verify its species axes."""
+    structure = run_documented_example(page="getting_started", index=1)["structure"]
+    assert structure.structure_factors.shape == (2, 2, structure.wavenumber.size)
+
+
+def test_getting_started_scattering_uses_named_result():
+    """Run the scattering quickstart including its solid-angle agreement check."""
+    pytest.importorskip("PyMieSim")
+    result = run_documented_example(page="getting_started", index=2)
+    assert result["total"].magnitude > 0
+
+
 def test_analytical_example_exposes_pair_correlations_and_structure_factors() -> None:
     """The documented outputs use species axes followed by the evaluation grid."""
-    example = run_first_documented_example(page="analytical")
+    example = run_documented_example(page="analytical")
 
     assert example["partial_pair_correlations"].shape == (2, 2, 300)
     wavenumber_count = len(example["result"].wavenumber)

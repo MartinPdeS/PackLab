@@ -103,3 +103,27 @@ LogNormal::to_bins() const
     return {std::move(centers), std::move(weights)};
 }
 
+
+std::pair<std::vector<double>, std::vector<double>> LogNormal::proposal_bins() const {
+    if (bin_edges_.empty())
+        return {};
+
+    if (sigma_value_ == 0.0) {
+        const double radius = std::min(std::exp(mu_value_), maximum_radius_clip_value_);
+        return {{apply_binning(radius)}, {1.0}};
+    }
+
+    auto centers = edges_to_centers_and_widths_linear(bin_edges_).first;
+    std::vector<double> probabilities(centers.size());
+    const double scale = sigma_value_ * std::sqrt(2.0);
+    double previous_survival = 1.0;
+
+    // The clipped upper tail falls into the last bin, so its ending survival is zero.
+    for (std::size_t bin = 0; bin < centers.size(); ++bin) {
+        const double survival = bin + 1 == centers.size() ? 0.0 : 0.5 * std::erfc((std::log(bin_edges_[bin + 1]) - mu_value_) / scale);
+        probabilities[bin] = previous_survival - survival;
+        previous_survival = survival;
+    }
+
+    return {std::move(centers), std::move(probabilities)};
+}

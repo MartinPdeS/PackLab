@@ -4,12 +4,39 @@
 from dataclasses import dataclass
 import warnings
 from typing import Any, Literal
-
 import numpy as np
 from TypedUnit import validate_quantity
-
 from PackLab.analytical.grid import make_wavenumber_grid
 from PackLab.units import ureg
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class StructureFactorDiagnostics:
+    """Positive-semidefiniteness diagnostic on an empirical wavenumber grid.
+
+    Attributes
+    ----------
+    wavenumber : pint.Quantity, shape (n_wavenumber,)
+        Grid with units of inverse length.
+    minimum_eigenvalues : ndarray, shape (n_wavenumber,)
+        Smallest dimensionless eigenvalue at each wavenumber.
+    negative_mask : ndarray of bool, shape (n_wavenumber,)
+        Samples whose minimum eigenvalue is below the negative tolerance.
+    """
+
+    wavenumber: Any
+    minimum_eigenvalues: np.ndarray
+    negative_mask: np.ndarray
+
+    @property
+    def flagged_wavenumbers(self) -> Any:
+        """Return the unit-bearing wavenumbers with appreciably negative modes."""
+        return self.wavenumber[self.negative_mask]
+
+    @property
+    def has_negative_modes(self) -> bool:
+        """Report whether any sampled wavenumber has an appreciably negative mode."""
+        return bool(np.any(self.negative_mask))
 
 
 @dataclass(frozen=True, slots=True)
@@ -43,6 +70,45 @@ class EmpiricalStructure:
     def structure_factors(self) -> np.ndarray:
         """Return the dimensionless partial structure factors indexed by species, species, and wavenumber."""
         return self.S
+
+    def diagnose_structure_factors(
+        self, *, absolute_tolerance: float = 1e-10, relative_tolerance: float = 1e-8
+    ) -> StructureFactorDiagnostics:
+        """Check the empirical structure-factor matrix for negative covariance modes.
+
+        Parameters
+        ----------
+        absolute_tolerance : float, default=1e-10
+            Nonnegative dimensionless floor for the eigenvalue tolerance.
+        relative_tolerance : float, default=1e-8
+            Nonnegative multiplier of the largest absolute eigenvalue at each
+            wavenumber. Added to the absolute tolerance.
+
+        Returns
+        -------
+        StructureFactorDiagnostics
+            Minimum eigenvalues and the wavenumbers that fail the check.
+
+        Notes
+        -----
+        A physical partial structure-factor matrix is a density covariance
+        and must be positive semidefinite. The diagnostic uses the symmetric
+        part of each sampled matrix and leaves the estimates intact.
+        """
+        tolerances = np.array([absolute_tolerance, relative_tolerance])
+        if not np.all(np.isfinite(tolerances)) or np.any(tolerances < 0):
+            raise ValueError("Eigenvalue tolerances must be finite and nonnegative.")
+
+        matrices = np.moveaxis(self.S, -1, 0)
+        symmetric = 0.5 * (matrices + matrices.swapaxes(-1, -2))
+        eigenvalues = np.linalg.eigvalsh(symmetric)
+        minimum = eigenvalues[:, 0]
+        scale = np.max(np.abs(eigenvalues), axis=1)
+        return StructureFactorDiagnostics(
+            wavenumber=self.wavenumber,
+            minimum_eigenvalues=minimum,
+            negative_mask=minimum < -(absolute_tolerance + relative_tolerance * scale),
+        )
 
     def scattering_inputs(self) -> tuple[Any, np.ndarray, Any]:
         """

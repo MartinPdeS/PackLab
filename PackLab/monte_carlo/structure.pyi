@@ -1,6 +1,15 @@
 from typing import Any, Literal
 import numpy as np
 
+class StructureFactorDiagnostics:
+    wavenumber: Any
+    minimum_eigenvalues: np.ndarray
+    negative_mask: np.ndarray
+    @property
+    def flagged_wavenumbers(self) -> Any: ...
+    @property
+    def has_negative_modes(self) -> bool: ...
+
 class EmpiricalStructure:
     source: str
     densities: Any
@@ -16,6 +25,9 @@ class EmpiricalStructure:
     def pair_correlations(self) -> np.ndarray: ...
     @property
     def structure_factors(self) -> np.ndarray: ...
+    def diagnose_structure_factors(
+        self, *, absolute_tolerance: float = ..., relative_tolerance: float = ...
+    ) -> StructureFactorDiagnostics: ...
     def scattering_inputs(self) -> tuple[Any, Any, Any]: ...
 
 def empirical_structure(

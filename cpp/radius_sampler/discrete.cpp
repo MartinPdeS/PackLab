@@ -108,3 +108,10 @@ Discrete::to_bins() const
     }
     return {radii, weights_};
 }
+
+std::pair<std::vector<double>, std::vector<double>> Discrete::proposal_bins() const {
+    if (bin_edges_.empty())
+        return {};
+
+    return to_bins();
+}

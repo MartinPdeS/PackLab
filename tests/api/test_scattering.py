@@ -3,7 +3,12 @@
 import numpy as np
 import pytest
 from PackLab import analytical, monte_carlo
-from PackLab.scattering import ScatteringData, ScatteringDataset, compute_scattering_amplitudes
+from PackLab.scattering import (
+    AngularScatteringResult,
+    ScatteringData,
+    ScatteringDataset,
+    compute_scattering_amplitudes,
+)
 from PackLab.scattering import model
 from PackLab.units import ureg
 
@@ -147,7 +152,9 @@ def test_scattering_dataset_lazily_processes_and_uses_its_angle_grid():
 def test_scattering_dataset_rejects_uncovered_wavenumbers_and_bad_shapes():
     dataset = _dataset(np.array([0.0, np.pi / 2, np.pi]) * ureg.radian)
 
-    with pytest.raises(ValueError, match="does not cover"):
+    with pytest.raises(
+        ValueError, match=r"Available range \[0.0, 1.0\] 1/m\. Required range \[0.0, 2.0\] 1/m"
+    ):
         dataset.get_interpolated_H(
             np.zeros((1, 1, 2)),
             np.array([0.0, 1.0]) / ureg.meter,
@@ -273,6 +280,13 @@ def test_scattering_accepts_structure_results_and_checks_species_order(monkeypat
         structure=structure, include_correlations=False
     ) == dataset.get_mu_independant(structure.densities)
 
+    dataset.k = 1e9 / ureg.meter
+    np.testing.assert_array_equal(dataset.required_wavenumber_range.magnitude, [0.0, 2e9])
+    guidance = "radial bin width" if empirical else "explicit wavenumber grid"
+    for scattering_method in (dataset.scattering_coefficient, dataset.angular_scattering):
+        with pytest.raises(ValueError, match=rf"Available range .*Required range .*{guidance}"):
+            scattering_method(structure=structure)
+
     dataset.reverse()
     with pytest.raises(ValueError, match="species order"):
         dataset.scattering_coefficient(structure=structure)
@@ -294,3 +308,82 @@ def test_scattering_accepts_explicit_physical_polar_angles(monkeypatch):
     )
     np.testing.assert_array_equal(dataset.polar_angles.to("degree").magnitude, angles.magnitude)
     np.testing.assert_allclose(dataset[0].S1.magnitude, angles.to("radian").magnitude)
+
+
+def test_integrate_solid_angle_on_a_partial_polar_grid():
+    """Integrate a known pattern over a polar cap and retain coefficient units."""
+    polar_angles = np.linspace(0, 60, 481) * ureg.degree
+    azimuth_angles = np.linspace(0, 360, 33) * ureg.degree
+    differential = (
+        3 * (1 + 0.5 * np.cos(azimuth_angles.to("radian").magnitude))
+        * np.ones((polar_angles.size, 1))
+        / ureg.millimeter / ureg.steradian
+    )
+    result = AngularScatteringResult(polar_angles, azimuth_angles, differential)
+
+    np.testing.assert_allclose(result.azimuth_average().to("1/mm/steradian").magnitude, 3)
+    # A cap ending at pi/3 subtends 2*pi*(1-cos(pi/3)) = pi steradians.
+    assert result.integrate_solid_angle().to("1/mm").magnitude == pytest.approx(3 * np.pi, rel=1e-6)
+
+
+def test_pymiesim_binary_scattering_matches_explicit_species_sum():
+    """Compare two-species angular scattering with a direct polarized pair sum."""
+    pytest.importorskip("PyMieSim")
+    radii = np.array([75.0, 125.0]) * ureg.nanometer
+    wavelength = 532 * ureg.nanometer
+    medium = 1.33
+    medium_wavenumber = 2 * np.pi * medium / wavelength.to("meter").magnitude
+    structure = analytical.PercusYevickSolver.from_composition(
+        radii=radii,
+        number_fractions=[0.6, 0.4],
+        volume_fraction=0.12,
+        wavenumber=np.linspace(0, 4e7, 401) / ureg.meter,
+    ).compute_structure_factors()
+    dataset = compute_scattering_amplitudes(
+        wavelength=wavelength,
+        diameters=2 * radii,
+        material=1.59,
+        medium=medium,
+        polar_angles=np.linspace(0, 180, 721) * ureg.degree,
+    )
+    result = dataset.angular_scattering(structure=structure, azimuth_samples=17)
+    polar = result.polar_angles.to("radian").magnitude
+    azimuth = result.azimuth_angles.to("radian").magnitude
+    wavevectors = structure.wavenumber.to("1/meter").magnitude
+    momentum_transfer = 2 * medium_wavenumber * np.sin(polar / 2)
+    first, second = structure.densities.to("1/meter**3").magnitude
+    factors = structure.structure_factors
+    diagonal_first = np.interp(momentum_transfer, wavevectors, factors[0, 0])
+    diagonal_second = np.interp(momentum_transfer, wavevectors, factors[1, 1])
+    cross_factor = np.interp(momentum_transfer, wavevectors, factors[0, 1])
+
+    # The symmetric off-diagonal terms combine into twice the real interference term.
+    polarized_sums = []
+    without_cross = []
+    for component in ("S1", "S2"):
+        amplitude_first = getattr(dataset[0], component).magnitude
+        amplitude_second = getattr(dataset[1], component).magnitude
+        diagonal = (
+            first * diagonal_first * np.abs(amplitude_first)**2
+            + second * diagonal_second * np.abs(amplitude_second)**2
+        )
+        cross = 2 * np.sqrt(first * second) * cross_factor * np.real(
+            amplitude_first * amplitude_second.conj()
+        )
+        without_cross.append(diagonal / medium_wavenumber**2)
+        polarized_sums.append((diagonal + cross) / medium_wavenumber**2)
+
+    perpendicular, parallel = polarized_sums
+    expected = perpendicular[:, None] * np.sin(azimuth)**2 + parallel[:, None] * np.cos(azimuth)**2
+    measured = result.differential_scattering_coefficient.to("1/meter/steradian").magnitude
+    np.testing.assert_allclose(measured, expected, rtol=2e-12)
+    assert np.max(np.abs(perpendicular - without_cross[0])) > 0.1 * np.max(perpendicular)
+
+    # The two linear polarizations have the same integrated azimuth weight pi.
+    expected_total = np.pi * np.trapezoid((perpendicular + parallel) * np.sin(polar), x=polar)
+    np.testing.assert_allclose(
+        result.integrate_solid_angle().to("1/meter").magnitude, expected_total, rtol=2e-12
+    )
+    total = dataset.scattering_coefficient(structure=structure, azimuth_samples=17)
+    # Compare against Csca plus the correlation correction with finite-angle quadrature.
+    np.testing.assert_allclose(total.to("1/meter").magnitude, expected_total, rtol=1e-5)
