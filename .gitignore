@@ -3,6 +3,7 @@
 /*
 
 # Except ...
+!/.clang-format
 !.github
 !conda.recipe
 !conda.recipe/meta.yaml
