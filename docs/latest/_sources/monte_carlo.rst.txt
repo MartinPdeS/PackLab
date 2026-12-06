@@ -27,6 +27,7 @@ log-normal, and discrete distributions.
        median_radius=150 * ureg.nanometer,
        geometric_standard_deviation=1.15,
        maximum_radius_clip=250 * ureg.nanometer,
+       bins=4,
    )
 
 Run RSA
@@ -41,6 +42,11 @@ optional and stops the simulation as soon as the requested fraction is reached.
    options = monte_carlo.RSAOptions(maximum_attempts=100_000, target_packing_fraction=0.15)
    result = monte_carlo.RSASimulator(domain=domain, radius_sampler=radii, options=options).run()
 
+Check ``result.stop_reason`` and ``result.achieved_volume_fraction`` after a
+run. ``result.target_reached`` is a boolean when a positive target was set
+and ``None`` otherwise. The result can contain a valid configuration even
+when an attempt limit stops the run before the requested target.
+
 Inspecting results
 ------------------
 
@@ -52,6 +58,24 @@ box dimensions at the end of its RSA run or Metropolis sweep call. For example:
 
    print(result)
    figure = result.plot_packing_3d()
+
+Compare the requested and achieved mixture on the same class axis:
+
+.. code-block:: python
+
+   composition = result.composition
+   print(composition.class_indices, composition.counts)
+   print(composition.requested_number_fractions, composition.number_fractions)
+   print(composition.requested_volume_fractions, composition.volume_fractions)
+
+``volume_fractions`` are fractions of the entire box. Use
+``solid_volume_shares`` to compare each class's share of the occupied
+volume. Requested number fractions describe the candidate distribution,
+before rejection. If a target packing fraction was set, multiplying that
+target by the requested solid-volume shares gives the requested volume
+fractions. Empty classes remain in the report. An unbinned sampler has one
+aggregate class, and a result without recorded proposal metadata only
+provides achieved composition.
 
 Compute partial radial pair correlations directly from the result:
 
@@ -66,6 +90,22 @@ The bin centres have length units. The first two axes of
 the distance bin. Choose the bin count for the distances you need to resolve.
 Periodic domains are generally the right choice for bulk correlation estimates
 because they avoid treating the box faces as physical boundaries.
+
+Check empirical structure factors before using them in scattering:
+
+.. code-block:: python
+
+   structure = monte_carlo.empirical_structure(result, n_bins=80)
+   diagnostic = structure.diagnose_structure_factors()
+   if diagnostic.has_negative_modes:
+       print(diagnostic.flagged_wavenumbers)
+
+The partial structure-factor matrix is a density covariance, so appreciably
+negative eigenvalues flag wavenumbers where the estimate warrants further
+checks. Inspect ``diagnostic.minimum_eigenvalues`` across the full grid.
+Check sensitivity to box size, pair sampling, and binning before using
+flagged values in a scattering prediction. The diagnostic applies a numerical
+tolerance and leaves the estimated matrix intact.
 
 Equilibrating a configuration with Metropolis moves
 ---------------------------------------------------

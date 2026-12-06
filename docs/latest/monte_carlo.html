@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Monte-Carlo packings &#8212; PackLab 0.9.0 documentation</title>
+    <title>Monte-Carlo packings &#8212; PackLab 0.10.0 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=a82ae3da"></script>
+    <script src="_static/documentation_options.js?v=7e54ce6f"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PackLab/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.10.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.9.0" />
+  <meta name="docsearch:version" content="0.10.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -563,6 +563,7 @@ log-normal, and discrete distributions.</p>
     <span class="n">median_radius</span><span class="o">=</span><span class="mi">150</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span>
     <span class="n">geometric_standard_deviation</span><span class="o">=</span><span class="mf">1.15</span><span class="p">,</span>
     <span class="n">maximum_radius_clip</span><span class="o">=</span><span class="mi">250</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span>
+    <span class="n">bins</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -576,6 +577,10 @@ optional and stops the simulation as soon as the requested fraction is reached.<
 <span class="n">result</span> <span class="o">=</span> <span class="n">monte_carlo</span><span class="o">.</span><span class="n">RSASimulator</span><span class="p">(</span><span class="n">domain</span><span class="o">=</span><span class="n">domain</span><span class="p">,</span> <span class="n">radius_sampler</span><span class="o">=</span><span class="n">radii</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 </pre></div>
 </div>
+<p>Check <code class="docutils literal notranslate"><span class="pre">result.stop_reason</span></code> and <code class="docutils literal notranslate"><span class="pre">result.achieved_volume_fraction</span></code> after a
+run. <code class="docutils literal notranslate"><span class="pre">result.target_reached</span></code> is a boolean when a positive target was set
+and <code class="docutils literal notranslate"><span class="pre">None</span></code> otherwise. The result can contain a valid configuration even
+when an attempt limit stops the run before the requested target.</p>
 </section>
 <section id="inspecting-results">
 <h2>Inspecting results<a class="headerlink" href="#inspecting-results" title="Link to this heading">#</a></h2>
@@ -586,6 +591,21 @@ box dimensions at the end of its RSA run or Metropolis sweep call. For example:<
 <span class="n">figure</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">plot_packing_3d</span><span class="p">()</span>
 </pre></div>
 </div>
+<p>Compare the requested and achieved mixture on the same class axis:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">composition</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">composition</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">composition</span><span class="o">.</span><span class="n">class_indices</span><span class="p">,</span> <span class="n">composition</span><span class="o">.</span><span class="n">counts</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">composition</span><span class="o">.</span><span class="n">requested_number_fractions</span><span class="p">,</span> <span class="n">composition</span><span class="o">.</span><span class="n">number_fractions</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">composition</span><span class="o">.</span><span class="n">requested_volume_fractions</span><span class="p">,</span> <span class="n">composition</span><span class="o">.</span><span class="n">volume_fractions</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">volume_fractions</span></code> are fractions of the entire box. Use
+<code class="docutils literal notranslate"><span class="pre">solid_volume_shares</span></code> to compare each class’s share of the occupied
+volume. Requested number fractions describe the candidate distribution,
+before rejection. If a target packing fraction was set, multiplying that
+target by the requested solid-volume shares gives the requested volume
+fractions. Empty classes remain in the report. An unbinned sampler has one
+aggregate class, and a result without recorded proposal metadata only
+provides achieved composition.</p>
 <p>Compute partial radial pair correlations directly from the result:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">centers</span><span class="p">,</span> <span class="n">partial_pair_correlations</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">compute_partial_pair_correlation_function</span><span class="p">(</span>
     <span class="n">n_bins</span><span class="o">=</span><span class="mi">80</span><span class="p">,</span>
@@ -597,6 +617,19 @@ box dimensions at the end of its RSA run or Metropolis sweep call. For example:<
 the distance bin. Choose the bin count for the distances you need to resolve.
 Periodic domains are generally the right choice for bulk correlation estimates
 because they avoid treating the box faces as physical boundaries.</p>
+<p>Check empirical structure factors before using them in scattering:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">structure</span> <span class="o">=</span> <span class="n">monte_carlo</span><span class="o">.</span><span class="n">empirical_structure</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">n_bins</span><span class="o">=</span><span class="mi">80</span><span class="p">)</span>
+<span class="n">diagnostic</span> <span class="o">=</span> <span class="n">structure</span><span class="o">.</span><span class="n">diagnose_structure_factors</span><span class="p">()</span>
+<span class="k">if</span> <span class="n">diagnostic</span><span class="o">.</span><span class="n">has_negative_modes</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">diagnostic</span><span class="o">.</span><span class="n">flagged_wavenumbers</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The partial structure-factor matrix is a density covariance, so appreciably
+negative eigenvalues flag wavenumbers where the estimate warrants further
+checks. Inspect <code class="docutils literal notranslate"><span class="pre">diagnostic.minimum_eigenvalues</span></code> across the full grid.
+Check sensitivity to box size, pair sampling, and binning before using
+flagged values in a scattering prediction. The diagnostic applies a numerical
+tolerance and leaves the estimated matrix intact.</p>
 </section>
 <section id="equilibrating-a-configuration-with-metropolis-moves">
 <h2>Equilibrating a configuration with Metropolis moves<a class="headerlink" href="#equilibrating-a-configuration-with-metropolis-moves" title="Link to this heading">#</a></h2>

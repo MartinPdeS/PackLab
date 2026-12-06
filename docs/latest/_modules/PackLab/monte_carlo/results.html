@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PackLab.monte_carlo.results &#8212; PackLab 0.9.0 documentation</title>
+    <title>PackLab.monte_carlo.results &#8212; PackLab 0.10.0 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=a82ae3da"></script>
+    <script src="../../../_static/documentation_options.js?v=7e54ce6f"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PackLab/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.10.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.9.0" />
+  <meta name="docsearch:version" content="0.10.0" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -495,12 +495,13 @@
                 <article class="bd-article">
                   
   <h1>Source code for PackLab.monte_carlo.results</h1><div class="highlight"><pre>
-<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">cached_property</span>
+<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">cached_property</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">wraps</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">plotly.graph_objects</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">go</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit.units</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit.units</span><span class="w"> </span><span class="kn">import</span> <span class="n">Length</span><span class="p">,</span> <span class="n">ureg</span>
 
 
 <div class="viewcode-block" id="post_mpl_plot">
@@ -516,6 +517,51 @@
         <span class="k">return</span> <span class="n">figure</span>
 
     <span class="k">return</span> <span class="n">wrapper</span></div>
+
+
+
+<div class="viewcode-block" id="PackingComposition">
+<a class="viewcode-back" href="../../../code.html#PackLab.monte_carlo.results.PackingComposition">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">kw_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PackingComposition</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Requested and achieved composition on the same radius-class axis.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    class_indices : ndarray of int, shape (n_classes,)</span>
+<span class="sd">        Class labels used by the packing, including empty classes.</span>
+<span class="sd">    mean_radii : Length, shape (n_classes,)</span>
+<span class="sd">        Mean accepted radius in each class. Empty classes have NaN radii.</span>
+<span class="sd">    counts : ndarray of int, shape (n_classes,)</span>
+<span class="sd">        Number of accepted spheres per class.</span>
+<span class="sd">    number_fractions : ndarray, shape (n_classes,)</span>
+<span class="sd">        Fraction of accepted spheres per class.</span>
+<span class="sd">    solid_volume_shares : ndarray, shape (n_classes,)</span>
+<span class="sd">        Fraction of occupied volume contributed by each class.</span>
+<span class="sd">    volume_fractions : ndarray, shape (n_classes,)</span>
+<span class="sd">        Fraction of the entire box occupied by each class.</span>
+<span class="sd">    requested_number_fractions, requested_solid_volume_shares : ndarray or None</span>
+<span class="sd">        Candidate distribution on the same class axis, if recorded.</span>
+<span class="sd">    requested_volume_fractions : ndarray or None</span>
+<span class="sd">        Candidate solid-volume shares scaled by the total RSA packing target,</span>
+<span class="sd">        when both the proposal distribution and target are available.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    An empty packing has zero achieved number fractions and solid-volume</span>
+<span class="sd">    shares. The requested fractions describe the sampler before geometric</span>
+<span class="sd">    rejection. The simulator does not set a requested count per class.</span>
+<span class="sd">    """</span>
+
+    <span class="n">class_indices</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">mean_radii</span><span class="p">:</span> <span class="n">Length</span>
+    <span class="n">counts</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">number_fractions</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">solid_volume_shares</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">volume_fractions</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">requested_number_fractions</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">requested_solid_volume_shares</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">requested_volume_fractions</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span></div>
 
 
 
@@ -544,6 +590,93 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">binding</span> <span class="o">=</span> <span class="n">binding</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">source</span> <span class="o">=</span> <span class="n">source</span> <span class="ow">or</span> <span class="s2">"unknown"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">run_metadata</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">run_metadata</span> <span class="ow">or</span> <span class="p">{})</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Summarize the configuration and any recorded RSA stopping outcome."""</span>
+        <span class="n">summary</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"PackingResult(source=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="si">!r}</span><span class="s2">, spheres=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">statistics</span><span class="o">.</span><span class="n">sphere_count</span><span class="si">}</span><span class="s2">, "</span>
+            <span class="sa">f</span><span class="s2">"achieved_volume_fraction=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">achieved_volume_fraction</span><span class="si">:</span><span class="s2">.6g</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">stop_reason</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">summary</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">", stop_reason=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">stop_reason</span><span class="si">!r}</span><span class="s2">"</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">target_reached</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">summary</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">", target_reached=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">target_reached</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">return</span> <span class="n">summary</span> <span class="o">+</span> <span class="s2">")"</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">achieved_volume_fraction</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the geometric fraction of the box occupied by the spheres."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">statistics</span><span class="o">.</span><span class="n">packing_fraction_geometry</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">stop_reason</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the RSA stopping criterion, or None when no reason was recorded.</span>
+
+<span class="sd">        RSA reports the option name. If several criteria are satisfied, the</span>
+<span class="sd">        precedence is maximum spheres, target fraction, consecutive rejections,</span>
+<span class="sd">        then maximum attempts.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">run_metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"stop_reason"</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">target_reached</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Report whether the final packing met its requested RSA volume fraction.</span>
+
+<span class="sd">        A result with no active target has no target outcome and returns None.</span>
+<span class="sd">        """</span>
+        <span class="n">target</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">run_metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"target_packing_fraction"</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">target</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">achieved_volume_fraction</span> <span class="o">&gt;=</span> <span class="n">target</span>
+
+    <span class="nd">@cached_property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">composition</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PackingComposition</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Compare realized radius-class counts and fractions with any recorded RSA request."""</span>
+        <span class="n">requested</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">run_metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"requested_composition"</span><span class="p">)</span>
+        <span class="n">box_fractions</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">partial_volume_fractions</span>
+        <span class="n">number_of_classes</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">box_fractions</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">requested</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">number_of_classes</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">number_of_classes</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">requested</span><span class="p">[</span><span class="s2">"number_fractions"</span><span class="p">]))</span>
+
+        <span class="n">radii_m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">radii</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"meter"</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span><span class="p">)</span>
+        <span class="n">classes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sphere_configuration</span><span class="o">.</span><span class="n">classes_index</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">intp</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">classes</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+            <span class="n">classes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">radii_m</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">intp</span><span class="p">)</span>
+        <span class="n">counts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">classes</span><span class="p">,</span> <span class="n">minlength</span><span class="o">=</span><span class="n">number_of_classes</span><span class="p">)</span>
+        <span class="n">radius_sums</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">classes</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">radii_m</span><span class="p">,</span> <span class="n">minlength</span><span class="o">=</span><span class="n">number_of_classes</span><span class="p">)</span>
+        <span class="n">mean_radii</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span>
+            <span class="n">radius_sums</span><span class="p">,</span> <span class="n">counts</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">number_of_classes</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">),</span> <span class="n">where</span><span class="o">=</span><span class="n">counts</span> <span class="o">&gt;</span> <span class="mi">0</span>
+        <span class="p">)</span>
+        <span class="n">volume_fractions</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">number_of_classes</span><span class="p">)</span>
+        <span class="n">volume_fractions</span><span class="p">[:</span> <span class="nb">len</span><span class="p">(</span><span class="n">box_fractions</span><span class="p">)]</span> <span class="o">=</span> <span class="n">box_fractions</span>
+        <span class="n">occupied_fraction</span> <span class="o">=</span> <span class="n">volume_fractions</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="n">solid_volume_shares</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">volume_fractions</span> <span class="o">/</span> <span class="n">occupied_fraction</span> <span class="k">if</span> <span class="n">occupied_fraction</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">volume_fractions</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="p">)</span>
+
+        <span class="n">requested_number_fractions</span> <span class="o">=</span> <span class="n">requested_volume_shares</span> <span class="o">=</span> <span class="n">requested_box_fractions</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">requested</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">requested_number_fractions</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">number_of_classes</span><span class="p">)</span>
+            <span class="n">requested_volume_shares</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">number_of_classes</span><span class="p">)</span>
+            <span class="n">requested_number</span> <span class="o">=</span> <span class="n">requested</span><span class="p">[</span><span class="s2">"number_fractions"</span><span class="p">]</span>
+            <span class="n">requested_volume</span> <span class="o">=</span> <span class="n">requested</span><span class="p">[</span><span class="s2">"solid_volume_shares"</span><span class="p">]</span>
+            <span class="n">requested_number_fractions</span><span class="p">[:</span> <span class="nb">len</span><span class="p">(</span><span class="n">requested_number</span><span class="p">)]</span> <span class="o">=</span> <span class="n">requested_number</span>
+            <span class="n">requested_volume_shares</span><span class="p">[:</span> <span class="nb">len</span><span class="p">(</span><span class="n">requested_volume</span><span class="p">)]</span> <span class="o">=</span> <span class="n">requested_volume</span>
+            <span class="n">target</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">run_metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"target_packing_fraction"</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">target</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+                <span class="n">requested_box_fractions</span> <span class="o">=</span> <span class="n">target</span> <span class="o">*</span> <span class="n">requested_volume_shares</span>
+
+        <span class="k">return</span> <span class="n">PackingComposition</span><span class="p">(</span>
+            <span class="n">class_indices</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">number_of_classes</span><span class="p">),</span>
+            <span class="n">mean_radii</span><span class="o">=</span><span class="n">mean_radii</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span>
+            <span class="n">counts</span><span class="o">=</span><span class="n">counts</span><span class="p">,</span>
+            <span class="n">number_fractions</span><span class="o">=</span><span class="n">counts</span> <span class="o">/</span> <span class="n">radii_m</span><span class="o">.</span><span class="n">size</span> <span class="k">if</span> <span class="n">radii_m</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">number_of_classes</span><span class="p">),</span>
+            <span class="n">solid_volume_shares</span><span class="o">=</span><span class="n">solid_volume_shares</span><span class="p">,</span>
+            <span class="n">volume_fractions</span><span class="o">=</span><span class="n">volume_fractions</span><span class="p">,</span>
+            <span class="n">requested_number_fractions</span><span class="o">=</span><span class="n">requested_number_fractions</span><span class="p">,</span>
+            <span class="n">requested_solid_volume_shares</span><span class="o">=</span><span class="n">requested_volume_shares</span><span class="p">,</span>
+            <span class="n">requested_volume_fractions</span><span class="o">=</span><span class="n">requested_box_fractions</span><span class="p">,</span>
+        <span class="p">)</span>
 
 <div class="viewcode-block" id="PackingResult.save">
 <a class="viewcode-back" href="../../../code.html#PackLab.monte_carlo.results.PackingResult.save">[docs]</a>

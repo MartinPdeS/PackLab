@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Getting started &#8212; PackLab 0.9.0 documentation</title>
+    <title>Getting started &#8212; PackLab 0.10.0 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=a82ae3da"></script>
+    <script src="_static/documentation_options.js?v=7e54ce6f"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PackLab/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.10.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.9.0" />
+  <meta name="docsearch:version" content="0.10.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -538,8 +538,8 @@ structure-factor calculations:</p>
 </div>
 <p>PackLab uses Pint-compatible quantities. Give all dimensional inputs units;
 results retain them as well.</p>
-<section id="minimal-rsa-simulation">
-<h2>Minimal RSA simulation<a class="headerlink" href="#minimal-rsa-simulation" title="Link to this heading">#</a></h2>
+<section id="get-particle-positions">
+<h2>Get particle positions<a class="headerlink" href="#get-particle-positions" title="Link to this heading">#</a></h2>
 <p>The following creates a small periodic packing of spheres with uniformly
 sampled radii. It is deliberately small so it can serve as a first smoke test;
 increase the domain size and proposal budget for production work.</p>
@@ -562,24 +562,73 @@ increase the domain size and proposal budget for production work.</p>
     <span class="n">target_packing_fraction</span><span class="o">=</span><span class="mf">0.08</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="n">result</span> <span class="o">=</span> <span class="n">monte_carlo</span><span class="o">.</span><span class="n">RSASimulator</span><span class="p">(</span><span class="n">domain</span><span class="o">=</span><span class="n">domain</span><span class="p">,</span> <span class="n">radius_sampler</span><span class="o">=</span><span class="n">sampler</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">statistics</span><span class="o">.</span><span class="n">packing_fraction_geometry</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">positions</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">stop_reason</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">result</span><span class="o">.</span><span class="n">target_reached</span>
+<span class="k">assert</span> <span class="mf">0.08</span> <span class="o">&lt;=</span> <span class="n">result</span><span class="o">.</span><span class="n">achieved_volume_fraction</span> <span class="o">&lt;</span> <span class="mf">0.081</span>
 </pre></div>
 </div>
-<p>The printed geometric packing fraction should be close to 0.08.
-<code class="docutils literal notranslate"><span class="pre">PackingResult</span></code> stores the accepted centres, sampled radii, and derived
-statistics. The default sampler draws continuous radii and groups them into
-one class for correlation estimates. Choose a positive <code class="docutils literal notranslate"><span class="pre">bins</span></code> value to
-sample discretized radii and resolve correlations by radius class. See
-<a class="reference internal" href="monte_carlo.html"><span class="doc">Monte-Carlo packings</span></a> for inspecting and plotting a result, and
-<a class="reference internal" href="gallery/index.html"><span class="doc">Examples</span></a> for complete runnable examples.</p>
+<p>The position array has one row per sphere and three columns, with length units.
+<code class="docutils literal notranslate"><span class="pre">target_reached</span></code> distinguishes an achieved target from a run that ended on
+an attempt or rejection limit. The sampler draws continuous radii and groups
+them into one class for correlations. See <a class="reference internal" href="monte_carlo.html"><span class="doc">Monte-Carlo packings</span></a> for sampling,
+statistics, and plots.</p>
 </section>
-<section id="choosing-a-workflow">
-<h2>Choosing a workflow<a class="headerlink" href="#choosing-a-workflow" title="Link to this heading">#</a></h2>
-<p>Use <a class="reference internal" href="code.html#module-PackLab.monte_carlo" title="PackLab.monte_carlo"><code class="xref py py-mod docutils literal notranslate"><span class="pre">PackLab.monte_carlo</span></code></a> when you need an explicit configuration or a
-specific radius distribution. Use <a class="reference internal" href="code.html#module-PackLab.analytical" title="PackLab.analytical"><code class="xref py py-mod docutils literal notranslate"><span class="pre">PackLab.analytical</span></code></a> for fast
-Percus–Yevick predictions over a wave-vector grid. The two workflows can be
-compared through their pair correlations or structure factors, but they are not
-interchangeable models.</p>
+<section id="compute-a-structure-factor">
+<h2>Compute a structure factor<a class="headerlink" href="#compute-a-structure-factor" title="Link to this heading">#</a></h2>
+<p>Use Percus–Yevick for the bulk equilibrium structure of a hard-sphere mixture.
+The output contains one reciprocal-space curve for each pair of species.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PackLab</span><span class="w"> </span><span class="kn">import</span> <span class="n">analytical</span><span class="p">,</span> <span class="n">ureg</span>
+
+<span class="n">solver</span> <span class="o">=</span> <span class="n">analytical</span><span class="o">.</span><span class="n">PercusYevickSolver</span><span class="o">.</span><span class="n">from_composition</span><span class="p">(</span>
+    <span class="n">radii</span><span class="o">=</span><span class="p">[</span><span class="mi">75</span><span class="p">,</span> <span class="mi">125</span><span class="p">]</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span>
+    <span class="n">number_fractions</span><span class="o">=</span><span class="p">[</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">],</span>
+    <span class="n">volume_fraction</span><span class="o">=</span><span class="mf">0.12</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">structure</span> <span class="o">=</span> <span class="n">solver</span><span class="o">.</span><span class="n">compute_structure_factors</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">structure</span><span class="o">.</span><span class="n">wavenumber</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">structure</span><span class="o">.</span><span class="n">structure_factors</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+
+<span class="c1"># The cutoff for a pair of 75 nm spheres is 150 nm.</span>
+<span class="n">check</span> <span class="o">=</span> <span class="n">solver</span><span class="o">.</span><span class="n">compute</span><span class="p">(</span><span class="n">distances</span><span class="o">=</span><span class="p">[</span><span class="mi">50</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">]</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_array_equal</span><span class="p">(</span><span class="n">check</span><span class="o">.</span><span class="n">pair_correlations</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">compute_structure_factors()</span></code> when you only need reciprocal space.
+Use <code class="docutils literal notranslate"><span class="pre">compute(distances=...)</span></code> when you also need real-space correlations.
+See <a class="reference internal" href="analytical.html"><span class="doc">Analytical structure factors</span></a> for grid controls and model assumptions.</p>
+</section>
+<section id="predict-scattering">
+<h2>Predict scattering<a class="headerlink" href="#predict-scattering" title="Link to this heading">#</a></h2>
+<p>With the scattering extra installed, combine equilibrium structure with
+single-particle optical amplitudes. The default polar grid covers the full sphere.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PackLab</span><span class="w"> </span><span class="kn">import</span> <span class="n">analytical</span><span class="p">,</span> <span class="n">scattering</span><span class="p">,</span> <span class="n">ureg</span>
+
+<span class="n">radii</span> <span class="o">=</span> <span class="p">[</span><span class="mi">75</span><span class="p">,</span> <span class="mi">125</span><span class="p">]</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span>
+<span class="n">solver</span> <span class="o">=</span> <span class="n">analytical</span><span class="o">.</span><span class="n">PercusYevickSolver</span><span class="o">.</span><span class="n">from_composition</span><span class="p">(</span>
+    <span class="n">radii</span><span class="o">=</span><span class="n">radii</span><span class="p">,</span>
+    <span class="n">number_fractions</span><span class="o">=</span><span class="p">[</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">],</span>
+    <span class="n">volume_fraction</span><span class="o">=</span><span class="mf">0.12</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">structure</span> <span class="o">=</span> <span class="n">solver</span><span class="o">.</span><span class="n">compute_structure_factors</span><span class="p">()</span>
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">scattering</span><span class="o">.</span><span class="n">compute_scattering_amplitudes</span><span class="p">(</span>
+    <span class="n">wavelength</span><span class="o">=</span><span class="mi">532</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span>
+    <span class="n">diameters</span><span class="o">=</span><span class="mi">2</span> <span class="o">*</span> <span class="n">radii</span><span class="p">,</span>
+    <span class="n">material</span><span class="o">=</span><span class="mf">1.59</span><span class="p">,</span>
+    <span class="n">medium</span><span class="o">=</span><span class="mf">1.33</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">angular</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">angular_scattering</span><span class="p">(</span><span class="n">structure</span><span class="o">=</span><span class="n">structure</span><span class="p">)</span>
+<span class="n">total</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">scattering_coefficient</span><span class="p">(</span><span class="n">structure</span><span class="o">=</span><span class="n">structure</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span><span class="p">(</span>
+    <span class="n">angular</span><span class="o">.</span><span class="n">integrate_solid_angle</span><span class="p">()</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"1/meter"</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span><span class="p">,</span>
+    <span class="n">total</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"1/meter"</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span><span class="p">,</span>
+    <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>The total integrates over all directions. The angular integral approaches it
+as the sampling grid is refined. See <a class="reference internal" href="scattering.html"><span class="doc">Scattering calculations</span></a> for plotting and what
+to do when the structure grid does not cover the optical angles.</p>
 </section>
 <section id="further-guides">
 <h2>Further guides<a class="headerlink" href="#further-guides" title="Link to this heading">#</a></h2>
@@ -614,8 +663,9 @@ for Conda installation and reproducibility guidance.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#minimal-rsa-simulation">Minimal RSA simulation</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-a-workflow">Choosing a workflow</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#get-particle-positions">Get particle positions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-a-structure-factor">Compute a structure factor</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#predict-scattering">Predict scattering</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#further-guides">Further guides</a></li>
 </ul>
   </nav></div>

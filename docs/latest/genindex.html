@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Index &#8212; PackLab 0.9.0 documentation</title>
+    <title>Index &#8212; PackLab 0.10.0 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=a82ae3da"></script>
+    <script src="_static/documentation_options.js?v=7e54ce6f"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PackLab/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.10.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.9.0" />
+  <meta name="docsearch:version" content="0.10.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -512,6 +512,8 @@
       </ul></li>
       <li><a href="code.html#PackLab.monte_carlo.metropolis.MetropolisStatistics.accepted_moves">accepted_moves (MetropolisStatistics property)</a>
 </li>
+      <li><a href="code.html#PackLab.monte_carlo.results.PackingResult.achieved_volume_fraction">achieved_volume_fraction (PackingResult property)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#PackLab.scattering.ScatteringDataset.angular_scattering">angular_scattering() (ScatteringDataset method)</a>, <a href="code.html#PackLab.scattering.data.ScatteringDataset.angular_scattering">[1]</a>
@@ -531,6 +533,8 @@
       <li><a href="code.html#PackLab.monte_carlo.metropolis.MetropolisStatistics.attempted_moves">attempted_moves (MetropolisStatistics property)</a>
 </li>
       <li><a href="code.html#PackLab.scattering.AngularScatteringResult.azimuth_angles">azimuth_angles (AngularScatteringResult attribute)</a>, <a href="code.html#PackLab.scattering.data.AngularScatteringResult.azimuth_angles">[1]</a>
+</li>
+      <li><a href="code.html#PackLab.scattering.AngularScatteringResult.azimuth_average">azimuth_average() (AngularScatteringResult method)</a>, <a href="code.html#PackLab.scattering.data.AngularScatteringResult.azimuth_average">[1]</a>
 </li>
   </ul></td>
 </tr></table>
@@ -552,11 +556,17 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#PackLab.monte_carlo.estimator.PackingEstimate.centers">centers (PackingEstimate property)</a>
 </li>
+      <li><a href="code.html#PackLab.monte_carlo.results.PackingComposition.class_indices">class_indices (PackingComposition attribute)</a>
+</li>
+      <li><a href="code.html#PackLab.monte_carlo.structure.EmpiricalStructure.classes">classes (EmpiricalStructure attribute)</a>
+</li>
       <li><a href="code.html#PackLab.monte_carlo.simulator.PackingConfiguration.classes_index">classes_index (PackingConfiguration property)</a>
 </li>
       <li><a href="code.html#PackLab.monte_carlo.estimator.EstimatorStatistics.completed_samples">completed_samples (EstimatorStatistics property)</a>
 </li>
       <li><a href="code.html#PackLab.monte_carlo.metropolis.MetropolisStatistics.completed_sweeps">completed_sweeps (MetropolisStatistics property)</a>
+</li>
+      <li><a href="code.html#PackLab.monte_carlo.results.PackingResult.composition">composition (PackingResult property)</a>
 </li>
       <li><a href="code.html#PackLab.analytical.solver.PercusYevickSolver.compute">compute() (PercusYevickSolver method)</a>
 </li>
@@ -568,14 +578,14 @@
         <li><a href="code.html#PackLab.monte_carlo.results.PackingResult.compute_partial_pair_correlation_function">(PackingResult method)</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#PackLab.scattering.compute_scattering_amplitudes">compute_scattering_amplitudes() (in module PackLab.scattering)</a>
 
       <ul>
         <li><a href="code.html#PackLab.scattering.model.compute_scattering_amplitudes">(in module PackLab.scattering.model)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#PackLab.analytical.solver.PercusYevickSolver.compute_structure_factors">compute_structure_factors() (PercusYevickSolver method)</a>
 </li>
       <li><a href="code.html#PackLab.monte_carlo.statistics.PackingStatistics.consecutive_rejections">consecutive_rejections (PackingStatistics property)</a>
@@ -585,6 +595,8 @@
       <li><a href="code.html#PackLab.monte_carlo.simulator.RSAOptions.containment_padding">containment_padding (RSAOptions property)</a>
 </li>
       <li><a href="code.html#PackLab.monte_carlo.simulator.PackingConfiguration.count">count (PackingConfiguration property)</a>
+</li>
+      <li><a href="code.html#PackLab.monte_carlo.results.PackingComposition.counts">counts (PackingComposition attribute)</a>
 </li>
       <li><a href="code.html#PackLab.analytical.solver.PercusYevickResult.Cpy">Cpy (PercusYevickResult property)</a>
 </li>
@@ -600,18 +612,28 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#PackLab.analytical.solver.PercusYevickResult.D_ij">D_ij (PercusYevickResult property)</a>
 </li>
-      <li><a href="code.html#PackLab.analytical.solver.PercusYevickResult.densities">densities (PercusYevickResult property)</a>
+      <li><a href="code.html#PackLab.monte_carlo.structure.EmpiricalStructure.densities">densities (EmpiricalStructure attribute)</a>
+
+      <ul>
+        <li><a href="code.html#PackLab.analytical.solver.PercusYevickResult.densities">(PercusYevickResult property)</a>
+</li>
+      </ul></li>
+      <li><a href="code.html#PackLab.monte_carlo.structure.EmpiricalStructure.diagnose_structure_factors">diagnose_structure_factors() (EmpiricalStructure method)</a>
 </li>
       <li><a href="code.html#PackLab.scattering.ScatteringData.diameter">diameter (ScatteringData attribute)</a>, <a href="code.html#PackLab.scattering.data.ScatteringData.diameter">[1]</a>
 </li>
-      <li><a href="code.html#PackLab.scattering.AngularScatteringResult.differential_scattering_coefficient">differential_scattering_coefficient (AngularScatteringResult attribute)</a>, <a href="code.html#PackLab.scattering.data.AngularScatteringResult.differential_scattering_coefficient">[1]</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#PackLab.scattering.AngularScatteringResult.differential_scattering_coefficient">differential_scattering_coefficient (AngularScatteringResult attribute)</a>, <a href="code.html#PackLab.scattering.data.AngularScatteringResult.differential_scattering_coefficient">[1]</a>
+</li>
       <li><a href="code.html#PackLab.samplers.DiscreteRadiusSampler">DiscreteRadiusSampler (class in PackLab.samplers)</a>
 </li>
-      <li><a href="code.html#PackLab.analytical.solver.PercusYevickResult.distances">distances (PercusYevickResult property)</a>
+      <li><a href="code.html#PackLab.monte_carlo.structure.EmpiricalStructure.distances">distances (EmpiricalStructure attribute)</a>
+
+      <ul>
+        <li><a href="code.html#PackLab.analytical.solver.PercusYevickResult.distances">(PercusYevickResult property)</a>
 </li>
+      </ul></li>
       <li><a href="code.html#PackLab.monte_carlo.metropolis.MetropolisSimulator.domain">domain (MetropolisSimulator property)</a>
 
       <ul>
@@ -628,10 +650,14 @@
 </li>
       <li><a href="code.html#PackLab.scattering.ScatteringDataset.e_theta">e_theta (ScatteringDataset attribute)</a>, <a href="code.html#PackLab.scattering.data.ScatteringDataset.e_theta">[1]</a>
 </li>
-      <li><a href="code.html#PackLab.monte_carlo.simulator.RSAOptions.enforce_radii_distribution">enforce_radii_distribution (RSAOptions property)</a>
+      <li><a href="code.html#PackLab.monte_carlo.structure.empirical_structure">empirical_structure() (in module PackLab.monte_carlo.structure)</a>
+</li>
+      <li><a href="code.html#PackLab.monte_carlo.structure.EmpiricalStructure">EmpiricalStructure (class in PackLab.monte_carlo.structure)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#PackLab.monte_carlo.simulator.RSAOptions.enforce_radii_distribution">enforce_radii_distribution (RSAOptions property)</a>
+</li>
       <li><a href="code.html#PackLab.analytical.solver.PercusYevickResult.epsilons">epsilons (PercusYevickResult property)</a>
 </li>
       <li><a href="code.html#PackLab.monte_carlo.estimator.PackingEstimator.estimate">estimate() (PackingEstimator method)</a>
@@ -644,12 +670,14 @@
 <h2 id="F">F</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="code.html#PackLab.analytical.domain.RoundingMode.floor">floor (RoundingMode attribute)</a>
+      <li><a href="code.html#PackLab.monte_carlo.structure.StructureFactorDiagnostics.flagged_wavenumbers">flagged_wavenumbers (StructureFactorDiagnostics property)</a>
 </li>
-      <li><a href="code.html#PackLab.monte_carlo.simulator.PackingConfiguration.from_arrays">from_arrays() (PackingConfiguration static method)</a>
+      <li><a href="code.html#PackLab.analytical.domain.RoundingMode.floor">floor (RoundingMode attribute)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#PackLab.monte_carlo.simulator.PackingConfiguration.from_arrays">from_arrays() (PackingConfiguration static method)</a>
+</li>
       <li><a href="code.html#PackLab.analytical.solver.PercusYevickSolver.from_composition">from_composition() (PercusYevickSolver static method)</a>
 </li>
       <li><a href="code.html#PackLab.monte_carlo.metropolis.MetropolisSimulator.from_packing">from_packing() (MetropolisSimulator static method)</a>
@@ -660,16 +688,20 @@
 <h2 id="G">G</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="code.html#PackLab.analytical.solver.PercusYevickResult.g">g (PercusYevickResult property)</a>
+      <li><a href="code.html#PackLab.monte_carlo.structure.EmpiricalStructure.g">g (EmpiricalStructure attribute)</a>
+
+      <ul>
+        <li><a href="code.html#PackLab.analytical.solver.PercusYevickResult.g">(PercusYevickResult property)</a>
 </li>
+      </ul></li>
       <li><a href="code.html#PackLab.scattering.ScatteringDataset.get_alpha_beta_factor">get_alpha_beta_factor() (ScatteringDataset method)</a>, <a href="code.html#PackLab.scattering.data.ScatteringDataset.get_alpha_beta_factor">[1]</a>
 </li>
       <li><a href="code.html#PackLab.scattering.ScatteringDataset.get_F_matrix">get_F_matrix() (ScatteringDataset method)</a>, <a href="code.html#PackLab.scattering.data.ScatteringDataset.get_F_matrix">[1]</a>
 </li>
-      <li><a href="code.html#PackLab.scattering.ScatteringDataset.get_interpolated_H">get_interpolated_H() (ScatteringDataset method)</a>, <a href="code.html#PackLab.scattering.data.ScatteringDataset.get_interpolated_H">[1]</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#PackLab.scattering.ScatteringDataset.get_interpolated_H">get_interpolated_H() (ScatteringDataset method)</a>, <a href="code.html#PackLab.scattering.data.ScatteringDataset.get_interpolated_H">[1]</a>
+</li>
       <li><a href="code.html#PackLab.scattering.ScatteringDataset.get_mu">get_mu() (ScatteringDataset method)</a>, <a href="code.html#PackLab.scattering.data.ScatteringDataset.get_mu">[1]</a>
 </li>
       <li><a href="code.html#PackLab.scattering.ScatteringDataset.get_mu_dependant">get_mu_dependant() (ScatteringDataset method)</a>, <a href="code.html#PackLab.scattering.data.ScatteringDataset.get_mu_dependant">[1]</a>
@@ -684,17 +716,27 @@
 <h2 id="H">H</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="code.html#PackLab.analytical.solver.PercusYevickResult.H">H (PercusYevickResult property)</a>
+      <li><a href="code.html#PackLab.monte_carlo.structure.EmpiricalStructure.H">H (EmpiricalStructure attribute)</a>
+</li>
+      <li><a href="code.html#PackLab.monte_carlo.structure.EmpiricalStructure.h">h (EmpiricalStructure attribute)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#PackLab.analytical.solver.PercusYevickResult.H">H (PercusYevickResult property)</a>
+</li>
       <li><a href="code.html#PackLab.analytical.solver.PercusYevickResult.h">h (PercusYevickResult property)</a>
+</li>
+      <li><a href="code.html#PackLab.monte_carlo.structure.StructureFactorDiagnostics.has_negative_modes">has_negative_modes (StructureFactorDiagnostics property)</a>
 </li>
   </ul></td>
 </tr></table>
 
 <h2 id="I">I</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#PackLab.scattering.AngularScatteringResult.integrate_solid_angle">integrate_solid_angle() (AngularScatteringResult method)</a>, <a href="code.html#PackLab.scattering.data.AngularScatteringResult.integrate_solid_angle">[1]</a>
+</li>
+  </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#PackLab.scattering.ScatteringDataset.interpolate_last_axis_linear">interpolate_last_axis_linear() (ScatteringDataset method)</a>, <a href="code.html#PackLab.scattering.data.ScatteringDataset.interpolate_last_axis_linear">[1]</a>
 </li>
@@ -744,6 +786,8 @@
 </li>
       <li><a href="code.html#PackLab.analytical.domain.PercusYevickDomain.mean_particle_volume_number_weighted">mean_particle_volume_number_weighted (PercusYevickDomain property)</a>
 </li>
+      <li><a href="code.html#PackLab.monte_carlo.results.PackingComposition.mean_radii">mean_radii (PackingComposition attribute)</a>
+</li>
       <li><a href="code.html#PackLab.monte_carlo.estimator.EstimatorStatistics.mean_runtime_seconds">mean_runtime_seconds (EstimatorStatistics property)</a>
 </li>
       <li><a href="code.html#PackLab.monte_carlo.estimator.EstimatorStatistics.mean_sphere_count">mean_sphere_count (EstimatorStatistics property)</a>
@@ -755,6 +799,8 @@
       <li><a href="code.html#PackLab.monte_carlo.metropolis.MetropolisStatistics">MetropolisStatistics (class in PackLab.monte_carlo.metropolis)</a>
 </li>
       <li><a href="code.html#PackLab.monte_carlo.simulator.RSAOptions.minimum_center_separation_addition">minimum_center_separation_addition (RSAOptions property)</a>
+</li>
+      <li><a href="code.html#PackLab.monte_carlo.structure.StructureFactorDiagnostics.minimum_eigenvalues">minimum_eigenvalues (StructureFactorDiagnostics attribute)</a>
 </li>
       <li>
     module
@@ -782,6 +828,8 @@
 </li>
         <li><a href="code.html#module-PackLab.monte_carlo.statistics">PackLab.monte_carlo.statistics</a>
 </li>
+        <li><a href="code.html#module-PackLab.monte_carlo.structure">PackLab.monte_carlo.structure</a>
+</li>
         <li><a href="code.html#module-PackLab.samplers">PackLab.samplers</a>
 </li>
         <li><a href="code.html#module-PackLab.scattering">PackLab.scattering</a>
@@ -799,10 +847,16 @@
 <h2 id="N">N</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#PackLab.monte_carlo.structure.StructureFactorDiagnostics.negative_mask">negative_mask (StructureFactorDiagnostics attribute)</a>
+</li>
       <li><a href="code.html#PackLab.samplers.NormalRadiusSampler">NormalRadiusSampler (class in PackLab.samplers)</a>
 </li>
-      <li><a href="code.html#PackLab.analytical.domain.PercusYevickDomain.number_fractions">number_fractions (PercusYevickDomain property)</a>
+      <li><a href="code.html#PackLab.monte_carlo.results.PackingComposition.number_fractions">number_fractions (PackingComposition attribute)</a>
+
+      <ul>
+        <li><a href="code.html#PackLab.analytical.domain.PercusYevickDomain.number_fractions">(PercusYevickDomain property)</a>
 </li>
+      </ul></li>
       <li><a href="code.html#PackLab.monte_carlo.estimator.PackingEstimate.number_of_bins">number_of_bins (PackingEstimate property)</a>
 
       <ul>
@@ -830,6 +884,8 @@
       <li><a href="code.html#PackLab.monte_carlo.statistics.PackingStatistics.packing_fraction_geometry">packing_fraction_geometry (PackingStatistics property)</a>
 </li>
       <li><a href="code.html#PackLab.monte_carlo.statistics.PackingStatistics.packing_fraction_simulator">packing_fraction_simulator (PackingStatistics property)</a>
+</li>
+      <li><a href="code.html#PackLab.monte_carlo.results.PackingComposition">PackingComposition (class in PackLab.monte_carlo.results)</a>
 </li>
       <li><a href="code.html#PackLab.monte_carlo.simulator.PackingConfiguration">PackingConfiguration (class in PackLab.monte_carlo.simulator)</a>
 </li>
@@ -921,6 +977,13 @@
 </li>
       </ul></li>
       <li>
+    PackLab.monte_carlo.structure
+
+      <ul>
+        <li><a href="code.html#module-PackLab.monte_carlo.structure">module</a>
+</li>
+      </ul></li>
+      <li>
     PackLab.samplers
 
       <ul>
@@ -934,6 +997,8 @@
         <li><a href="code.html#module-PackLab.scattering">module</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     PackLab.scattering.data
 
@@ -941,8 +1006,6 @@
         <li><a href="code.html#module-PackLab.scattering.data">module</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     PackLab.scattering.model
 
@@ -961,8 +1024,12 @@
 </li>
       <li><a href="code.html#PackLab.monte_carlo.results.PackingResult.pair_correlation_values">pair_correlation_values (PackingResult property)</a>
 </li>
-      <li><a href="code.html#PackLab.analytical.solver.PercusYevickResult.pair_correlations">pair_correlations (PercusYevickResult property)</a>
+      <li><a href="code.html#PackLab.monte_carlo.structure.EmpiricalStructure.pair_correlations">pair_correlations (EmpiricalStructure property)</a>
+
+      <ul>
+        <li><a href="code.html#PackLab.analytical.solver.PercusYevickResult.pair_correlations">(PercusYevickResult property)</a>
 </li>
+      </ul></li>
       <li><a href="code.html#PackLab.monte_carlo.results.PackingResult.partial_volume_fractions">partial_volume_fractions (PackingResult property)</a>
 </li>
       <li><a href="code.html#PackLab.monte_carlo.results.PackingResult.partial_volumes">partial_volumes (PackingResult property)</a>
@@ -1031,9 +1098,11 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#PackLab.analytical.solver.PercusYevickResult.R_ij">R_ij (PercusYevickResult property)</a>
 </li>
-      <li><a href="code.html#PackLab.monte_carlo.simulator.PackingConfiguration.radii">radii (PackingConfiguration property)</a>
+      <li><a href="code.html#PackLab.monte_carlo.structure.EmpiricalStructure.radii">radii (EmpiricalStructure attribute)</a>
 
       <ul>
+        <li><a href="code.html#PackLab.monte_carlo.simulator.PackingConfiguration.radii">(PackingConfiguration property)</a>
+</li>
         <li><a href="code.html#PackLab.monte_carlo.results.PackingResult.radii">(PackingResult property)</a>
 </li>
         <li><a href="code.html#PackLab.analytical.domain.PercusYevickDomain.radii">(PercusYevickDomain property)</a>
@@ -1059,17 +1128,25 @@
         <li><a href="code.html#PackLab.monte_carlo.simulator.RSAOptions.random_seed">(RSAOptions property)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#PackLab.monte_carlo.estimator.EstimatorStatistics.rejected_insertions">rejected_insertions (EstimatorStatistics property)</a>
 
       <ul>
         <li><a href="code.html#PackLab.monte_carlo.statistics.PackingStatistics.rejected_insertions">(PackingStatistics property)</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#PackLab.monte_carlo.metropolis.MetropolisStatistics.rejected_moves">rejected_moves (MetropolisStatistics property)</a>
 </li>
+      <li><a href="code.html#PackLab.monte_carlo.results.PackingComposition.requested_number_fractions">requested_number_fractions (PackingComposition attribute)</a>
+</li>
       <li><a href="code.html#PackLab.monte_carlo.estimator.EstimatorStatistics.requested_samples">requested_samples (EstimatorStatistics property)</a>
+</li>
+      <li><a href="code.html#PackLab.monte_carlo.results.PackingComposition.requested_solid_volume_shares">requested_solid_volume_shares (PackingComposition attribute)</a>
+</li>
+      <li><a href="code.html#PackLab.monte_carlo.results.PackingComposition.requested_volume_fractions">requested_volume_fractions (PackingComposition attribute)</a>
+</li>
+      <li><a href="code.html#PackLab.scattering.ScatteringDataset.required_wavenumber_range">required_wavenumber_range (ScatteringDataset property)</a>, <a href="code.html#PackLab.scattering.data.ScatteringDataset.required_wavenumber_range">[1]</a>
 </li>
       <li><a href="code.html#PackLab.monte_carlo.metropolis.MetropolisSimulator.reset">reset() (MetropolisSimulator method)</a>
 
@@ -1099,6 +1176,8 @@
 <h2 id="S">S</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#PackLab.monte_carlo.structure.EmpiricalStructure.S">S (EmpiricalStructure attribute)</a>
+</li>
       <li><a href="code.html#PackLab.scattering.ScatteringData.S1">S1 (ScatteringData attribute)</a>, <a href="code.html#PackLab.scattering.data.ScatteringData.S1">[1]</a>
 </li>
       <li><a href="code.html#PackLab.scattering.ScatteringData.S2">S2 (ScatteringData attribute)</a>, <a href="code.html#PackLab.scattering.data.ScatteringData.S2">[1]</a>
@@ -1113,6 +1192,8 @@
 </li>
       <li><a href="code.html#PackLab.scattering.ScatteringDataset.scattering_coefficient">scattering_coefficient() (ScatteringDataset method)</a>, <a href="code.html#PackLab.scattering.data.ScatteringDataset.scattering_coefficient">[1]</a>
 </li>
+      <li><a href="code.html#PackLab.monte_carlo.structure.EmpiricalStructure.scattering_inputs">scattering_inputs() (EmpiricalStructure method)</a>
+</li>
       <li><a href="code.html#PackLab.scattering.ScatteringData">ScatteringData (class in PackLab.scattering)</a>
 
       <ul>
@@ -1125,11 +1206,15 @@
         <li><a href="code.html#PackLab.scattering.data.ScatteringDataset">(class in PackLab.scattering.data)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#PackLab.samplers.RadiusSampler.set_number_of_bins">set_number_of_bins() (RadiusSampler method)</a>
 </li>
       <li><a href="code.html#PackLab.analytical.domain.PercusYevickDomain.size">size (PercusYevickDomain property)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#PackLab.monte_carlo.results.PackingComposition.solid_volume_shares">solid_volume_shares (PackingComposition attribute)</a>
+</li>
+      <li><a href="code.html#PackLab.monte_carlo.structure.EmpiricalStructure.source">source (EmpiricalStructure attribute)</a>
 </li>
       <li><a href="code.html#PackLab.monte_carlo.simulator.RSAOptions.spatial_grid_cell_size">spatial_grid_cell_size (RSAOptions property)</a>
 </li>
@@ -1153,7 +1238,15 @@
       </ul></li>
       <li><a href="code.html#PackLab.monte_carlo.estimator.PackingEstimate.std_g">std_g (PackingEstimate property)</a>
 </li>
-      <li><a href="code.html#PackLab.analytical.solver.PercusYevickResult.structure_factors">structure_factors (PercusYevickResult property)</a>
+      <li><a href="code.html#PackLab.monte_carlo.results.PackingResult.stop_reason">stop_reason (PackingResult property)</a>
+</li>
+      <li><a href="code.html#PackLab.monte_carlo.structure.EmpiricalStructure.structure_factors">structure_factors (EmpiricalStructure property)</a>
+
+      <ul>
+        <li><a href="code.html#PackLab.analytical.solver.PercusYevickResult.structure_factors">(PercusYevickResult property)</a>
+</li>
+      </ul></li>
+      <li><a href="code.html#PackLab.monte_carlo.structure.StructureFactorDiagnostics">StructureFactorDiagnostics (class in PackLab.monte_carlo.structure)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -1163,10 +1256,14 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#PackLab.monte_carlo.simulator.RSAOptions.target_packing_fraction">target_packing_fraction (RSAOptions property)</a>
 </li>
+      <li><a href="code.html#PackLab.monte_carlo.results.PackingResult.target_reached">target_reached (PackingResult property)</a>
+</li>
       <li><a href="code.html#PackLab.samplers.RadiusSampler.to_bins">to_bins() (RadiusSampler method)</a>
 </li>
       <li><a href="code.html#PackLab.analytical.domain.PercusYevickDomain.total_particle_volume">total_particle_volume (PercusYevickDomain property)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#PackLab.monte_carlo.estimator.EstimatorStatistics.total_runtime_seconds">total_runtime_seconds (EstimatorStatistics property)</a>
 
       <ul>
@@ -1175,8 +1272,6 @@
         <li><a href="code.html#PackLab.monte_carlo.statistics.PackingStatistics.total_runtime_seconds">(PackingStatistics property)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#PackLab.monte_carlo.simulator.PackingConfiguration.total_sphere_volume">total_sphere_volume() (PackingConfiguration method)</a>
 </li>
       <li><a href="code.html#PackLab.monte_carlo.estimator.EstimatorStatistics.total_spheres">total_spheres (EstimatorStatistics property)</a>
@@ -1213,14 +1308,22 @@
 </li>
       <li><a href="code.html#PackLab.analytical.domain.PercusYevickDomain.volume_fraction_per_radius">volume_fraction_per_radius (PercusYevickDomain property)</a>
 </li>
+      <li><a href="code.html#PackLab.monte_carlo.results.PackingComposition.volume_fractions">volume_fractions (PackingComposition attribute)</a>
+</li>
   </ul></td>
 </tr></table>
 
 <h2 id="W">W</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="code.html#PackLab.analytical.solver.PercusYevickResult.wavenumber">wavenumber (PercusYevickResult property)</a>
+      <li><a href="code.html#PackLab.monte_carlo.structure.EmpiricalStructure.wavenumber">wavenumber (EmpiricalStructure attribute)</a>
+
+      <ul>
+        <li><a href="code.html#PackLab.analytical.solver.PercusYevickResult.wavenumber">(PercusYevickResult property)</a>
 </li>
+        <li><a href="code.html#PackLab.monte_carlo.structure.StructureFactorDiagnostics.wavenumber">(StructureFactorDiagnostics attribute)</a>
+</li>
+      </ul></li>
   </ul></td>
 </tr></table>
 

@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PackLab.scattering.data &#8212; PackLab 0.9.0 documentation</title>
+    <title>PackLab.scattering.data &#8212; PackLab 0.10.0 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=a82ae3da"></script>
+    <script src="../../../_static/documentation_options.js?v=7e54ce6f"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PackLab/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.10.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.9.0" />
+  <meta name="docsearch:version" content="0.10.0" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -505,6 +505,10 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">PackLab.monte_carlo</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmpiricalStructure</span>
 
 
+<span class="k">class</span><span class="w"> </span><span class="nc">_ScatteringRangeError</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Report a correlation grid that cannot cover the sampled momentum transfer."""</span>
+
+
 <div class="viewcode-block" id="ScatteringData">
 <a class="viewcode-back" href="../../../code.html#PackLab.scattering.ScatteringData">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -563,7 +567,47 @@
 
     <span class="n">polar_angles</span><span class="p">:</span> <span class="n">Angle</span>
     <span class="n">azimuth_angles</span><span class="p">:</span> <span class="n">Angle</span>
-    <span class="n">differential_scattering_coefficient</span><span class="p">:</span> <span class="n">Any</span></div>
+    <span class="n">differential_scattering_coefficient</span><span class="p">:</span> <span class="n">Any</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_integrate_azimuth</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Integrate over the available azimuth angles in radians."""</span>
+        <span class="n">azimuth</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">azimuth_angles</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"radian"</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span>
+        <span class="n">differential</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">differential_scattering_coefficient</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">trapezoid</span><span class="p">(</span><span class="n">differential</span><span class="o">.</span><span class="n">magnitude</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">azimuth</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">values</span> <span class="o">*</span> <span class="n">differential</span><span class="o">.</span><span class="n">units</span>
+
+<div class="viewcode-block" id="AngularScatteringResult.azimuth_average">
+<a class="viewcode-back" href="../../../code.html#PackLab.scattering.AngularScatteringResult.azimuth_average">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">azimuth_average</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Average the differential scattering coefficient at each polar angle.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        pint.Quantity, shape (n_polar,)</span>
+<span class="sd">            Mean over the sampled azimuth interval, in inverse length per steradian.</span>
+<span class="sd">        """</span>
+        <span class="n">azimuth</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">azimuth_angles</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"radian"</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_integrate_azimuth</span><span class="p">()</span> <span class="o">/</span> <span class="p">(</span><span class="n">azimuth</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">azimuth</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span></div>
+
+
+<div class="viewcode-block" id="AngularScatteringResult.integrate_solid_angle">
+<a class="viewcode-back" href="../../../code.html#PackLab.scattering.AngularScatteringResult.integrate_solid_angle">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">integrate_solid_angle</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Integrate the differential scattering coefficient over the sampled solid angle.</span>
+
+<span class="sd">        The polar integral uses the solid-angle weight ``sin(polar_angle)``.</span>
+<span class="sd">        A partial polar grid gives the coefficient for that angular interval.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        pint.Quantity</span>
+<span class="sd">            Integrated scattering coefficient in inverse meters.</span>
+<span class="sd">        """</span>
+        <span class="n">polar</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">polar_angles</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"radian"</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span>
+        <span class="n">azimuth_integral</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_integrate_azimuth</span><span class="p">()</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">trapezoid</span><span class="p">(</span><span class="n">azimuth_integral</span><span class="o">.</span><span class="n">magnitude</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">polar</span><span class="p">),</span> <span class="n">x</span><span class="o">=</span><span class="n">polar</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">total</span> <span class="o">*</span> <span class="n">azimuth_integral</span><span class="o">.</span><span class="n">units</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">steradian</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"1/meter"</span><span class="p">)</span></div>
+</div>
 
 
 
@@ -611,6 +655,37 @@
 <span class="w">        </span><span class="sd">"""Return the unit-bearing angles measured from the forward direction."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">phi</span>
 
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">required_wavenumber_range</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the minimum and maximum momentum transfers on the polar grid.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        pint.Quantity, shape (2,)</span>
+<span class="sd">            Inclusive reciprocal-space bounds in inverse meters.</span>
+<span class="sd">        """</span>
+        <span class="n">phi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_validated_phi</span><span class="p">()</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_scattering_wavenumbers</span><span class="p">(</span><span class="n">polar_angles</span><span class="o">=</span><span class="n">phi</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]])</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"1/meter"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_scattering_wavenumbers</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">polar_angles</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return momentum-transfer magnitudes for polar angles in radians."""</span>
+        <span class="k">return</span> <span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">k</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">polar_angles</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_structure_range_guidance</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">structure</span><span class="p">:</span> <span class="n">PercusYevickResult</span> <span class="o">|</span> <span class="n">EmpiricalStructure</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Describe how the structure method sets its usable reciprocal-space grid."""</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">EmpiricalStructure</span><span class="p">):</span>
+            <span class="k">return</span> <span class="p">(</span>
+                <span class="s2">"The empirical grid's upper bound depends on radial bin width, and its reciprocal "</span>
+                <span class="s2">"resolution depends on the sampled correlation range. Increase n_bins for finer "</span>
+                <span class="s2">"radial bins and check convergence against bin count and box size before extending "</span>
+                <span class="s2">"coverage. A custom wavenumber grid must cover the required range."</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="s2">"Recompute Percus–Yevick with an explicit wavenumber grid that spans "</span>
+            <span class="s2">"dataset.required_wavenumber_range."</span>
+        <span class="p">)</span>
+
     <span class="k">def</span><span class="w"> </span><span class="nf">_validate_structure_species</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">structure</span><span class="p">:</span> <span class="n">PercusYevickResult</span> <span class="o">|</span> <span class="n">EmpiricalStructure</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Check that the optical data matches the structure species in order."""</span>
         <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">ScatteringData</span><span class="p">)</span> <span class="ow">or</span> <span class="n">data</span><span class="o">.</span><span class="n">diameter</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">data</span> <span class="ow">in</span> <span class="bp">self</span><span class="p">):</span>
@@ -653,12 +728,16 @@
         <span class="k">if</span> <span class="ow">not</span> <span class="n">include_correlations</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_mu_independant</span><span class="p">(</span><span class="n">densities</span><span class="o">=</span><span class="n">structure</span><span class="o">.</span><span class="n">densities</span><span class="p">)</span>
 
-        <span class="n">coefficient</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_mu</span><span class="p">(</span>
-            <span class="n">densities</span><span class="o">=</span><span class="n">structure</span><span class="o">.</span><span class="n">densities</span><span class="p">,</span>
-            <span class="n">H</span><span class="o">=</span><span class="n">structure</span><span class="o">.</span><span class="n">H</span><span class="p">,</span>
-            <span class="n">wavenumber</span><span class="o">=</span><span class="n">structure</span><span class="o">.</span><span class="n">wavenumber</span><span class="p">,</span>
-            <span class="n">theta_points</span><span class="o">=</span><span class="n">azimuth_samples</span><span class="p">,</span>
-        <span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"1/meter"</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">coefficient</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_mu</span><span class="p">(</span>
+                <span class="n">densities</span><span class="o">=</span><span class="n">structure</span><span class="o">.</span><span class="n">densities</span><span class="p">,</span>
+                <span class="n">H</span><span class="o">=</span><span class="n">structure</span><span class="o">.</span><span class="n">H</span><span class="p">,</span>
+                <span class="n">wavenumber</span><span class="o">=</span><span class="n">structure</span><span class="o">.</span><span class="n">wavenumber</span><span class="p">,</span>
+                <span class="n">theta_points</span><span class="o">=</span><span class="n">azimuth_samples</span><span class="p">,</span>
+            <span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"1/meter"</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">_ScatteringRangeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="n">guidance</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_structure_range_guidance</span><span class="p">(</span><span class="n">structure</span><span class="o">=</span><span class="n">structure</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">guidance</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">coefficient</span><span class="o">.</span><span class="n">magnitude</span><span class="p">)</span> <span class="o">*</span> <span class="n">coefficient</span><span class="o">.</span><span class="n">units</span></div>
 
 
@@ -696,12 +775,16 @@
             <span class="n">correlation</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
             <span class="n">wavenumber</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">])</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">k</span>
 
-        <span class="n">polar</span><span class="p">,</span> <span class="n">azimuth</span><span class="p">,</span> <span class="n">differential</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_phase_function</span><span class="p">(</span>
-            <span class="n">densities</span><span class="o">=</span><span class="n">structure</span><span class="o">.</span><span class="n">densities</span><span class="p">,</span>
-            <span class="n">H</span><span class="o">=</span><span class="n">correlation</span><span class="p">,</span>
-            <span class="n">wavenumber</span><span class="o">=</span><span class="n">wavenumber</span><span class="p">,</span>
-            <span class="n">theta_points</span><span class="o">=</span><span class="n">azimuth_samples</span><span class="p">,</span>
-        <span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">polar</span><span class="p">,</span> <span class="n">azimuth</span><span class="p">,</span> <span class="n">differential</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_phase_function</span><span class="p">(</span>
+                <span class="n">densities</span><span class="o">=</span><span class="n">structure</span><span class="o">.</span><span class="n">densities</span><span class="p">,</span>
+                <span class="n">H</span><span class="o">=</span><span class="n">correlation</span><span class="p">,</span>
+                <span class="n">wavenumber</span><span class="o">=</span><span class="n">wavenumber</span><span class="p">,</span>
+                <span class="n">theta_points</span><span class="o">=</span><span class="n">azimuth_samples</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">except</span> <span class="n">_ScatteringRangeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="n">guidance</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_structure_range_guidance</span><span class="p">(</span><span class="n">structure</span><span class="o">=</span><span class="n">structure</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">guidance</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
         <span class="n">differential</span> <span class="o">=</span> <span class="n">differential</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"1/meter/steradian"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">AngularScatteringResult</span><span class="p">(</span>
             <span class="n">polar_angles</span><span class="o">=</span><span class="n">polar</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">radian</span><span class="p">,</span>
@@ -1130,20 +1213,26 @@
 <span class="sd">        * `self.phi` spans [0, pi] and is the polar scattering angle</span>
 <span class="sd">        * `wavenumber` is provided in increasing order</span>
 <span class="sd">        """</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_validate_mixture_inputs</span><span class="p">(</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">correlation</span><span class="p">,</span> <span class="n">wavenumber_grid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_validate_mixture_inputs</span><span class="p">(</span>
             <span class="n">densities</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">))</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="o">**</span><span class="mi">3</span><span class="p">,</span>
             <span class="n">H</span><span class="o">=</span><span class="n">H</span><span class="p">,</span>
             <span class="n">wavenumber</span><span class="o">=</span><span class="n">wavenumber</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">phi_evaluate</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_validated_phi</span><span class="p">()</span>
 
-        <span class="n">evaluation_wavenumber</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">k</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">phi_evaluate</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
-
-        <span class="n">wavenumber_grid</span> <span class="o">=</span> <span class="n">wavenumber</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"1/meter"</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span>
+        <span class="n">evaluation_wavenumber</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_scattering_wavenumbers</span><span class="p">(</span><span class="n">polar_angles</span><span class="o">=</span><span class="n">phi_evaluate</span><span class="p">)</span>
         <span class="n">evaluation_wavenumber_magnitude</span> <span class="o">=</span> <span class="n">evaluation_wavenumber</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"1/meter"</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span>
+        <span class="n">available_low</span><span class="p">,</span> <span class="n">available_high</span> <span class="o">=</span> <span class="nb">map</span><span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="n">wavenumber_grid</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]])</span>
+        <span class="n">required_low</span><span class="p">,</span> <span class="n">required_high</span> <span class="o">=</span> <span class="nb">map</span><span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="n">evaluation_wavenumber_magnitude</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]])</span>
+        <span class="k">if</span> <span class="n">required_low</span> <span class="o">&lt;</span> <span class="n">available_low</span> <span class="ow">or</span> <span class="n">required_high</span> <span class="o">&gt;</span> <span class="n">available_high</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">_ScatteringRangeError</span><span class="p">(</span>
+                <span class="s2">"Structure wavenumber grid does not cover the scattering wavevector range. "</span>
+                <span class="sa">f</span><span class="s2">"Available range [</span><span class="si">{</span><span class="n">available_low</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">available_high</span><span class="si">}</span><span class="s2">] 1/m. "</span>
+                <span class="sa">f</span><span class="s2">"Required range [</span><span class="si">{</span><span class="n">required_low</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">required_high</span><span class="si">}</span><span class="s2">] 1/m."</span>
+            <span class="p">)</span>
 
         <span class="n">interpolated_H</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">interpolate_last_axis_linear</span><span class="p">(</span>
-            <span class="n">H</span><span class="p">,</span>
+            <span class="n">correlation</span><span class="p">,</span>
             <span class="n">wavenumber_grid</span><span class="p">,</span>
             <span class="n">evaluation_wavenumber_magnitude</span><span class="p">,</span>
         <span class="p">)</span>
