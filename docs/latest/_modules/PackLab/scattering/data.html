@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PackLab.scattering.data &#8212; PackLab 0.8.20 documentation</title>
+    <title>PackLab.scattering.data &#8212; PackLab 0.9.0 documentation</title>
   
   
   
@@ -35,7 +35,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/default.css?v=02978338" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_layout.css?v=a8cc01cd" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_layout.css?v=cb7b8a55" />
     <link rel="stylesheet" type="text/css" href="../../../_static/layout.css?v=ff7c2d1f" />
   
   <!-- So that users can add custom icons -->
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=4408e7b4"></script>
+    <script src="../../../_static/documentation_options.js?v=a82ae3da"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PackLab/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.8.20';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.8.20" />
+  <meta name="docsearch:version" content="0.9.0" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -497,10 +497,12 @@
   <h1>Source code for PackLab.scattering.data</h1><div class="highlight"><pre>
 <span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
-
-<span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span><span class="p">,</span> <span class="n">validate_quantity</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">NDArray</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">NDArray</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span><span class="p">,</span> <span class="n">validate_quantity</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit.units</span><span class="w"> </span><span class="kn">import</span> <span class="n">Angle</span><span class="p">,</span> <span class="n">Length</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PackLab.analytical</span><span class="w"> </span><span class="kn">import</span> <span class="n">PercusYevickResult</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PackLab.monte_carlo</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmpiricalStructure</span>
 
 
 <div class="viewcode-block" id="ScatteringData">
@@ -518,6 +520,7 @@
     <span class="n">k</span><span class="p">:</span> <span class="n">Any</span>
     <span class="n">Csca</span><span class="p">:</span> <span class="n">Any</span>
     <span class="n">phi</span><span class="p">:</span> <span class="n">Any</span>
+    <span class="n">diameter</span><span class="p">:</span> <span class="n">Length</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
 <div class="viewcode-block" id="ScatteringData.plot">
 <a class="viewcode-back" href="../../../code.html#PackLab.scattering.ScatteringData.plot">[docs]</a>
@@ -539,6 +542,28 @@
             <span class="n">figure</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">figure</span></div>
 </div>
+
+
+
+<div class="viewcode-block" id="AngularScatteringResult">
+<a class="viewcode-back" href="../../../code.html#PackLab.scattering.AngularScatteringResult">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">AngularScatteringResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Differential scattering resolved by physical polar and azimuth angles.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    polar_angles : Angle, shape (n_polar,)</span>
+<span class="sd">        Scattering angles measured from the forward direction.</span>
+<span class="sd">    azimuth_angles : Angle, shape (n_azimuth,)</span>
+<span class="sd">        Angles around the incident axis.</span>
+<span class="sd">    differential_scattering_coefficient : pint.Quantity, shape (n_polar, n_azimuth)</span>
+<span class="sd">        Scattering coefficient per unit solid angle, in inverse meters per steradian.</span>
+<span class="sd">    """</span>
+
+    <span class="n">polar_angles</span><span class="p">:</span> <span class="n">Angle</span>
+    <span class="n">azimuth_angles</span><span class="p">:</span> <span class="n">Angle</span>
+    <span class="n">differential_scattering_coefficient</span><span class="p">:</span> <span class="n">Any</span></div>
 
 
 
@@ -580,6 +605,110 @@
 
     <span class="n">e_theta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>
     <span class="n">e_phi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">polar_angles</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Angle</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the unit-bearing angles measured from the forward direction."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">phi</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_validate_structure_species</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">structure</span><span class="p">:</span> <span class="n">PercusYevickResult</span> <span class="o">|</span> <span class="n">EmpiricalStructure</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Check that the optical data matches the structure species in order."""</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">ScatteringData</span><span class="p">)</span> <span class="ow">or</span> <span class="n">data</span><span class="o">.</span><span class="n">diameter</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">data</span> <span class="ow">in</span> <span class="bp">self</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Every scattering item needs its particle diameter to match a structure."</span><span class="p">)</span>
+
+        <span class="n">radii</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">structure</span><span class="o">.</span><span class="n">radii</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"meter"</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span><span class="p">)</span>
+        <span class="n">optical_diameters</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">data</span><span class="o">.</span><span class="n">diameter</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"meter"</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span> <span class="k">for</span> <span class="n">data</span> <span class="ow">in</span> <span class="bp">self</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">radii</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="n">optical_diameters</span><span class="o">.</span><span class="n">shape</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span>
+            <span class="mi">2</span> <span class="o">*</span> <span class="n">radii</span><span class="p">,</span> <span class="n">optical_diameters</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">0.0</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Scattering diameters must match twice the structure radii in species order."</span><span class="p">)</span>
+
+<div class="viewcode-block" id="ScatteringDataset.scattering_coefficient">
+<a class="viewcode-back" href="../../../code.html#PackLab.scattering.ScatteringDataset.scattering_coefficient">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">scattering_coefficient</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">structure</span><span class="p">:</span> <span class="n">PercusYevickResult</span> <span class="o">|</span> <span class="n">EmpiricalStructure</span><span class="p">,</span>
+        <span class="n">include_correlations</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">azimuth_samples</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">150</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Compute the total scattering coefficient for a structure result.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        structure : PercusYevickResult or EmpiricalStructure</span>
+<span class="sd">            Species radii, number densities, and reciprocal correlations.</span>
+<span class="sd">        include_correlations : bool, default=True</span>
+<span class="sd">            Include the correlation correction. The corrected coefficient</span>
+<span class="sd">            requires a polar grid spanning 0 to pi radians.</span>
+<span class="sd">        azimuth_samples : int, default=150</span>
+<span class="sd">            Number of azimuth samples used for the correction.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        pint.Quantity</span>
+<span class="sd">            Total scattering coefficient in inverse meters.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_validate_structure_species</span><span class="p">(</span><span class="n">structure</span><span class="o">=</span><span class="n">structure</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">include_correlations</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_mu_independant</span><span class="p">(</span><span class="n">densities</span><span class="o">=</span><span class="n">structure</span><span class="o">.</span><span class="n">densities</span><span class="p">)</span>
+
+        <span class="n">coefficient</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_mu</span><span class="p">(</span>
+            <span class="n">densities</span><span class="o">=</span><span class="n">structure</span><span class="o">.</span><span class="n">densities</span><span class="p">,</span>
+            <span class="n">H</span><span class="o">=</span><span class="n">structure</span><span class="o">.</span><span class="n">H</span><span class="p">,</span>
+            <span class="n">wavenumber</span><span class="o">=</span><span class="n">structure</span><span class="o">.</span><span class="n">wavenumber</span><span class="p">,</span>
+            <span class="n">theta_points</span><span class="o">=</span><span class="n">azimuth_samples</span><span class="p">,</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"1/meter"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">coefficient</span><span class="o">.</span><span class="n">magnitude</span><span class="p">)</span> <span class="o">*</span> <span class="n">coefficient</span><span class="o">.</span><span class="n">units</span></div>
+
+
+<div class="viewcode-block" id="ScatteringDataset.angular_scattering">
+<a class="viewcode-back" href="../../../code.html#PackLab.scattering.ScatteringDataset.angular_scattering">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">angular_scattering</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">structure</span><span class="p">:</span> <span class="n">PercusYevickResult</span> <span class="o">|</span> <span class="n">EmpiricalStructure</span><span class="p">,</span>
+        <span class="n">include_correlations</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">azimuth_samples</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">150</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AngularScatteringResult</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Evaluate angle-resolved scattering for a structure result.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        structure : PercusYevickResult or EmpiricalStructure</span>
+<span class="sd">            Species radii, number densities, and reciprocal correlations.</span>
+<span class="sd">        include_correlations : bool, default=True</span>
+<span class="sd">            Include the reciprocal-space correction. Independent scattering</span>
+<span class="sd">            uses the same species densities and optical amplitudes.</span>
+<span class="sd">        azimuth_samples : int, default=150</span>
+<span class="sd">            Number of samples around the incident axis.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        AngularScatteringResult</span>
+<span class="sd">            Physical angle grids and the differential scattering coefficient.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_validate_structure_species</span><span class="p">(</span><span class="n">structure</span><span class="o">=</span><span class="n">structure</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">include_correlations</span><span class="p">:</span>
+            <span class="n">correlation</span> <span class="o">=</span> <span class="n">structure</span><span class="o">.</span><span class="n">H</span>
+            <span class="n">wavenumber</span> <span class="o">=</span> <span class="n">structure</span><span class="o">.</span><span class="n">wavenumber</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">correlation</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
+            <span class="n">wavenumber</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">])</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">k</span>
+
+        <span class="n">polar</span><span class="p">,</span> <span class="n">azimuth</span><span class="p">,</span> <span class="n">differential</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_phase_function</span><span class="p">(</span>
+            <span class="n">densities</span><span class="o">=</span><span class="n">structure</span><span class="o">.</span><span class="n">densities</span><span class="p">,</span>
+            <span class="n">H</span><span class="o">=</span><span class="n">correlation</span><span class="p">,</span>
+            <span class="n">wavenumber</span><span class="o">=</span><span class="n">wavenumber</span><span class="p">,</span>
+            <span class="n">theta_points</span><span class="o">=</span><span class="n">azimuth_samples</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">differential</span> <span class="o">=</span> <span class="n">differential</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"1/meter/steradian"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">AngularScatteringResult</span><span class="p">(</span>
+            <span class="n">polar_angles</span><span class="o">=</span><span class="n">polar</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">radian</span><span class="p">,</span>
+            <span class="n">azimuth_angles</span><span class="o">=</span><span class="n">azimuth</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">radian</span><span class="p">,</span>
+            <span class="n">differential_scattering_coefficient</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">differential</span><span class="o">.</span><span class="n">magnitude</span><span class="p">)</span> <span class="o">*</span> <span class="n">differential</span><span class="o">.</span><span class="n">units</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
 
 <div class="viewcode-block" id="ScatteringDataset.process">
 <a class="viewcode-back" href="../../../code.html#PackLab.scattering.ScatteringDataset.process">[docs]</a>
@@ -855,7 +984,9 @@
 <span class="sd">        term[p_index, theta_index] = sum_{a,b} sqrt(n_a n_b)</span>
 <span class="sd">            F_a(wavenumber,theta) F*_b(wavenumber,theta) H_ab(wavenumber)</span>
 
-<span class="sd">        then integrated over polar angle (self.phi) and azimuth (theta).</span>
+<span class="sd">        Then integrated over the available polar angles (self.phi) and full</span>
+<span class="sd">        azimuth (theta). A partial polar grid gives the correction over that</span>
+<span class="sd">        angular interval.</span>
 <span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_validate_mixture_inputs</span><span class="p">(</span><span class="n">densities</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">wavenumber</span><span class="p">)</span>
         <span class="n">n_alpha</span><span class="p">,</span> <span class="n">sqrt_alpha_beta</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_alpha_beta_factor</span><span class="p">(</span><span class="n">densities</span><span class="o">=</span><span class="n">densities</span><span class="p">)</span>
@@ -881,6 +1012,9 @@
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Compute total scattering attenuation coefficient mu_s.</span>
 
+<span class="sd">        The polar-angle grid must span 0 to pi radians because the independent</span>
+<span class="sd">        and correlated contributions both represent full-solid-angle integrals.</span>
+
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        densities : NDArray, shape (N,)</span>
@@ -898,8 +1032,16 @@
 <span class="sd">            Total scattering attenuation coefficient (intended units 1/length), computed as:</span>
 
 <span class="sd">            mu = mu_independant + mu_dependant</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If the polar-angle grid does not span 0 to pi radians.</span>
 <span class="sd">        """</span>
         <span class="n">mu_independant</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_mu_independant</span><span class="p">(</span><span class="n">densities</span><span class="o">=</span><span class="n">densities</span><span class="p">)</span>
+        <span class="n">phi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_validated_phi</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">phi</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">],</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"get_mu requires a full polar-angle grid from 0 to pi radians."</span><span class="p">)</span>
 
         <span class="n">mu_dependant</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_mu_dependant</span><span class="p">(</span>
             <span class="n">densities</span><span class="o">=</span><span class="n">densities</span><span class="p">,</span> <span class="n">H</span><span class="o">=</span><span class="n">H</span><span class="p">,</span> <span class="n">wavenumber</span><span class="o">=</span><span class="n">wavenumber</span><span class="p">,</span> <span class="n">theta_points</span><span class="o">=</span><span class="n">theta_points</span>
@@ -1066,12 +1208,6 @@
               
               
               
-                <footer class="prev-next-footer d-print-none">
-                  
-<div class="prev-next-area">
-</div>
-                </footer>
-              
             </div>
             
             
@@ -1093,7 +1229,8 @@
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
   
-    <div class="footer-items__start">
+  
+    <div class="footer-items__center">
       
         <div class="footer-item">
 
@@ -1106,7 +1243,6 @@
 </div>
       
     </div>
-  
   
   
 </div>

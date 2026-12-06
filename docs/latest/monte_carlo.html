@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Monte-Carlo packings &#8212; PackLab 0.8.20 documentation</title>
+    <title>Monte-Carlo packings &#8212; PackLab 0.9.0 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=02978338" />
-    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=a8cc01cd" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=cb7b8a55" />
     <link rel="stylesheet" type="text/css" href="_static/layout.css?v=ff7c2d1f" />
   
   <!-- So that users can add custom icons -->
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=4408e7b4"></script>
+    <script src="_static/documentation_options.js?v=a82ae3da"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PackLab/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.8.20';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.8.20" />
+  <meta name="docsearch:version" content="0.9.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -454,9 +454,17 @@
 </button></div>
         <div class="sidebar-primary-item">
 
-<nav class="bd-docs-nav bd-links"
-     aria-label="Section Navigation">
-  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+
+  
+
+
+
+<nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
+  <p class="bd-links__title">
+    
+    <a href="guide.html">Choose a workflow</a>
+    
+  </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="analytical.html">Analytical structure factors</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Monte-Carlo packings</a></li>
@@ -472,8 +480,8 @@
 <li class="toctree-l2"><a class="reference internal" href="references.html">References and citation</a></li>
 </ul>
 </details></li>
-</ul>
-</div>
+</ul></div>
+  
 </nav></div>
     </div>
   
@@ -539,7 +547,7 @@ non-overlapping spheres. Its workflow is intentionally explicit: define the
 box, define how radii are drawn, choose stopping conditions, then run.</p>
 <section id="configure-the-domain-and-sampler">
 <h2>Configure the domain and sampler<a class="headerlink" href="#configure-the-domain-and-sampler" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">PackingDomain</span></code> takes the three box widths and a <code class="docutils literal notranslate"><span class="pre">periodic</span></code> flag. Radius
+<p><code class="docutils literal notranslate"><span class="pre">PackingDomain</span></code> takes the three box widths and a <code class="docutils literal notranslate"><span class="pre">use_periodic_boundaries</span></code> flag. Radius
 samplers accept dimensional radii and include constant, uniform, normal,
 log-normal, and discrete distributions.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PackLab</span><span class="w"> </span><span class="kn">import</span> <span class="n">monte_carlo</span><span class="p">,</span> <span class="n">samplers</span>
@@ -561,28 +569,34 @@ log-normal, and discrete distributions.</p>
 </section>
 <section id="run-rsa">
 <h2>Run RSA<a class="headerlink" href="#run-rsa" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">maximum_attempts</span></code> limits the outer insertion loop; with radius retries
-enabled, one iteration can attempt several placements. <code class="docutils literal notranslate"><span class="pre">target_packing_fraction</span></code> is optional and stops the simulation as
-soon as the requested fraction is reached.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">options</span> <span class="o">=</span> <span class="n">monte_carlo</span><span class="o">.</span><span class="n">RSAOptions</span><span class="p">()</span>
-<span class="n">options</span><span class="o">.</span><span class="n">maximum_attempts</span> <span class="o">=</span> <span class="mi">100_000</span>
-<span class="n">options</span><span class="o">.</span><span class="n">target_packing_fraction</span> <span class="o">=</span> <span class="mf">0.15</span>
-<span class="n">result</span> <span class="o">=</span> <span class="n">monte_carlo</span><span class="o">.</span><span class="n">RSASimulator</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="n">radii</span><span class="p">,</span> <span class="n">options</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<p><code class="docutils literal notranslate"><span class="pre">maximum_attempts</span></code> limits the number of placement attempts per call to
+<code class="docutils literal notranslate"><span class="pre">run()</span></code>, including retries of the same radius. <code class="docutils literal notranslate"><span class="pre">target_packing_fraction</span></code> is
+optional and stops the simulation as soon as the requested fraction is reached.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">options</span> <span class="o">=</span> <span class="n">monte_carlo</span><span class="o">.</span><span class="n">RSAOptions</span><span class="p">(</span><span class="n">maximum_attempts</span><span class="o">=</span><span class="mi">100_000</span><span class="p">,</span> <span class="n">target_packing_fraction</span><span class="o">=</span><span class="mf">0.15</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">monte_carlo</span><span class="o">.</span><span class="n">RSASimulator</span><span class="p">(</span><span class="n">domain</span><span class="o">=</span><span class="n">domain</span><span class="p">,</span> <span class="n">radius_sampler</span><span class="o">=</span><span class="n">radii</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 </pre></div>
 </div>
 </section>
 <section id="inspecting-results">
 <h2>Inspecting results<a class="headerlink" href="#inspecting-results" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">PackingResult</span></code> exposes the accepted configuration and helper methods for
-visualisation and statistics. For example:</p>
+visualisation and statistics. Each result captures the configuration and
+box dimensions at the end of its RSA run or Metropolis sweep call. For example:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
 <span class="n">figure</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">plot_packing_3d</span><span class="p">()</span>
 </pre></div>
 </div>
-<p>For a radial pair-correlation estimate, build a <code class="docutils literal notranslate"><span class="pre">PackingStatistics</span></code> instance
-from the result and choose bins appropriate to the box dimensions. Periodic
-domains are generally the right choice for bulk correlation estimates because
-they avoid treating the box faces as physical boundaries.</p>
+<p>Compute partial radial pair correlations directly from the result:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">centers</span><span class="p">,</span> <span class="n">partial_pair_correlations</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">compute_partial_pair_correlation_function</span><span class="p">(</span>
+    <span class="n">n_bins</span><span class="o">=</span><span class="mi">80</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>The bin centres have length units. The first two axes of
+<code class="docutils literal notranslate"><span class="pre">partial_pair_correlations</span></code> select the radius classes, and the last selects
+the distance bin. Choose the bin count for the distances you need to resolve.
+Periodic domains are generally the right choice for bulk correlation estimates
+because they avoid treating the box faces as physical boundaries.</p>
 </section>
 <section id="equilibrating-a-configuration-with-metropolis-moves">
 <h2>Equilibrating a configuration with Metropolis moves<a class="headerlink" href="#equilibrating-a-configuration-with-metropolis-moves" title="Link to this heading">#</a></h2>
@@ -596,10 +610,9 @@ sphere overlap. It preserves the number of particles, radii, and class labels.</
 <span class="n">metropolis_options</span><span class="o">.</span><span class="n">number_of_sweeps</span> <span class="o">=</span> <span class="mi">1_000</span>
 <span class="n">metropolis_options</span><span class="o">.</span><span class="n">maximum_displacement</span> <span class="o">=</span> <span class="mi">50</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span>
 
-<span class="n">simulator</span> <span class="o">=</span> <span class="n">monte_carlo</span><span class="o">.</span><span class="n">MetropolisSimulator</span><span class="p">(</span>
-    <span class="n">domain</span><span class="p">,</span>
-    <span class="n">result</span><span class="o">.</span><span class="n">sphere_configuration</span><span class="p">,</span>
-    <span class="n">metropolis_options</span><span class="p">,</span>
+<span class="n">simulator</span> <span class="o">=</span> <span class="n">monte_carlo</span><span class="o">.</span><span class="n">MetropolisSimulator</span><span class="o">.</span><span class="n">from_packing</span><span class="p">(</span>
+    <span class="n">packing</span><span class="o">=</span><span class="n">result</span><span class="p">,</span>
+    <span class="n">options</span><span class="o">=</span><span class="n">metropolis_options</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="n">equilibrated_result</span> <span class="o">=</span> <span class="n">simulator</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">simulator</span><span class="o">.</span><span class="n">statistics</span><span class="o">.</span><span class="n">acceptance_rate</span><span class="p">)</span>
@@ -623,30 +636,6 @@ and <a class="reference internal" href="metropolis_mathematics.html"><span class
               
               
               
-              
-                <footer class="prev-next-footer d-print-none">
-                  
-<div class="prev-next-area">
-    <a class="left-prev"
-       href="analytical.html"
-       title="previous page">
-      <i class="fa-solid fa-angle-left"></i>
-      <div class="prev-next-info">
-        <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Analytical structure factors</p>
-      </div>
-    </a>
-    <a class="right-next"
-       href="scattering.html"
-       title="next page">
-      <div class="prev-next-info">
-        <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Scattering calculations</p>
-      </div>
-      <i class="fa-solid fa-angle-right"></i>
-    </a>
-</div>
-                </footer>
               
             </div>
             
@@ -672,31 +661,6 @@ and <a class="reference internal" href="metropolis_mathematics.html"><span class
 </ul>
   </nav></div>
 
-  <div class="sidebar-secondary-item">
-
-  
-  <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/PackLab/edit/v0.8.20/docs/source/monte_carlo.rst">
-      <i class="fa-solid fa-pencil"></i>
-      
-      
-        
-          Edit on GitHub
-        
-      
-    </a>
-  </div>
-</div>
-
-  <div class="sidebar-secondary-item">
-
-  <div class="tocsection sourcelink">
-    <a href="_sources/monte_carlo.rst.txt">
-      <i class="fa-solid fa-file-lines"></i> Show Source
-    </a>
-  </div>
-</div>
-
 </div></div>
               
             
@@ -716,7 +680,8 @@ and <a class="reference internal" href="metropolis_mathematics.html"><span class
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
   
-    <div class="footer-items__start">
+  
+    <div class="footer-items__center">
       
         <div class="footer-item">
 
@@ -729,7 +694,6 @@ and <a class="reference internal" href="metropolis_mathematics.html"><span class
 </div>
       
     </div>
-  
   
   
 </div>

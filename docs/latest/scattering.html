@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Scattering calculations &#8212; PackLab 0.8.20 documentation</title>
+    <title>Scattering calculations &#8212; PackLab 0.9.0 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=02978338" />
-    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=a8cc01cd" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=cb7b8a55" />
     <link rel="stylesheet" type="text/css" href="_static/layout.css?v=ff7c2d1f" />
   
   <!-- So that users can add custom icons -->
@@ -45,17 +45,16 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=4408e7b4"></script>
+    <script src="_static/documentation_options.js?v=a82ae3da"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'scattering';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PackLab/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.8.20';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.8.20" />
+  <meta name="docsearch:version" content="0.9.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -455,9 +454,17 @@
 </button></div>
         <div class="sidebar-primary-item">
 
-<nav class="bd-docs-nav bd-links"
-     aria-label="Section Navigation">
-  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+
+  
+
+
+
+<nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
+  <p class="bd-links__title">
+    
+    <a href="guide.html">Choose a workflow</a>
+    
+  </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="analytical.html">Analytical structure factors</a></li>
 <li class="toctree-l1"><a class="reference internal" href="monte_carlo.html">Monte-Carlo packings</a></li>
@@ -473,8 +480,8 @@
 <li class="toctree-l2"><a class="reference internal" href="references.html">References and citation</a></li>
 </ul>
 </details></li>
-</ul>
-</div>
+</ul></div>
+  
 </nav></div>
     </div>
   
@@ -539,38 +546,46 @@
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"packlab[scattering]"</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">compute_scattering_amplitudes</span></code> evaluates the single-particle amplitudes for
-a refractive-index and diameter grid. <code class="docutils literal notranslate"><span class="pre">ScatteringDataset</span></code> then stores those
-amplitudes with their coordinates and derives scattering quantities such as a
-phase function.
-Input angles are measured relative to the transverse plane; the returned
-dataset stores the corresponding physical polar angles from 0 to <span class="math notranslate nohighlight">\(\pi\)</span>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<p><code class="docutils literal notranslate"><span class="pre">compute_scattering_amplitudes</span></code> returns the single-particle amplitudes for
+each diameter. Pass an analytical or empirical structure result to
+<code class="docutils literal notranslate"><span class="pre">scattering_coefficient</span></code> or <code class="docutils literal notranslate"><span class="pre">angular_scattering</span></code> to apply the mixture
+correction. The diameters must match the structure radii in species order.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PackLab</span><span class="w"> </span><span class="kn">import</span> <span class="n">analytical</span><span class="p">,</span> <span class="n">scattering</span><span class="p">,</span> <span class="n">ureg</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">PackLab.scattering</span><span class="w"> </span><span class="kn">import</span> <span class="n">compute_scattering_amplitudes</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PackLab.units</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>
-
-<span class="n">dataset</span> <span class="o">=</span> <span class="n">compute_scattering_amplitudes</span><span class="p">(</span>
+<span class="n">radii</span> <span class="o">=</span> <span class="p">[</span><span class="mi">50</span><span class="p">,</span> <span class="mi">100</span><span class="p">]</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span>
+<span class="n">solver</span> <span class="o">=</span> <span class="n">analytical</span><span class="o">.</span><span class="n">PercusYevickSolver</span><span class="o">.</span><span class="n">from_composition</span><span class="p">(</span>
+    <span class="n">radii</span><span class="o">=</span><span class="n">radii</span><span class="p">,</span>
+    <span class="n">number_fractions</span><span class="o">=</span><span class="p">[</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">],</span>
+    <span class="n">volume_fraction</span><span class="o">=</span><span class="mf">0.12</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">structure</span> <span class="o">=</span> <span class="n">solver</span><span class="o">.</span><span class="n">compute_structure_factors</span><span class="p">()</span>
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">scattering</span><span class="o">.</span><span class="n">compute_scattering_amplitudes</span><span class="p">(</span>
     <span class="n">wavelength</span><span class="o">=</span><span class="mi">532</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span>
-    <span class="n">diameters</span><span class="o">=</span><span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">]</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span>
+    <span class="n">diameters</span><span class="o">=</span><span class="mi">2</span> <span class="o">*</span> <span class="n">radii</span><span class="p">,</span>
     <span class="n">material</span><span class="o">=</span><span class="mf">1.59</span><span class="p">,</span>
     <span class="n">medium</span><span class="o">=</span><span class="mf">1.33</span><span class="p">,</span>
-    <span class="n">phi</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">90</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">181</span><span class="p">)</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="n">dataset</span><span class="o">.</span><span class="n">process</span><span class="p">()</span>
+<span class="n">coefficient</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">scattering_coefficient</span><span class="p">(</span><span class="n">structure</span><span class="o">=</span><span class="n">structure</span><span class="p">)</span>
+<span class="n">angular</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">angular_scattering</span><span class="p">(</span><span class="n">structure</span><span class="o">=</span><span class="n">structure</span><span class="p">)</span>
+<span class="n">independent</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">angular_scattering</span><span class="p">(</span><span class="n">structure</span><span class="o">=</span><span class="n">structure</span><span class="p">,</span> <span class="n">include_correlations</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>The scattering gallery provides separate examples for single-particle
-amplitudes and cross sections, and for a mixture phase function using a
-Percus–Yevick structure factor.</p>
+<p>The default polar grid spans 0° (forward) to 180° (backward). Pass
+<code class="docutils literal notranslate"><span class="pre">polar_angles</span></code> to set the resolution or restrict the angular distribution
+to an interval. A total coefficient with correlations requires both endpoints.
+<code class="docutils literal notranslate"><span class="pre">angular.polar_angles</span></code> and <code class="docutils literal notranslate"><span class="pre">angular.azimuth_angles</span></code> are unit-bearing
+coordinates for <code class="docutils literal notranslate"><span class="pre">angular.differential_scattering_coefficient</span></code>.</p>
+<p>The low-level array methods also accept density, correlation, and wavenumber
+arrays directly. The legacy <code class="docutils literal notranslate"><span class="pre">phi</span></code> input for the amplitude calculation
+measures angles from the transverse plane.</p>
 <section id="examples">
 <h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="gallery/scattering/01_single_particle_amplitudes.html#sphx-glr-gallery-scattering-01-single-particle-amplitudes-py"><span class="std std-ref">Single-particle scattering amplitudes</span></a>
 evaluates amplitudes and cross sections for individual sphere diameters.</p></li>
 <li><p><a class="reference internal" href="gallery/scattering/02_structure_factor_phase_function.html#sphx-glr-gallery-scattering-02-structure-factor-phase-function-py"><span class="std std-ref">Mixture phase function with a structure factor</span></a>
-combines a binary Percus–Yevick mixture with optical amplitudes to obtain a
-structure-corrected phase function.</p></li>
+shows how a binary Percus–Yevick mixture changes the angular distribution
+relative to independent scattering.</p></li>
 </ul>
 </section>
 </section>
@@ -581,30 +596,6 @@ structure-corrected phase function.</p></li>
               
               
               
-              
-                <footer class="prev-next-footer d-print-none">
-                  
-<div class="prev-next-area">
-    <a class="left-prev"
-       href="monte_carlo.html"
-       title="previous page">
-      <i class="fa-solid fa-angle-left"></i>
-      <div class="prev-next-info">
-        <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Monte-Carlo packings</p>
-      </div>
-    </a>
-    <a class="right-next"
-       href="theory.html"
-       title="next page">
-      <div class="prev-next-info">
-        <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Theoretical background</p>
-      </div>
-      <i class="fa-solid fa-angle-right"></i>
-    </a>
-</div>
-                </footer>
               
             </div>
             
@@ -626,31 +617,6 @@ structure-corrected phase function.</p></li>
 </ul>
   </nav></div>
 
-  <div class="sidebar-secondary-item">
-
-  
-  <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/PackLab/edit/v0.8.20/docs/source/scattering.rst">
-      <i class="fa-solid fa-pencil"></i>
-      
-      
-        
-          Edit on GitHub
-        
-      
-    </a>
-  </div>
-</div>
-
-  <div class="sidebar-secondary-item">
-
-  <div class="tocsection sourcelink">
-    <a href="_sources/scattering.rst.txt">
-      <i class="fa-solid fa-file-lines"></i> Show Source
-    </a>
-  </div>
-</div>
-
 </div></div>
               
             
@@ -670,7 +636,8 @@ structure-corrected phase function.</p></li>
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
   
-    <div class="footer-items__start">
+  
+    <div class="footer-items__center">
       
         <div class="footer-item">
 
@@ -683,7 +650,6 @@ structure-corrected phase function.</p></li>
 </div>
       
     </div>
-  
   
   
 </div>

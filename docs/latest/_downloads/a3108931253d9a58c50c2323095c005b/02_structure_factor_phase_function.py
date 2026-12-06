@@ -2,14 +2,14 @@
 Mixture phase function with a structure factor
 ==============================================
 
-Combine optical sphere amplitudes with the Percus--Yevick reciprocal-space
-correlation tensor of a binary hard-sphere mixture. The resulting phase
-function includes the analytical mixture structure; it does not represent an
-RSA configuration.
+Compare independent scattering with a Percus--Yevick correction for a
+binary hard-sphere mixture. Both calculations use the same particle amplitudes
+and number densities. The curves show absolute differential scattering
+coefficients so the change in scattering strength is visible.
 """
 
+import matplotlib.pyplot as plt
 import numpy as np
-
 from PackLab import analytical, scattering, ureg
 
 
@@ -18,18 +18,12 @@ from PackLab import analytical, scattering, ureg
 # -----------------------------------------------
 
 radii = np.array([75, 125]) * ureg.nanometer
-domain = analytical.PercusYevickDomain(
-    size=100 * ureg.micrometer,
+solver = analytical.PercusYevickSolver.from_composition(
     radii=radii,
     volume_fraction=0.12,
-    number_fractions=np.array([0.6, 0.4]),
+    number_fractions=[0.6, 0.4],
 )
-distances = np.linspace(0.0, 2.0, 240) * ureg.micrometer
-structure = analytical.PercusYevickSolver(
-    densities=domain.particle_densities_per_radius,
-    radii=domain.radii,
-    wavenumber="auto",
-).compute(distances)
+structure = solver.compute_structure_factors()
 
 
 # %%
@@ -41,28 +35,36 @@ dataset = scattering.compute_scattering_amplitudes(
     diameters=2 * radii,
     material=1.59,
     medium=1.33,
-    phi=np.linspace(-90, 90, 181) * ureg.degree,
+    polar_angles=np.linspace(0, 180, 181) * ureg.degree,
 )
-dataset.process()
 
 
 # %%
-# Project the structure-corrected phase function into two dimensions
-# -------------------------------------------------------------------
+# Compare the azimuth-averaged differential scattering coefficients
+# -----------------------------------------------------------------
 
-phi, theta, phase_function = dataset.get_phase_function(
-    densities=structure.densities,
-    H=structure.H,
-    wavenumber=structure.wavenumber,
-    theta_points=120,
+figure, axis = plt.subplots(figsize=(6.8, 3.7), layout="constrained")
+for label, include_correlations, color, line_style in (
+    ("Independent scattering", False, "#4b5563", "--"),
+    ("With hard-sphere correlations", True, "#00747c", "-"),
+):
+    result = dataset.angular_scattering(
+        structure=structure, include_correlations=include_correlations, azimuth_samples=120
+    )
+    polar_angles = result.polar_angles.to("degree").magnitude
+    azimuth_angles = result.azimuth_angles.to("radian").magnitude
+    differential = result.differential_scattering_coefficient.to("1/millimeter/steradian").magnitude
+    azimuth_average = np.trapezoid(differential, x=azimuth_angles, axis=1) / (2 * np.pi)
+    axis.plot(
+        polar_angles, azimuth_average, label=label, color=color, linestyle=line_style, linewidth=2
+    )
+
+axis.set(
+    xlabel="Polar scattering angle (°)",
+    ylabel="Differential scattering coefficient\n" r"($\mathrm{mm}^{-1}\,\mathrm{sr}^{-1}$)",
+    xlim=(0, 180),
+    ylim=(0, None),
+    xticks=(0, 45, 90, 135, 180),
 )
-phase_function_values = (
-    phase_function.magnitude if hasattr(phase_function, "magnitude") else phase_function
-)
-_ = scattering.plottings.plot_phase_function_2d_projection(
-    phi=phi,
-    theta=theta,
-    phase_function=phase_function_values,
-    projection="azimuth_average",
-    normalize=True,
-)
+axis.grid(alpha=0.2)
+axis.legend(loc="upper right")

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Analytical evaluation scaling &#8212; PackLab 0.8.20 documentation</title>
+    <title>Analytical evaluation scaling &#8212; PackLab 0.9.0 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=02978338" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=a8cc01cd" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=cb7b8a55" />
     <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=ff7c2d1f" />
   
   <!-- So that users can add custom icons -->
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=4408e7b4"></script>
+    <script src="../../_static/documentation_options.js?v=a82ae3da"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PackLab/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.8.20';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.8.20" />
+  <meta name="docsearch:version" content="0.9.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -454,9 +454,17 @@
 </button></div>
         <div class="sidebar-primary-item">
 
-<nav class="bd-docs-nav bd-links"
-     aria-label="Section Navigation">
-  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+
+  
+
+
+
+<nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
+  <p class="bd-links__title">
+    
+    <a href="../index.html">Examples</a>
+    
+  </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../analytical/index.html">Analytical models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../analytical/01_monodisperse_volume_fraction.html">Monodisperse Percus–Yevick fluid at several densities</a></li>
@@ -501,8 +509,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../validation/rsa_ensemble_vs_analytical.html">RSA ensemble versus a Percus–Yevick reference</a></li>
 </ul>
 </details></li>
-</ul>
-</div>
+</ul></div>
+  
 </nav></div>
     </div>
   
@@ -615,16 +623,16 @@ and the median of several repetitions when comparing results between systems.</p
 </span>        <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">(</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><a class="sphx-glr-backref-module-PackLab-analytical sphx-glr-backref-type-py-property reference internal" href="../../code.html#PackLab.analytical.solver.PercusYevickResult.wavenumber" title="PackLab.analytical.PercusYevickResult.wavenumber"><span class="n">result</span><span class="o">.</span><span class="n">wavenumber</span></a><span class="p">)</span><span class="si">}</span><span class="s2"> wavenumber points)</span><span class="s2">&quot;</span><span class="w">
 </span>    <span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span> 120 distances: 0.004 s (1922 wavenumber points)
- 180 distances: 0.006 s (1922 wavenumber points)
- 240 distances: 0.008 s (1922 wavenumber points)
- 360 distances: 0.012 s (1922 wavenumber points)
- 480 distances: 0.016 s (1922 wavenumber points)
- 720 distances: 0.023 s (1922 wavenumber points)
- 960 distances: 0.031 s (1922 wavenumber points)
-1440 distances: 0.046 s (1922 wavenumber points)
-1920 distances: 0.061 s (1922 wavenumber points)
-2880 distances: 0.092 s (1922 wavenumber points)
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span> 120 distances: 0.003 s (1922 wavenumber points)
+ 180 distances: 0.005 s (1922 wavenumber points)
+ 240 distances: 0.006 s (1922 wavenumber points)
+ 360 distances: 0.009 s (1922 wavenumber points)
+ 480 distances: 0.012 s (1922 wavenumber points)
+ 720 distances: 0.017 s (1922 wavenumber points)
+ 960 distances: 0.023 s (1922 wavenumber points)
+1440 distances: 0.035 s (1922 wavenumber points)
+1920 distances: 0.046 s (1922 wavenumber points)
+2880 distances: 0.069 s (1922 wavenumber points)
 </pre></div>
 </div>
 </section>
@@ -640,7 +648,7 @@ and the median of several repetitions when comparing results between systems.</p
 </span><span class="n">axis</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">which</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">both</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="n">figure</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_analytical_distance_scaling_001.png" srcset="../../_images/sphx_glr_analytical_distance_scaling_001.png" alt="Percus--Yevick evaluation scaling" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.460 seconds)</p>
+<img src="../../_images/sphx_glr_analytical_distance_scaling_001.png" srcset="../../_images/sphx_glr_analytical_distance_scaling_001.png" alt="Percus--Yevick evaluation scaling" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.376 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-benchmarks-analytical-distance-scaling-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/18e66ca32447fceffea73c52939f72c1/analytical_distance_scaling.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">analytical_distance_scaling.ipynb</span></code></a></p>
@@ -652,7 +660,6 @@ and the median of several repetitions when comparing results between systems.</p
 <p><a class="reference download internal" download="" href="../../_downloads/2ebd2d865efeec935c5c44d1b79210de/analytical_distance_scaling.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">analytical_distance_scaling.zip</span></code></a></p>
 </div>
 </div>
-<p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
 </section>
 </section>
 
@@ -662,30 +669,6 @@ and the median of several repetitions when comparing results between systems.</p
               
               
               
-              
-                <footer class="prev-next-footer d-print-none">
-                  
-<div class="prev-next-area">
-    <a class="left-prev"
-       href="index.html"
-       title="previous page">
-      <i class="fa-solid fa-angle-left"></i>
-      <div class="prev-next-info">
-        <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Benchmarks</p>
-      </div>
-    </a>
-    <a class="right-next"
-       href="analytical_grid_scaling.html"
-       title="next page">
-      <div class="prev-next-info">
-        <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Analytical wavenumber-grid cost</p>
-      </div>
-      <i class="fa-solid fa-angle-right"></i>
-    </a>
-</div>
-                </footer>
               
             </div>
             
@@ -709,31 +692,6 @@ and the median of several repetitions when comparing results between systems.</p
 </ul>
   </nav></div>
 
-  <div class="sidebar-secondary-item">
-
-  
-  <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/PackLab/edit/v0.8.20/docs/source/gallery/benchmarks/analytical_distance_scaling.rst">
-      <i class="fa-solid fa-pencil"></i>
-      
-      
-        
-          Edit on GitHub
-        
-      
-    </a>
-  </div>
-</div>
-
-  <div class="sidebar-secondary-item">
-
-  <div class="tocsection sourcelink">
-    <a href="../../_sources/gallery/benchmarks/analytical_distance_scaling.rst.txt">
-      <i class="fa-solid fa-file-lines"></i> Show Source
-    </a>
-  </div>
-</div>
-
 </div></div>
               
             
@@ -753,7 +711,8 @@ and the median of several repetitions when comparing results between systems.</p
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
   
-    <div class="footer-items__start">
+  
+    <div class="footer-items__center">
       
         <div class="footer-item">
 
@@ -766,7 +725,6 @@ and the median of several repetitions when comparing results between systems.</p
 </div>
       
     </div>
-  
   
   
 </div>

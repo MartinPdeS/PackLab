@@ -48,7 +48,7 @@ simulation of an RSA configuration.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Combine optical sphere amplitudes with the Percus--Yevick reciprocal-space correlation tensor of a binary hard-sphere mixture. The resulting phase function includes the analytical mixture structure; it does not represent an RSA configuration.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare independent scattering with a Percus--Yevick correction for a binary hard-sphere mixture. Both calculations use the same particle amplitudes and number densities. The curves show absolute differential scattering coefficients so the change in scattering strength is visible.">
 
 .. only:: html
 

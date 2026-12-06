@@ -43,11 +43,12 @@ the requested distance and wavenumber grids:
    py_result = solver.compute(distances)
    distances = py_result.distances
    wavenumber = py_result.wavenumber
-   partial_g = py_result.g
-   total_correlation = py_result.H
+   partial_g = py_result.pair_correlations
+   partial_structure_factors = py_result.structure_factors
 
-For a mixture with :math:`K` size classes, ``g`` is indexed as
-``g[i, j, distance_index]`` and ``H`` as ``H[i, j, wavenumber_index]``. Match
+For a mixture with :math:`K` size classes, both arrays start with the species
+pair axes. The final axis selects distance for pair correlations and wavenumber
+for structure factors. Match
 the class ordering to the radii and number fractions supplied to the domain.
 The result is an analytical equilibrium reference, not a generated sphere
 configuration.
@@ -56,20 +57,16 @@ Scattering results
 ------------------
 
 ``compute_scattering_amplitudes`` returns a ``ScatteringDataset`` containing
-one item per requested diameter. Call ``process()`` before using mixture-level
-arrays:
+one item per requested diameter. Use a structure result to compute the
+angle-resolved scattering coefficient:
 
 .. code-block:: python
 
-   dataset = scattering.compute_scattering_amplitudes(...)
-   dataset.process()
-   cross_sections = dataset.Csca
-   phi, theta, phase_function = dataset.get_phase_function(
-       densities=py_result.densities,
-       H=py_result.H,
-       wavenumber=py_result.wavenumber,
-   )
+   angular = dataset.angular_scattering(structure=py_result)
+   polar_angles = angular.polar_angles
+   azimuth_angles = angular.azimuth_angles
+   coefficient = angular.differential_scattering_coefficient
 
-The phase function combines optical amplitudes with the supplied analytical
-correlation tensor. It therefore inherits the assumptions of both the optical
-model and the chosen hard-sphere structure model.
+The coefficient has units of inverse length per steradian and shape
+``(n_polar_angles, n_azimuth_angles)``. Its interpretation follows the optical
+inputs and the model that produced the supplied structure.
