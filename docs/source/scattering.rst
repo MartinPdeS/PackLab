@@ -31,8 +31,14 @@ dataset stores the corresponding physical polar angles from 0 to :math:`\pi`.
    dataset.process()
 
 The scattering gallery provides separate examples for single-particle
-amplitudes and cross sections, and for a mixture phase function using a
-Percus--Yevick structure factor.
+amplitudes and cross sections, and compares independent scattering with a
+Percus--Yevick structure correction for a binary mixture.
+
+To compute the total scattering coefficient with ``dataset.get_mu(...)``,
+sample the full polar range by including both endpoints of the input angle
+range from −90° to 90°. Use ``dataset.get_phase_function(...)`` to evaluate
+the angular distribution on a partial grid, or ``dataset.get_mu_dependant(...)``
+to integrate the correlation correction over that interval.
 
 Examples
 --------
@@ -40,5 +46,5 @@ Examples
 * :ref:`sphx_glr_gallery_scattering_01_single_particle_amplitudes.py`
   evaluates amplitudes and cross sections for individual sphere diameters.
 * :ref:`sphx_glr_gallery_scattering_02_structure_factor_phase_function.py`
-  combines a binary Percus--Yevick mixture with optical amplitudes to obtain a
-  structure-corrected phase function.
+  shows how a binary Percus--Yevick mixture changes the angular distribution
+  relative to independent scattering.

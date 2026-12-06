@@ -236,7 +236,7 @@ def test_load_packing_rejects_bad_archive_metadata(tmp_path):
 
 
 def test_scattering_dataset_interpolation_and_mixture_calculations():
-    phi = np.array([0.0, np.pi / 4, np.pi / 2]) * ureg.radian
+    phi = np.array([0.0, np.pi / 2, np.pi]) * ureg.radian
     dataset = ScatteringDataset(
         [
             ScatteringData(

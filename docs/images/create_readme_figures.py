@@ -1,10 +1,9 @@
 """Generate the curated figures displayed in the project README."""
 
 from pathlib import Path
-
+from runpy import run_path
 import matplotlib.pyplot as plt
 import numpy as np
-
 from PackLab import analytical, monte_carlo, samplers, ureg
 
 
@@ -99,8 +98,16 @@ def create_metropolis_figure() -> None:
     figure.write_image(OUTPUT_DIRECTORY / "readme_metropolis.png", width=800, height=680, scale=2)
 
 
+def create_scattering_comparison_figure() -> None:
+    """Save the gallery comparison of independent and structure-corrected scattering."""
+    example = OUTPUT_DIRECTORY.parent / "examples/scattering/02_structure_factor_phase_function.py"
+    figure = run_path(str(example))["figure"]
+    figure.savefig(OUTPUT_DIRECTORY / "readme_scattering_comparison.png", dpi=180)
+    plt.close(figure)
+
 
 if __name__ == "__main__":
     create_rsa_packing_figure()
     create_percus_yevick_figure()
     create_metropolis_figure()
+    create_scattering_comparison_figure()

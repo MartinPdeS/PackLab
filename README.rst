@@ -36,6 +36,13 @@ positions, choose a sampling method that matches the physical process:
 * Metropolis Monte Carlo moves spheres at fixed volume and composition.
   Check equilibration and autocorrelation before using samples for equilibrium averages.
 
+.. figure:: https://raw.githubusercontent.com/MartinPdeS/PackLab/HEAD/docs/images/readme_scattering_comparison.png
+
+   At a vacuum wavelength of 532 nm and a particle volume fraction of 0.12,
+   the Percus–Yevick correction suppresses forward scattering in this binary
+   mixture. Both curves use a 60:40 number mixture of 75 nm and 125 nm
+   radius spheres (particle index 1.59, medium index 1.33).
+
 Installation
 ------------
 
@@ -136,7 +143,7 @@ Optical scattering
 Install the PyMieSim integration with ``python -m pip install "PackLab[scattering]"``
 to combine single-particle amplitudes with mixture correlations. The
 `scattering examples <https://martinpdes.github.io/PackLab/docs/latest/scattering.html>`_
-show how to compute a structure-corrected phase function.
+show how to reproduce the comparison above and compute scattering cross sections.
 
 Citation
 --------

@@ -336,7 +336,9 @@ class ScatteringDataset(list):
         term[p_index, theta_index] = sum_{a,b} sqrt(n_a n_b)
             F_a(wavenumber,theta) F*_b(wavenumber,theta) H_ab(wavenumber)
 
-        then integrated over polar angle (self.phi) and azimuth (theta).
+        Then integrated over the available polar angles (self.phi) and full
+        azimuth (theta). A partial polar grid gives the correction over that
+        angular interval.
         """
         self._validate_mixture_inputs(densities, H, wavenumber)
         n_alpha, sqrt_alpha_beta = self.get_alpha_beta_factor(densities=densities)
@@ -359,6 +361,9 @@ class ScatteringDataset(list):
         """
         Compute total scattering attenuation coefficient mu_s.
 
+        The polar-angle grid must span 0 to pi radians because the independent
+        and correlated contributions both represent full-solid-angle integrals.
+
         Parameters
         ----------
         densities : NDArray, shape (N,)
@@ -376,8 +381,16 @@ class ScatteringDataset(list):
             Total scattering attenuation coefficient (intended units 1/length), computed as:
 
             mu = mu_independant + mu_dependant
+
+        Raises
+        ------
+        ValueError
+            If the polar-angle grid does not span 0 to pi radians.
         """
         mu_independant = self.get_mu_independant(densities=densities)
+        phi = self._validated_phi()
+        if not np.allclose(phi[[0, -1]], [0.0, np.pi], rtol=0.0, atol=1e-12):
+            raise ValueError("get_mu requires a full polar-angle grid from 0 to pi radians.")
 
         mu_dependant = self.get_mu_dependant(
             densities=densities, H=H, wavenumber=wavenumber, theta_points=theta_points

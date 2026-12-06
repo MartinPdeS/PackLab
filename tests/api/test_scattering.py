@@ -2,7 +2,6 @@
 
 import numpy as np
 import pytest
-
 from PackLab.scattering import ScatteringData, ScatteringDataset, compute_scattering_amplitudes
 from PackLab.scattering import model
 from PackLab.units import ureg
@@ -180,3 +179,49 @@ def test_phase_function_matches_independent_scattering_when_H_is_zero():
     assert phase_function.shape == (phi.size, theta.size)
     assert phase_function.units == expected.units
     np.testing.assert_allclose(phase_function.magnitude, expected.magnitude)
+
+
+@pytest.mark.parametrize("polar_angles", [(0, 45, 90), (45, 90, 180)])
+def test_total_scattering_requires_full_polar_coverage(polar_angles):
+    """Reject total coefficients on partial grids at either endpoint."""
+    dataset = _dataset(np.array(polar_angles) * ureg.degree)
+    densities = np.array([2.0]) / ureg.meter**3
+    wavenumber = np.array([0.0, 1.0, 2.0]) / ureg.meter
+    correlation = np.ones((1, 1, 3))
+
+    with pytest.raises(ValueError, match="full polar-angle grid"):
+        dataset.get_mu(densities=densities, H=correlation, wavenumber=wavenumber)
+
+    correction = dataset.get_mu_dependant(
+        densities=densities, H=correlation, wavenumber=wavenumber
+    )
+    assert np.isfinite(correction.magnitude)
+
+
+def test_pymiesim_phase_function_integrates_to_total_scattering():
+    """Check full-angle normalization with a nonzero correlation correction."""
+    pytest.importorskip("PyMieSim")
+    dataset = compute_scattering_amplitudes(
+        wavelength=532 * ureg.nanometer,
+        diameters=[250] * ureg.nanometer,
+        material=1.59,
+        medium=1.33,
+        phi=np.linspace(-90, 90, 721) * ureg.degree,
+    )
+    densities = np.array([1e18]) / ureg.meter**3
+    wavenumber = np.array([0.0, 2.0]) * dataset.k
+    correlation = np.ones((1, 1, 2))
+
+    # For one species, H = 1 doubles the differential scattering coefficient.
+    expected = (2 * densities[0] * dataset[0].Csca).to("1/meter").magnitude
+    total = dataset.get_mu(densities=densities, H=correlation, wavenumber=wavenumber)
+    phi, theta, differential = dataset.get_phase_function(
+        densities=densities, H=correlation, wavenumber=wavenumber
+    )
+    differential_si = differential.to("1/meter").magnitude
+    azimuth_integral = np.trapezoid(differential_si, x=theta, axis=1)
+    integrated = np.trapezoid(azimuth_integral * np.sin(phi), x=phi)
+
+    # The 0.25 degree polar spacing gives a few parts per million of quadrature error.
+    np.testing.assert_allclose(total.to("1/meter").magnitude, expected, rtol=1e-5, atol=0)
+    np.testing.assert_allclose(integrated, total.to("1/meter").magnitude, rtol=1e-5, atol=0)
