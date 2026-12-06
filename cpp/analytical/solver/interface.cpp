@@ -79,6 +79,49 @@ static py::array_t<double> vector_to_numpy_3d_row_major(const std::vector<double
     return arr;
 }
 
+static std::shared_ptr<PercusYevickSolver> make_solver(const std::vector<double> &densities_per_m3, const std::vector<double> &radii_m, const py::object &wavenumber_py, const py::object &radial_resolution_py, int samples_per_oscillation) {
+    if (py::isinstance<py::str>(wavenumber_py)) {
+        const std::string mode = py::cast<std::string>(wavenumber_py);
+
+        if (mode != "auto")
+            throw py::value_error("wavenumber must be a quantity array or 'auto'.");
+
+        const double radial_resolution_m = radial_resolution_py.is_none() ? 0.0 : quantity_scalar_to_double_in_units(radial_resolution_py, "meter", true);
+        return std::make_shared<PercusYevickSolver>(densities_per_m3, radii_m, radial_resolution_m, samples_per_oscillation);
+    }
+
+    if (!radial_resolution_py.is_none() || samples_per_oscillation != 12)
+        throw py::value_error("radial_resolution and samples_per_oscillation are only available when wavenumber='auto'.");
+
+    const std::vector<double> wavenumber_per_m = quantity_1d_to_double_vector_in_units(wavenumber_py, "1/meter", false, true);
+    return std::make_shared<PercusYevickSolver>(densities_per_m3, radii_m, wavenumber_per_m);
+}
+
+static py::array_t<double> pair_correlations(const PercusYevickResult &result) {
+    return vector_to_numpy_3d_row_major(result.g, result.number_of_species, result.number_of_species, result.number_of_r_points);
+}
+
+static std::shared_ptr<PercusYevickSolver> make_composition_solver(
+    const py::object& radii,
+    const py::array_t<double, py::array::c_style | py::array::forcecast>& number_fractions,
+    double volume_fraction,
+    const py::object& wavenumber,
+    const py::object& radial_resolution,
+    int samples_per_oscillation
+) {
+    if (number_fractions.ndim() != 1)
+        throw py::value_error("number_fractions must be one-dimensional.");
+
+    const auto radii_m = quantity_1d_to_double_vector_in_units(radii, "meter", true);
+    std::vector<double> fractions(static_cast<std::size_t>(number_fractions.size()));
+
+    for (py::ssize_t index = 0; index < number_fractions.size(); ++index)
+        fractions[static_cast<std::size_t>(index)] = *number_fractions.data(index);
+
+    const auto densities = PercusYevickSolver::densities_from_composition(radii_m, fractions, volume_fraction);
+    return make_solver(densities, radii_m, wavenumber, radial_resolution, samples_per_oscillation);
+}
+
 PYBIND11_MODULE(solver, module) {
     module.doc() = "Percus Yevick mixture solver (C++ core, Pint handled in wrapper).";
 
@@ -145,9 +188,24 @@ g, h, H : numpy.ndarray
         .def_property_readonly("h", [](const PercusYevickResult& r) {
             return vector_to_numpy_3d_row_major(r.h, r.number_of_species, r.number_of_species, r.number_of_r_points);
         })
-        .def_property_readonly("g", [](const PercusYevickResult& r) {
-            return vector_to_numpy_3d_row_major(r.g, r.number_of_species, r.number_of_species, r.number_of_r_points);
-        })
+        .def_property_readonly("g", &pair_correlations)
+        .def_property_readonly("pair_correlations", &pair_correlations, "Partial pair correlations of shape (species, species, distances).")
+        .def_property_readonly(
+            "structure_factors",
+            [](const PercusYevickResult &result) {
+                const auto species_count = result.number_of_species;
+                const auto wavenumber_count = result.number_of_wavenumber_points;
+                auto factors = vector_to_numpy_3d_row_major(result.H, species_count, species_count, wavenumber_count);
+                auto values = factors.mutable_unchecked<3>();
+
+                for (std::size_t species = 0; species < species_count; ++species)
+                    for (std::size_t index = 0; index < wavenumber_count; ++index)
+                        values(species, species, index) += 1.0;
+
+                return factors;
+            },
+            "Dimensionless partial structure factors of shape (species, species, wavenumber)."
+        )
         .def("__repr__", [](const PercusYevickResult& self) {
             return "<PercusYevickResult species=" + std::to_string(self.number_of_species)
                 + ", wavenumber_points=" + std::to_string(self.number_of_wavenumber_points) + ">";
@@ -194,31 +252,7 @@ has fewer than eight samples per kernel oscillation. Use
                     radii_py, "meter", true
                 );
 
-                if (py::isinstance<py::str>(wavenumber_py)) {
-                    const std::string mode = py::cast<std::string>(wavenumber_py);
-                    if (mode != "auto") {
-                        throw py::value_error("wavenumber must be a quantity array or 'auto'.");
-                    }
-                    const double radial_resolution_m = radial_resolution_py.is_none()
-                        ? 0.0
-                        : quantity_scalar_to_double_in_units(radial_resolution_py, "meter", true);
-                    return std::make_shared<PercusYevickSolver>(
-                        densities_per_m3,
-                        radii_m,
-                        radial_resolution_m,
-                        samples_per_oscillation
-                    );
-                }
-
-                if (!radial_resolution_py.is_none() || samples_per_oscillation != 12) {
-                    throw py::value_error(
-                        "radial_resolution and samples_per_oscillation are only available when wavenumber='auto'."
-                    );
-                }
-                const std::vector<double> wavenumber_per_m = quantity_1d_to_double_vector_in_units(
-                    wavenumber_py, "1/meter", false, true
-                );
-                return std::make_shared<PercusYevickSolver>(densities_per_m3, radii_m, wavenumber_per_m);
+                return make_solver(densities_per_m3, radii_m, wavenumber_py, radial_resolution_py, samples_per_oscillation);
             }),
             py::arg("densities"),
             py::arg("radii"),
@@ -226,6 +260,52 @@ has fewer than eight samples per kernel oscillation. Use
             py::arg("radial_resolution") = py::none(),
             py::arg("samples_per_oscillation") = 12,
             "Create a Percus-Yevick solver."
+        )
+        .def_static(
+            "from_composition",
+            &make_composition_solver,
+            py::kw_only(),
+            py::arg("radii"),
+            py::arg("number_fractions"),
+            py::arg("volume_fraction"),
+            py::arg("wavenumber") = py::str("auto"),
+            py::arg("radial_resolution") = py::none(),
+            py::arg("samples_per_oscillation") = 12,
+            R"doc(
+Build a bulk hard-sphere solver from its composition.
+
+Parameters
+----------
+radii : pint.Quantity, shape (n_species,)
+    Species radii, convertible to meters.
+number_fractions : array_like, shape (n_species,)
+    Nonnegative relative particle counts, normalized internally.
+volume_fraction : float
+    Fraction of volume occupied by the particles.
+wavenumber, radial_resolution, samples_per_oscillation
+    Grid controls as in the direct solver constructor.
+
+Returns
+-------
+PercusYevickSolver
+    Solver with continuous bulk number densities and no finite particle counts.
+)doc"
+        )
+        .def(
+            "compute_structure_factors",
+            &PercusYevickSolver::compute_structure_factors,
+            py::call_guard<py::gil_scoped_release>(),
+            R"doc(
+Compute reciprocal-space structure without an inverse radial transform.
+
+The automatic grid uses ten times the largest radius as its resolution length.
+Pass an explicit wavenumber grid when a calculation requires a specific range.
+
+Returns
+-------
+PercusYevickResult
+    Result with empty distance and real-space correlation axes.
+)doc"
         )
         .def(
             "compute",

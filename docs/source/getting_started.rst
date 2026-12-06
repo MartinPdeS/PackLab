@@ -39,12 +39,12 @@ increase the domain size and proposal budget for production work.
        minimum_radius=80 * ureg.nanometer,
        maximum_radius=120 * ureg.nanometer,
    )
-   options = monte_carlo.RSAOptions()
-   options.random_seed = 42
-   options.maximum_attempts = 20_000
-   options.target_packing_fraction = 0.08
-
-   result = monte_carlo.RSASimulator(domain, sampler, options).run()
+   options = monte_carlo.RSAOptions(
+       random_seed=42,
+       maximum_attempts=20_000,
+       target_packing_fraction=0.08,
+   )
+   result = monte_carlo.RSASimulator(domain=domain, radius_sampler=sampler, options=options).run()
    print(result.statistics.packing_fraction_geometry)
 
 The printed geometric packing fraction should be close to 0.08.

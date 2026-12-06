@@ -1,7 +1,7 @@
-from TypedUnit import validate_quantity
-from TypedUnit.units import ureg, Length, RefractiveIndex, Angle
-from PackLab.scattering.data import ScatteringDataset, ScatteringData
 import numpy as np
+from TypedUnit import validate_quantity
+from TypedUnit.units import Angle, Length, RefractiveIndex, ureg
+from PackLab.scattering.data import ScatteringData, ScatteringDataset
 
 Gaussian = Sphere = Setup = PolarizationState = None
 
@@ -11,10 +11,12 @@ def compute_scattering_amplitudes(
     diameters: Length,
     material: RefractiveIndex,
     medium: RefractiveIndex,
-    phi: Angle,
+    phi: Angle | None = None,
     plot: bool = False,
-    polarization: float = 0 * ureg.degree,
+    polarization: Angle = 0 * ureg.degree,
     debug_mode: bool = False,
+    *,
+    polar_angles: Angle | None = None,
 ) -> ScatteringDataset:
     """
     Compute far field amplitude scattering functions S1 and S2 for a set of sphere diameters.
@@ -25,36 +27,30 @@ def compute_scattering_amplitudes(
 
     Parameters
     ----------
-    phi
-        Angle grid relative to the transverse plane. The amplitudes are
-        evaluated at ``phi + pi / 2`` and the returned dataset stores this
-        physical polar-angle grid in the interval ``[0, pi]``.
-    diameters
-        Iterable of particle diameters. Each element is expected to be a Pint Quantity
-        with length units (for example `6 * ureg.nanometer`).
-    plot
-        If True, call `data.plot(...)` for each diameter.
+    wavelength : Length
+        Vacuum wavelength.
+    diameters : Length, shape (n_species,)
+        Particle diameters, in species order.
+    material, medium : RefractiveIndex
+        Refractive indices of the particles and surrounding medium.
+    phi : Angle, optional
+        Legacy grid measured from the transverse plane. PackLab adds pi/2
+        to obtain the physical polar angles. Pass only one angle argument.
+    plot : bool, default=False
+        Plot the scattering amplitudes for each diameter.
+    polarization : Angle, default=0 degrees
+        Linear polarization angle.
+    debug_mode : bool, default=False
+        Print the cross section and optical inputs for each diameter.
+    polar_angles : Angle, shape (n_angles,), optional
+        Strictly increasing scattering angles measured from the forward direction,
+        between 0 and pi radians. With neither angle argument, use a uniform
+        361-point grid over the full range.
 
     Returns
     -------
     ScatteringDataset
-        A list like container where each element is the return value of
-        `Setup.get_s1s2(angles=...)`. Additional attributes are attached:
-
-        * `datas.k`: optical wavenumber of the source (1/length)
-        * `datas.phi`: angular sampling grid taken from the first result (radians)
-        * after calling `datas.process()`, arrays `S1`, `S2`, `Csca` are available
-
-    Notes
-    -----
-    This function sets two extra attributes on each `data` element:
-
-    * `data.k` is set to `source.wavenumber`
-    * `data.Csca` is set to `scatterer.Csca`
-
-    The `ScatteringDataset` instance also receives `k` and `phi` from the last and first element
-    respectively. If you want stricter correctness, you should assert that all returned
-    `data.phi` grids are identical.
+        Per-species amplitudes and cross sections on the physical polar-angle grid.
     """
     diameters = tuple(diameters)
     if not diameters:
@@ -68,10 +64,25 @@ def compute_scattering_amplitudes(
         scalar=True,
         positive=True,
     )
-    validate_quantity(phi, unit="radian", name="phi", registry=ureg)
-    phi_values = np.asarray(phi.to("radian").magnitude, dtype=float)
-    if phi_values.ndim != 1 or phi_values.size < 2:
-        raise ValueError("phi must be a one-dimensional angle grid with at least two points.")
+    if phi is not None and polar_angles is not None:
+        raise ValueError("Pass either polar_angles or phi.")
+    if phi is not None:
+        validate_quantity(phi, unit="radian", name="phi", registry=ureg)
+        phi_values = np.asarray(phi.to("radian").magnitude, dtype=float)
+        if phi_values.ndim != 1 or phi_values.size < 2:
+            raise ValueError("phi must be a one-dimensional angle grid with at least two points.")
+        polar_angles = phi + np.pi / 2 * ureg.radian
+    else:
+        if polar_angles is None:
+            polar_angles = np.linspace(0.0, np.pi, 361) * ureg.radian
+        validate_quantity(polar_angles, unit="radian", name="polar_angles", registry=ureg)
+        angle_values = np.asarray(polar_angles.to("radian").magnitude, dtype=float)
+        if angle_values.ndim != 1 or angle_values.size < 2:
+            raise ValueError("polar_angles must be a one-dimensional grid with at least two points.")
+        if not np.all(np.isfinite(angle_values)) or np.any(np.diff(angle_values) <= 0):
+            raise ValueError("polar_angles must be finite and strictly increasing.")
+        if angle_values[0] < 0 or angle_values[-1] > np.pi:
+            raise ValueError("polar_angles must lie between 0 and pi radians.")
     for diameter in diameters:
         validate_quantity(
             diameter,
@@ -104,7 +115,6 @@ def compute_scattering_amplitudes(
         PolarizationState = _PolarizationState
 
     datas = ScatteringDataset()
-    polar_angle = phi + np.pi / 2 * ureg.radian
 
     for diameter in diameters:
         source = Gaussian(
@@ -122,14 +132,15 @@ def compute_scattering_amplitudes(
 
         setup = Setup(source=source, scatterer=scatterer)
 
-        s1, s2 = setup.get_s1s2(angles=polar_angle)
+        s1, s2 = setup.get_s1s2(angles=polar_angles)
 
         data = ScatteringData(
             S1=s1,
             S2=s2,
             k=source.wavenumber_vacuum * medium,
             Csca=setup.get("Csca"),
-            phi=polar_angle,
+            phi=polar_angles,
+            diameter=diameter,
         )
 
         if plot:
@@ -144,6 +155,6 @@ def compute_scattering_amplitudes(
             )
 
     datas.k = data.k
-    datas.phi = polar_angle
+    datas.phi = polar_angles
 
     return datas

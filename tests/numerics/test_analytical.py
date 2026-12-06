@@ -199,3 +199,39 @@ def test_solver_supports_concurrent_calls():
         results = list(executor.map(solver.compute, [distances] * 4))
     for result in results:
         np.testing.assert_allclose(result.g, expected, rtol=1e-13, atol=1e-13)
+
+
+def test_bulk_composition_and_reciprocal_only_result():
+    """Bulk densities recover the requested mixture and use the same reciprocal solver."""
+    radii = np.array([80.0, 140.0]) * ureg.nanometer
+    wavenumber = np.linspace(0.0, 90.0, 361) / ureg.micrometer
+    solver = analytical.PercusYevickSolver.from_composition(
+        radii=radii, number_fractions=[3, 1], volume_fraction=0.2, wavenumber=wavenumber
+    )
+    reciprocal = solver.compute_structure_factors()
+    full = solver.compute(distances=np.array([0.0, 0.3]) * ureg.micrometer)
+    densities = reciprocal.densities.to("1/nanometer**3").magnitude
+    volumes = 4 * np.pi * radii.magnitude**3 / 3
+
+    np.testing.assert_allclose(densities / densities.sum(), [0.75, 0.25])
+    np.testing.assert_allclose(densities @ volumes, 0.2)
+    assert reciprocal.distances.size == 0
+    assert reciprocal.pair_correlations.shape == (2, 2, 0)
+    np.testing.assert_array_equal(full.pair_correlations, full.g)
+    np.testing.assert_array_equal(reciprocal.structure_factors, full.structure_factors)
+    np.testing.assert_array_equal(reciprocal.structure_factors, reciprocal.H + np.eye(2)[..., None])
+
+    automatic = analytical.PercusYevickSolver.from_composition(
+        radii=radii, number_fractions=[3, 1], volume_fraction=0.2
+    ).compute_structure_factors()
+    assert automatic.wavenumber[0].magnitude == 0
+    assert np.all(np.diff(automatic.wavenumber.magnitude) > 0)
+
+
+@pytest.mark.parametrize("number_fractions", [[], [[0.4, 0.6]], [1, -1], [0, 0], [1, np.nan]])
+def test_bulk_composition_rejects_invalid_fractions(number_fractions):
+    """Reject malformed or nonphysical mixtures at the bulk solver entry point."""
+    with pytest.raises(ValueError, match="number_fractions"):
+        analytical.PercusYevickSolver.from_composition(
+            radii=[80, 140] * ureg.nanometer, number_fractions=number_fractions, volume_fraction=0.2
+        )

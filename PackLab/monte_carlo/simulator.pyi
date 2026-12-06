@@ -1,5 +1,6 @@
 from typing import Any
 from PackLab.monte_carlo.domain import PackingDomain
+from PackLab.monte_carlo.results import PackingResult
 from PackLab.samplers import RadiusSampler
 
 class PackingConfiguration:
@@ -24,6 +25,19 @@ class PackingConfiguration:
     ) -> tuple[Any, Any]: ...
 
 class RSAOptions:
+    def __init__(
+        self,
+        *,
+        random_seed: int = ...,
+        maximum_attempts: int = ...,
+        maximum_spheres: int = ...,
+        maximum_consecutive_rejections: int = ...,
+        target_packing_fraction: float = ...,
+        minimum_center_separation_addition: float = ...,
+        containment_padding: float = ...,
+        spatial_grid_cell_size: float = ...,
+        enforce_radii_distribution: bool = ...,
+    ) -> None: ...
     random_seed: int
     maximum_attempts: int
     maximum_spheres: int
@@ -40,4 +54,4 @@ class RSASimulator:
     ) -> None: ...
     sphere_configuration: PackingConfiguration
     def reset(self) -> None: ...
-    def run(self) -> Any: ...
+    def run(self) -> PackingResult: ...

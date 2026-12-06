@@ -1,4 +1,6 @@
 from typing import Any, Literal
+from numpy.typing import ArrayLike, NDArray
+import numpy as np
 
 class PercusYevickResult:
     radii: Any
@@ -7,7 +9,11 @@ class PercusYevickResult:
     distances: Any
     g: Any
     h: Any
-    H: Any
+    H: NDArray[np.float64]
+    @property
+    def pair_correlations(self) -> NDArray[np.float64]: ...
+    @property
+    def structure_factors(self) -> NDArray[np.float64]: ...
 
 class PercusYevickSolver:
     def __init__(
@@ -18,4 +24,15 @@ class PercusYevickSolver:
         radial_resolution: Any | None = None,
         samples_per_oscillation: int = 12,
     ) -> None: ...
+    @staticmethod
+    def from_composition(
+        *,
+        radii: Any,
+        number_fractions: ArrayLike,
+        volume_fraction: float,
+        wavenumber: Any | Literal["auto"] = ...,
+        radial_resolution: Any | None = ...,
+        samples_per_oscillation: int = ...,
+    ) -> "PercusYevickSolver": ...
+    def compute_structure_factors(self) -> PercusYevickResult: ...
     def compute(self, distances: Any) -> PercusYevickResult: ...

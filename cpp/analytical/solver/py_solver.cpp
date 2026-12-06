@@ -453,55 +453,59 @@ std::vector<double> PercusYevickSolver::radial_fourier_h_from_H(
     return h;
 }
 
-PercusYevickResult PercusYevickSolver::compute(std::vector<double> distances_m) const {
-    require(!distances_m.empty(), "distances must not be empty.");
+std::vector<double> PercusYevickSolver::densities_from_composition(const std::vector<double> &radii_m, const std::vector<double> &number_fractions, double volume_fraction) {
+    require(!radii_m.empty(), "radii must not be empty.");
+    require(number_fractions.size() == radii_m.size(), "number_fractions must have the same length as radii.");
+    require(std::isfinite(volume_fraction) && volume_fraction > 0.0 && volume_fraction <= 1.0, "volume_fraction must be in (0, 1].");
+    double weighted_volume = 0.0;
 
-    for (double r : distances_m) {
-        require(std::isfinite(r) && r >= 0.0, "distances must be non negative and finite.");
+    for (std::size_t index = 0; index < radii_m.size(); ++index) {
+        const double radius = radii_m[index];
+        const double fraction = number_fractions[index];
+        require(std::isfinite(radius) && radius > 0.0, "radii must be strictly positive and finite.");
+        require(std::isfinite(fraction) && fraction >= 0.0, "number_fractions must be nonnegative and finite.");
+        weighted_volume += fraction * (4.0 / 3.0) * pi_value * radius * radius * radius;
     }
 
+    require(std::isfinite(weighted_volume) && weighted_volume > 0.0, "number_fractions must define a positive, finite weighted particle volume.");
+    std::vector<double> densities;
+    densities.reserve(radii_m.size());
+
+    for (double fraction : number_fractions)
+        densities.push_back((fraction / weighted_volume) * volume_fraction);
+
+    return densities;
+}
+
+PercusYevickSolver PercusYevickSolver::with_automatic_grid(double maximum_distance) const {
+    const double minimum_radius = *std::min_element(radii_m_.begin(), radii_m_.end());
+    const double radial_resolution = automatic_radial_resolution_m_ > 0.0 ? automatic_radial_resolution_m_ : minimum_radius / 20.0;
+    const double maximum_wavenumber = pi_value / radial_resolution;
+    const double wavenumber_step = (2.0 * pi_value) / (static_cast<double>(automatic_samples_per_oscillation_) * maximum_distance);
+    const std::size_t number_of_points = static_cast<std::size_t>(std::ceil(maximum_wavenumber / wavenumber_step)) + 1;
+
+    std::vector<double> automatic_wavenumber(number_of_points, 0.0);
+
+    for (std::size_t index = 0; index < number_of_points; ++index)
+        automatic_wavenumber[index] = maximum_wavenumber * static_cast<double>(index) / static_cast<double>(number_of_points - 1);
+
+    return PercusYevickSolver(densities_per_m3_, radii_m_, std::move(automatic_wavenumber));
+}
+
+PercusYevickResult PercusYevickSolver::compute_structure_factors() const {
     if (uses_automatic_wavenumber_) {
-        const double maximum_distance = *std::max_element(distances_m.begin(), distances_m.end());
-        require(maximum_distance > 0.0, "automatic wavenumber selection requires at least one positive distance.");
-
-        const double minimum_radius = *std::min_element(radii_m_.begin(), radii_m_.end());
-        const double radial_resolution = automatic_radial_resolution_m_ > 0.0
-            ? automatic_radial_resolution_m_
-            : minimum_radius / 20.0;
-        const double maximum_wavenumber = pi_value / radial_resolution;
-        const double wavenumber_step = (2.0 * pi_value) /
-            (static_cast<double>(automatic_samples_per_oscillation_) * maximum_distance);
-        const std::size_t number_of_points = static_cast<std::size_t>(
-            std::ceil(maximum_wavenumber / wavenumber_step)
-        ) + 1;
-
-        std::vector<double> automatic_wavenumber(number_of_points, 0.0);
-        for (std::size_t index = 0; index < number_of_points; ++index) {
-            automatic_wavenumber[index] = maximum_wavenumber *
-                static_cast<double>(index) / static_cast<double>(number_of_points - 1);
-        }
-
-        return PercusYevickSolver(
-            densities_per_m3_, radii_m_, std::move(automatic_wavenumber)
-        ).compute(std::move(distances_m));
+        const double maximum_radius = *std::max_element(radii_m_.begin(), radii_m_.end());
+        return with_automatic_grid(10.0 * maximum_radius).compute_structure_factors();
     }
-
-    const std::size_t N = radii_m_.size();
-    const std::size_t P = wavenumber_per_m_.size();
-    const std::size_t R = distances_m.size();
 
     PercusYevickResult result;
-    result.number_of_species = N;
-    result.number_of_wavenumber_points = P;
-    result.number_of_r_points = R;
-
+    result.number_of_species = radii_m_.size();
+    result.number_of_wavenumber_points = wavenumber_per_m_.size();
     result.radii_m = radii_m_;
     result.densities_per_m3 = densities_per_m3_;
     result.wavenumber_per_m = wavenumber_per_m_;
-    result.distances_m = std::move(distances_m);
 
     result.epsilons = compute_epsilons();
-
     compute_parameters(
         result.epsilons,
         result.R_ij_m,
@@ -512,7 +516,27 @@ PercusYevickResult PercusYevickSolver::compute(std::vector<double> distances_m) 
     );
 
     result.Cpy = compute_Cpy(result.epsilons);
-    result.H = solve_H_from_C_batch(result.Cpy, N, P);
+    result.H = solve_H_from_C_batch(result.Cpy, result.number_of_species, result.number_of_wavenumber_points);
+    return result;
+}
+
+PercusYevickResult PercusYevickSolver::compute(std::vector<double> distances_m) const {
+    require(!distances_m.empty(), "distances must not be empty.");
+
+    for (double distance : distances_m)
+        require(std::isfinite(distance) && distance >= 0.0, "distances must be non negative and finite.");
+
+    if (uses_automatic_wavenumber_) {
+        const double maximum_distance = *std::max_element(distances_m.begin(), distances_m.end());
+        require(maximum_distance > 0.0, "automatic wavenumber selection requires at least one positive distance.");
+        return with_automatic_grid(maximum_distance).compute(std::move(distances_m));
+    }
+
+    const std::size_t N = radii_m_.size();
+    const std::size_t R = distances_m.size();
+    PercusYevickResult result = compute_structure_factors();
+    result.number_of_r_points = R;
+    result.distances_m = std::move(distances_m);
 
     result.h = this->radial_fourier_h_from_H(result.H, result.distances_m, result.wavenumber_per_m, result.densities_per_m3, N);
 

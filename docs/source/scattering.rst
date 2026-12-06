@@ -7,38 +7,41 @@ Scattering support is an optional integration with PyMieSim. Install it with:
 
    $ pip install "packlab[scattering]"
 
-``compute_scattering_amplitudes`` evaluates the single-particle amplitudes for
-a refractive-index and diameter grid. ``ScatteringDataset`` then stores those
-amplitudes with their coordinates and derives scattering quantities such as a
-phase function.
-Input angles are measured relative to the transverse plane; the returned
-dataset stores the corresponding physical polar angles from 0 to :math:`\pi`.
+``compute_scattering_amplitudes`` returns the single-particle amplitudes for
+each diameter. Pass an analytical or empirical structure result to
+``scattering_coefficient`` or ``angular_scattering`` to apply the mixture
+correction. The diameters must match the structure radii in species order.
 
 .. code-block:: python
 
-   import numpy as np
+   from PackLab import analytical, scattering, ureg
 
-   from PackLab.scattering import compute_scattering_amplitudes
-   from PackLab.units import ureg
-
-   dataset = compute_scattering_amplitudes(
+   radii = [50, 100] * ureg.nanometer
+   solver = analytical.PercusYevickSolver.from_composition(
+       radii=radii,
+       number_fractions=[0.6, 0.4],
+       volume_fraction=0.12,
+   )
+   structure = solver.compute_structure_factors()
+   dataset = scattering.compute_scattering_amplitudes(
        wavelength=532 * ureg.nanometer,
-       diameters=[100, 200] * ureg.nanometer,
+       diameters=2 * radii,
        material=1.59,
        medium=1.33,
-       phi=np.linspace(-90, 90, 181) * ureg.degree,
    )
-   dataset.process()
+   coefficient = dataset.scattering_coefficient(structure=structure)
+   angular = dataset.angular_scattering(structure=structure)
+   independent = dataset.angular_scattering(structure=structure, include_correlations=False)
 
-The scattering gallery provides separate examples for single-particle
-amplitudes and cross sections, and compares independent scattering with a
-Percus--Yevick structure correction for a binary mixture.
+The default polar grid spans 0° (forward) to 180° (backward). Pass
+``polar_angles`` to set the resolution or restrict the angular distribution
+to an interval. A total coefficient with correlations requires both endpoints.
+``angular.polar_angles`` and ``angular.azimuth_angles`` are unit-bearing
+coordinates for ``angular.differential_scattering_coefficient``.
 
-To compute the total scattering coefficient with ``dataset.get_mu(...)``,
-sample the full polar range by including both endpoints of the input angle
-range from −90° to 90°. Use ``dataset.get_phase_function(...)`` to evaluate
-the angular distribution on a partial grid, or ``dataset.get_mu_dependant(...)``
-to integrate the correlation correction over that interval.
+The low-level array methods also accept density, correlation, and wavenumber
+arrays directly. The legacy ``phi`` input for the amplitude calculation
+measures angles from the transverse plane.
 
 Examples
 --------

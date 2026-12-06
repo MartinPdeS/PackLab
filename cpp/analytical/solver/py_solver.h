@@ -51,10 +51,16 @@ public:
     );
 
     PercusYevickResult compute(std::vector<double> distances_m) const;
+    PercusYevickResult compute_structure_factors() const;
+
+    static std::vector<double> densities_from_composition(const std::vector<double> &radii_m, const std::vector<double> &number_fractions, double volume_fraction);
+
     std::optional<std::string> radial_grid_warning(const std::vector<double>& distances_m) const;
     bool uses_automatic_wavenumber() const;
 
 private:
+    PercusYevickSolver with_automatic_grid(double maximum_distance) const;
+
     std::vector<double> compute_epsilons() const;
     void compute_parameters(
         const std::vector<double>& epsilons,

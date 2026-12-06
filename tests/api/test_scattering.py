@@ -2,6 +2,7 @@
 
 import numpy as np
 import pytest
+from PackLab import analytical, monte_carlo
 from PackLab.scattering import ScatteringData, ScatteringDataset, compute_scattering_amplitudes
 from PackLab.scattering import model
 from PackLab.units import ureg
@@ -225,3 +226,71 @@ def test_pymiesim_phase_function_integrates_to_total_scattering():
     # The 0.25 degree polar spacing gives a few parts per million of quadrature error.
     np.testing.assert_allclose(total.to("1/meter").magnitude, expected, rtol=1e-5, atol=0)
     np.testing.assert_allclose(integrated, total.to("1/meter").magnitude, rtol=1e-5, atol=0)
+
+
+@pytest.mark.parametrize("empirical", [False, True])
+def test_scattering_accepts_structure_results_and_checks_species_order(monkeypatch, empirical):
+    """Both structure workflows supply named inputs in validated species order."""
+    monkeypatch.setattr(model, "Gaussian", _FakeGaussian)
+    monkeypatch.setattr(model, "Sphere", _FakeSphere)
+    monkeypatch.setattr(model, "Setup", _FakeSetup)
+    monkeypatch.setattr(model, "PolarizationState", _FakePolarizationState)
+    radii = np.array([80.0, 140.0]) * ureg.nanometer
+    structure = analytical.PercusYevickSolver.from_composition(
+        radii=radii, number_fractions=[2, 1], volume_fraction=0.12
+    ).compute_structure_factors()
+    if empirical:
+        domain = monte_carlo.PackingDomain(
+            length_x=5 * ureg.micrometer,
+            length_y=5 * ureg.micrometer,
+            length_z=5 * ureg.micrometer,
+            use_periodic_boundaries=True,
+        )
+        configuration = monte_carlo.PackingConfiguration.from_arrays(
+            np.array([[0.5, 0.5, 0.5], [2, 2, 2], [4, 4, 4]]) * ureg.micrometer,
+            radii[[0, 1, 0]],
+            np.array([0, 1, 0]),
+        )
+        with pytest.warns(RuntimeWarning, match="finite-configuration"):
+            structure = monte_carlo.empirical_structure(configuration, domain=domain)
+
+    dataset = compute_scattering_amplitudes(
+        wavelength=532 * ureg.nanometer,
+        diameters=2 * radii,
+        material=1.59,
+        medium=1.0,
+    )
+    result = dataset.angular_scattering(structure=structure, azimuth_samples=9)
+    np.testing.assert_allclose(result.polar_angles.to("degree").magnitude[[0, -1]], [0, 180])
+    np.testing.assert_allclose(result.azimuth_angles.to("degree").magnitude[[0, -1]], [0, 360])
+    assert result.differential_scattering_coefficient.shape == (361, 9)
+    expected = dataset.get_mu(structure.densities, structure.H, structure.wavenumber).to("1/meter")
+    actual = dataset.scattering_coefficient(structure=structure).to("1/meter")
+    np.testing.assert_allclose(actual.magnitude, expected.magnitude.real)
+    independent = dataset.angular_scattering(structure=structure, include_correlations=False)
+    assert independent.differential_scattering_coefficient.shape == (361, 150)
+    assert dataset.scattering_coefficient(
+        structure=structure, include_correlations=False
+    ) == dataset.get_mu_independant(structure.densities)
+
+    dataset.reverse()
+    with pytest.raises(ValueError, match="species order"):
+        dataset.scattering_coefficient(structure=structure)
+
+
+def test_scattering_accepts_explicit_physical_polar_angles(monkeypatch):
+    """Pass the polar-angle grid through without the transverse-plane offset."""
+    monkeypatch.setattr(model, "Gaussian", _FakeGaussian)
+    monkeypatch.setattr(model, "Sphere", _FakeSphere)
+    monkeypatch.setattr(model, "Setup", _FakeSetup)
+    monkeypatch.setattr(model, "PolarizationState", _FakePolarizationState)
+    angles = np.array([0, 30, 180]) * ureg.degree
+    dataset = compute_scattering_amplitudes(
+        wavelength=532 * ureg.nanometer,
+        diameters=[100] * ureg.nanometer,
+        material=1.59,
+        medium=1.0,
+        polar_angles=angles,
+    )
+    np.testing.assert_array_equal(dataset.polar_angles.to("degree").magnitude, angles.magnitude)
+    np.testing.assert_allclose(dataset[0].S1.magnitude, angles.to("radian").magnitude)

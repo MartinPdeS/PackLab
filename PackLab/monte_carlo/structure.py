@@ -34,6 +34,16 @@ class EmpiricalStructure:
     H: np.ndarray
     S: np.ndarray
 
+    @property
+    def pair_correlations(self) -> np.ndarray:
+        """Return the partial pair correlations indexed by species, species, and distance."""
+        return self.g
+
+    @property
+    def structure_factors(self) -> np.ndarray:
+        """Return the dimensionless partial structure factors indexed by species, species, and wavenumber."""
+        return self.S
+
     def scattering_inputs(self) -> tuple[Any, np.ndarray, Any]:
         """
         Return ``(densities, H, wavenumber)`` for ``ScatteringDataset`` methods.

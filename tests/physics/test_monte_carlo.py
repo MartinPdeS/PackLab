@@ -241,6 +241,32 @@ def test_metropolis_equilibrates_an_rsa_configuration_without_overlap():
     )
 
 
+def test_metropolis_from_packing_preserves_the_snapshot():
+    """A packing carries its own box and can seed independent Metropolis moves."""
+    domain = monte_carlo.PackingDomain(
+        length_x=4 * ureg.micrometer,
+        length_y=5 * ureg.micrometer,
+        length_z=6 * ureg.micrometer,
+        use_periodic_boundaries=True,
+    )
+    sampler = samplers.ConstantRadiusSampler(radius=150 * ureg.nanometer)
+    rsa_options = monte_carlo.RSAOptions(random_seed=42, maximum_attempts=1000, maximum_spheres=20)
+    packing = monte_carlo.RSASimulator(domain=domain, radius_sampler=sampler, options=rsa_options).run()
+    initial_positions = packing.positions.magnitude.copy()
+    options = monte_carlo.MetropolisOptions()
+    options.random_seed = 42
+    options.number_of_sweeps = 2
+    options.maximum_displacement = 50 * ureg.nanometer
+    simulator = monte_carlo.MetropolisSimulator.from_packing(packing=packing, options=options)
+    equilibrated = simulator.run()
+
+    assert rsa_options.maximum_consecutive_rejections == monte_carlo.RSAOptions().maximum_consecutive_rejections
+    assert equilibrated.domain.length_y == packing.domain.length_y
+    assert equilibrated.domain.use_periodic_boundaries == packing.domain.use_periodic_boundaries
+    assert simulator.statistics.attempted_moves == 2 * len(initial_positions)
+    np.testing.assert_array_equal(packing.positions.magnitude, initial_positions)
+
+
 def test_metropolis_reset_reproduces_a_seeded_trajectory():
     """Reset restores the initial state and seed for reproducible sampling."""
     domain = monte_carlo.PackingDomain(4.0 * ureg.meter, 4.0 * ureg.meter, 4.0 * ureg.meter, True)
@@ -411,7 +437,8 @@ def test_empirical_structure_is_labelled_and_scattering_compatible():
     dataset.get_mu(*structure.scattering_inputs())
     densities, H, wavenumber = dataset.inputs
     assert structure.source == "empirical finite-configuration"
-    assert structure.g.shape == (2, 2, 8)
+    assert structure.pair_correlations.shape == (2, 2, 8)
+    np.testing.assert_array_equal(structure.structure_factors, H + np.eye(2)[..., None])
     assert H.shape == (2, 2, 8)
     assert np.all(np.isfinite(H))
     assert densities.units == ureg.meter**-3

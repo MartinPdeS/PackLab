@@ -8,7 +8,7 @@ box, define how radii are drawn, choose stopping conditions, then run.
 Configure the domain and sampler
 --------------------------------
 
-``PackingDomain`` takes the three box widths and a ``periodic`` flag. Radius
+``PackingDomain`` takes the three box widths and a ``use_periodic_boundaries`` flag. Radius
 samplers accept dimensional radii and include constant, uniform, normal,
 log-normal, and discrete distributions.
 
@@ -38,10 +38,8 @@ optional and stops the simulation as soon as the requested fraction is reached.
 
 .. code-block:: python
 
-   options = monte_carlo.RSAOptions()
-   options.maximum_attempts = 100_000
-   options.target_packing_fraction = 0.15
-   result = monte_carlo.RSASimulator(domain, radii, options).run()
+   options = monte_carlo.RSAOptions(maximum_attempts=100_000, target_packing_fraction=0.15)
+   result = monte_carlo.RSASimulator(domain=domain, radius_sampler=radii, options=options).run()
 
 Inspecting results
 ------------------
@@ -85,10 +83,9 @@ sphere overlap. It preserves the number of particles, radii, and class labels.
    metropolis_options.number_of_sweeps = 1_000
    metropolis_options.maximum_displacement = 50 * ureg.nanometer
 
-   simulator = monte_carlo.MetropolisSimulator(
-       domain,
-       result.sphere_configuration,
-       metropolis_options,
+   simulator = monte_carlo.MetropolisSimulator.from_packing(
+       packing=result,
+       options=metropolis_options,
    )
    equilibrated_result = simulator.run()
    print(simulator.statistics.acceptance_rate)

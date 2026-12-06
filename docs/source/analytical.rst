@@ -14,21 +14,15 @@ explicit packing configuration.
 
    radii = [100, 150] * ureg.nanometer
    number_fractions = [0.7, 0.3]
-   domain = analytical.PercusYevickDomain(
-       size=10 * ureg.micrometer,
+   solver = analytical.PercusYevickSolver.from_composition(
        radii=radii,
        volume_fraction=0.15,
        number_fractions=number_fractions,
    )
    distances = np.linspace(0.2, 1.5, 300) * ureg.micrometer
-   solver = analytical.PercusYevickSolver(
-       densities=domain.particle_densities_per_radius,
-       radii=domain.radii,
-       wavenumber="auto",
-   )
    result = solver.compute(distances=distances)
-   partial_pair_correlations = result.g
-   partial_structure_factors = np.eye(len(radii))[:, :, None] + result.H
+   partial_pair_correlations = result.pair_correlations
+   partial_structure_factors = result.structure_factors
    print(partial_pair_correlations.shape)
 
 The pair correlations have shape ``(2, 2, 300)``: the first two axes select
@@ -36,6 +30,15 @@ the pair of species and the last axis selects distance. The partial structure
 factors use the same species axes and ``result.wavenumber`` for the last axis.
 The convention is :math:`S_{ij}(k) = \delta_{ij} + H_{ij}(k)`.
 See :doc:`percus_yevick_mathematics` for the normalization.
+
+For reciprocal-space calculations such as optical scattering, call
+``solver.compute_structure_factors()``. This skips the real-space transform
+and returns empty distance and pair-correlation axes. Supply an explicit
+``wavenumber`` grid when another calculation needs a particular range.
+
+``from_composition`` uses continuous bulk densities. Use
+``PercusYevickDomain`` and the direct solver constructor when you need
+densities based on integer particle counts in a specified box.
 
 With ``wavenumber="auto"``, PackLab uses zero as the minimum,
 one twentieth of the smallest particle radius as the real-space resolution, and

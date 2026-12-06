@@ -105,6 +105,35 @@ equilibrium workflow and is not a continuation of RSA deposition.
             py::arg("initial_configuration"),
             py::arg("options")
         )
+        .def_static(
+            "from_packing",
+            [](const py::object &packing, std::shared_ptr<MetropolisOptions> options) {
+                const auto result_type = py::module_::import("PackLab.monte_carlo.results").attr("PackingResult");
+
+                if (!py::isinstance(packing, result_type))
+                    throw py::type_error("packing must be a PackingResult.");
+
+                return std::make_unique<MetropolisSimulator>(packing.attr("domain").cast<std::shared_ptr<MCDomain>>(), packing.attr("sphere_configuration").cast<std::shared_ptr<SphereConfiguration>>(), std::move(options));
+            },
+            py::kw_only(),
+            py::arg("packing"),
+            py::arg("options"),
+            R"doc(
+Initialize Metropolis using a packing result and its stored domain.
+
+Parameters
+----------
+packing : PackingResult
+    Starting sphere configuration, box dimensions, and boundary conditions.
+options : MetropolisOptions
+    Sweep count, proposal displacement, and seed.
+
+Returns
+-------
+MetropolisSimulator
+    An independent simulator initialized from the packing snapshot.
+)doc"
+        )
         .def("reset", &MetropolisSimulator::reset, "Restore the supplied initial configuration.")
         .def("run", &run_and_wrap, "Run all configured sweeps and return a PackingResult.")
         .def(

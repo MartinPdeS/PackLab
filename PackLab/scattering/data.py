@@ -1,9 +1,11 @@
 from dataclasses import dataclass
 from typing import Any
-
-from TypedUnit import ureg, validate_quantity
-from numpy.typing import NDArray
 import numpy as np
+from numpy.typing import NDArray
+from TypedUnit import ureg, validate_quantity
+from TypedUnit.units import Angle, Length
+from PackLab.analytical import PercusYevickResult
+from PackLab.monte_carlo import EmpiricalStructure
 
 
 @dataclass(slots=True)
@@ -19,6 +21,7 @@ class ScatteringData:
     k: Any
     Csca: Any
     phi: Any
+    diameter: Length | None = None
 
     def plot(self, *, tight_layout: bool = True):
         """Plot the magnitudes of the two scattering amplitudes."""
@@ -37,6 +40,25 @@ class ScatteringData:
         if tight_layout:
             figure.tight_layout()
         return figure
+
+
+@dataclass(frozen=True, slots=True)
+class AngularScatteringResult:
+    """Differential scattering resolved by physical polar and azimuth angles.
+
+    Attributes
+    ----------
+    polar_angles : Angle, shape (n_polar,)
+        Scattering angles measured from the forward direction.
+    azimuth_angles : Angle, shape (n_azimuth,)
+        Angles around the incident axis.
+    differential_scattering_coefficient : pint.Quantity, shape (n_polar, n_azimuth)
+        Scattering coefficient per unit solid angle, in inverse meters per steradian.
+    """
+
+    polar_angles: Angle
+    azimuth_angles: Angle
+    differential_scattering_coefficient: Any
 
 
 # Convention note:
@@ -75,6 +97,104 @@ class ScatteringDataset(list):
 
     e_theta = np.array([1.0, 0.0])
     e_phi = np.array([0.0, 1.0])
+
+    @property
+    def polar_angles(self) -> Angle:
+        """Return the unit-bearing angles measured from the forward direction."""
+        return self.phi
+
+    def _validate_structure_species(self, *, structure: PercusYevickResult | EmpiricalStructure) -> None:
+        """Check that the optical data matches the structure species in order."""
+        if any(not isinstance(data, ScatteringData) or data.diameter is None for data in self):
+            raise ValueError("Every scattering item needs its particle diameter to match a structure.")
+
+        radii = np.asarray(structure.radii.to("meter").magnitude)
+        optical_diameters = np.array([data.diameter.to("meter").magnitude for data in self])
+        if radii.shape != optical_diameters.shape or not np.allclose(
+            2 * radii, optical_diameters, rtol=1e-12, atol=0.0
+        ):
+            raise ValueError("Scattering diameters must match twice the structure radii in species order.")
+
+    def scattering_coefficient(
+        self,
+        *,
+        structure: PercusYevickResult | EmpiricalStructure,
+        include_correlations: bool = True,
+        azimuth_samples: int = 150,
+    ) -> Any:
+        """Compute the total scattering coefficient for a structure result.
+
+        Parameters
+        ----------
+        structure : PercusYevickResult or EmpiricalStructure
+            Species radii, number densities, and reciprocal correlations.
+        include_correlations : bool, default=True
+            Include the correlation correction. The corrected coefficient
+            requires a polar grid spanning 0 to pi radians.
+        azimuth_samples : int, default=150
+            Number of azimuth samples used for the correction.
+
+        Returns
+        -------
+        pint.Quantity
+            Total scattering coefficient in inverse meters.
+        """
+        self._validate_structure_species(structure=structure)
+        if not include_correlations:
+            return self.get_mu_independant(densities=structure.densities)
+
+        coefficient = self.get_mu(
+            densities=structure.densities,
+            H=structure.H,
+            wavenumber=structure.wavenumber,
+            theta_points=azimuth_samples,
+        ).to("1/meter")
+        return np.real(coefficient.magnitude) * coefficient.units
+
+    def angular_scattering(
+        self,
+        *,
+        structure: PercusYevickResult | EmpiricalStructure,
+        include_correlations: bool = True,
+        azimuth_samples: int = 150,
+    ) -> AngularScatteringResult:
+        """Evaluate angle-resolved scattering for a structure result.
+
+        Parameters
+        ----------
+        structure : PercusYevickResult or EmpiricalStructure
+            Species radii, number densities, and reciprocal correlations.
+        include_correlations : bool, default=True
+            Include the reciprocal-space correction. Independent scattering
+            uses the same species densities and optical amplitudes.
+        azimuth_samples : int, default=150
+            Number of samples around the incident axis.
+
+        Returns
+        -------
+        AngularScatteringResult
+            Physical angle grids and the differential scattering coefficient.
+        """
+        self._validate_structure_species(structure=structure)
+        if include_correlations:
+            correlation = structure.H
+            wavenumber = structure.wavenumber
+        else:
+            correlation = np.zeros((len(self), len(self), 2))
+            wavenumber = np.array([0.0, 2.0]) * self.k
+
+        polar, azimuth, differential = self.get_phase_function(
+            densities=structure.densities,
+            H=correlation,
+            wavenumber=wavenumber,
+            theta_points=azimuth_samples,
+        )
+        differential = differential.to("1/meter/steradian")
+        return AngularScatteringResult(
+            polar_angles=polar * ureg.radian,
+            azimuth_angles=azimuth * ureg.radian,
+            differential_scattering_coefficient=np.real(differential.magnitude) * differential.units,
+        )
 
     def process(self):
         """

@@ -253,7 +253,39 @@ maximum_spheres : int
 target_packing_fraction : float
     Target volume fraction; zero disables this criterion.
 )doc")
-        .def(py::init<>())
+        .def(
+            py::init([](std::uint64_t random_seed,
+                        std::size_t maximum_attempts,
+                        std::size_t maximum_spheres,
+                        std::size_t maximum_consecutive_rejections,
+                        double target_packing_fraction,
+                        double minimum_center_separation_addition,
+                        double containment_padding,
+                        double spatial_grid_cell_size,
+                        bool enforce_radii_distribution) {
+                return Options{
+                    .random_seed = random_seed,
+                    .maximum_attempts = maximum_attempts,
+                    .maximum_spheres = maximum_spheres,
+                    .maximum_consecutive_rejections = maximum_consecutive_rejections,
+                    .target_packing_fraction = target_packing_fraction,
+                    .minimum_center_separation_addition = minimum_center_separation_addition,
+                    .containment_padding = containment_padding,
+                    .spatial_grid_cell_size = spatial_grid_cell_size,
+                    .enforce_radii_distribution = enforce_radii_distribution,
+                };
+            }),
+            py::kw_only(),
+            py::arg("random_seed") = Options{}.random_seed,
+            py::arg("maximum_attempts") = Options{}.maximum_attempts,
+            py::arg("maximum_spheres") = Options{}.maximum_spheres,
+            py::arg("maximum_consecutive_rejections") = Options{}.maximum_consecutive_rejections,
+            py::arg("target_packing_fraction") = Options{}.target_packing_fraction,
+            py::arg("minimum_center_separation_addition") = Options{}.minimum_center_separation_addition,
+            py::arg("containment_padding") = Options{}.containment_padding,
+            py::arg("spatial_grid_cell_size") = Options{}.spatial_grid_cell_size,
+            py::arg("enforce_radii_distribution") = Options{}.enforce_radii_distribution
+        )
         .def_readwrite("random_seed", &Options::random_seed)
         .def_readwrite("maximum_attempts", &Options::maximum_attempts)
         .def_readwrite("maximum_spheres", &Options::maximum_spheres)
@@ -263,7 +295,7 @@ target_packing_fraction : float
         .def_readwrite("containment_padding", &Options::containment_padding)
         .def_readwrite("spatial_grid_cell_size", &Options::spatial_grid_cell_size)
         .def_readwrite("enforce_radii_distribution", &Options::enforce_radii_distribution)
-        .def("__repr__", [](const Options& self) {
+        .def("__repr__", [](const Options &self) {
             std::ostringstream stream;
             stream << "<RSAOptions seed=" << self.random_seed
                    << ", max_attempts=" << self.maximum_attempts

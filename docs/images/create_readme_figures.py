@@ -39,22 +39,18 @@ def create_rsa_packing_figure() -> None:
 def create_percus_yevick_figure() -> None:
     """Save partial pair correlations for a binary PY hard-sphere mixture."""
     radii = np.array([75, 140]) * ureg.nanometer
-    domain = analytical.PercusYevickDomain(
-        size=50 * ureg.micrometer,
+    solver = analytical.PercusYevickSolver.from_composition(
         radii=radii,
         volume_fraction=0.25,
-        number_fractions=np.array([0.7, 0.3]),
+        number_fractions=[0.7, 0.3],
     )
     distances = np.linspace(0.0, 1.5, 300) * ureg.micrometer
-    result = analytical.PercusYevickSolver(
-        densities=domain.particle_densities_per_radius,
-        radii=domain.radii,
-        wavenumber="auto",
-    ).compute(distances)
+    result = solver.compute(distances=distances)
+    pair_correlations = result.pair_correlations
 
     figure, axis = plt.subplots(figsize=(5.2, 4.4))
     for i, j, label in ((0, 0, r"$g_{11}$"), (0, 1, r"$g_{12}$"), (1, 1, r"$g_{22}$")):
-        _ = axis.plot(distances.to("micrometer").magnitude, result.g[i, j], label=label)
+        _ = axis.plot(distances.to("micrometer").magnitude, pair_correlations[i, j], label=label)
 
     _ = axis.set(
         xlabel=r"separation $r$ ($\mu$m)",
