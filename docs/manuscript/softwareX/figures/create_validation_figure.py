@@ -6,7 +6,6 @@ import warnings
 import matplotlib.pyplot as plt
 from matplotlib.axes import Axes
 import numpy as np
-from MPSPlots.styles import scientific
 
 from PackLab import analytical, ureg
 from manuscript_style import LEGEND_FONT_SIZE, MANUSCRIPT_WIDTH, style_axes
@@ -197,7 +196,7 @@ def plot(
 
 def main() -> None:
     """Write the validation figure as editable SVG and manuscript PDF files."""
-    with plt.style.context(scientific):
+    with plt.style.context("default"):
         figure = plot(show=True)
         figure.savefig(OUTPUT_DIRECTORY / "validation_figure.png", bbox_inches="tight")
         # figure.savefig(OUTPUT_DIRECTORY / "validation_figure.svg", bbox_inches="tight")

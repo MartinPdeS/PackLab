@@ -11,7 +11,6 @@ import sys
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 import numpy as np
-from MPSPlots.styles import scientific
 
 from PackLab import analytical, ureg
 
@@ -263,7 +262,7 @@ def plot(*, show: bool = True) -> plt.Figure:
 
 def main() -> None:
     """Write editable SVG, PNG, and PDF copies of Figure 4."""
-    with plt.style.context(scientific):
+    with plt.style.context("default"):
         figure = plot(show=False)
         for suffix in ("png", "svg", "pdf"):
             figure.savefig(

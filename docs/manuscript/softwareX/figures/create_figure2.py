@@ -10,7 +10,6 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 from matplotlib.axes import Axes
 import numpy as np
-from MPSPlots.styles import scientific
 
 from PackLab import monte_carlo, samplers, ureg
 from manuscript_style import (
@@ -275,7 +274,7 @@ def plot(
 
 def main() -> None:
     """Write the default Figure 2 as editable SVG and manuscript PDF files."""
-    with plt.style.context(scientific):
+    with plt.style.context("default"):
         figure = plot(show=False, figsize=(MANUSCRIPT_WIDTH, 3.38))
         figure.savefig(OUTPUT_DIRECTORY / "figure2_rsa_example.svg", bbox_inches="tight")
         figure.savefig(OUTPUT_DIRECTORY / "figure2_rsa_example.pdf", bbox_inches="tight")

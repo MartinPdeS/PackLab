@@ -14,7 +14,6 @@ import matplotlib.pyplot as plt
 from matplotlib.axes import Axes
 from matplotlib.lines import Line2D
 import numpy as np
-from MPSPlots.styles import scientific
 
 from PackLab import analytical, monte_carlo, samplers, ureg
 from manuscript_style import (
@@ -478,7 +477,7 @@ def plot(
 
 def main() -> None:
     """Write Figure 3 as editable SVG and manuscript PDF files."""
-    with plt.style.context(scientific):
+    with plt.style.context("default"):
         figure = plot(show=True)
         figure.savefig(OUTPUT_DIRECTORY / "figure3_validation.png", bbox_inches="tight")
         figure.savefig(OUTPUT_DIRECTORY / "figure3_validation.svg", bbox_inches="tight")
