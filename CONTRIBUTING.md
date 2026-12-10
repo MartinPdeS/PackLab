@@ -100,10 +100,10 @@ distributed under PackLab's MIT License.
 ## Shared release versioning
 
 Versions are explicit in `[project].version`; builds never derive versions from
-Git. Install the release tool in the interpreter used by Make:
+Git. Install the pinned release tool in the interpreter used by Make:
 
 ```sh
-python -m pip install "martinpdes-maintenance"
+python -m pip install "martinpdes-maintenance==0.2.5"
 make release-check PYTHON=python
 ```
 

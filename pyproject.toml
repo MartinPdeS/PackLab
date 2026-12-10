@@ -64,11 +64,11 @@ include = ["PackLab*"]
 
 
 [project.optional-dependencies]
-release = ["martinpdes-maintenance"]
-testing = ["martinpdes-maintenance[testing]"]
+release = ["martinpdes-maintenance==0.2.5"]
+testing = ["martinpdes-maintenance[testing]==0.2.5"]
 
 documentation = [
-    "MartinPdeS-docs",
+    "MartinPdeS-docs==0.6.1",
     "kaleido>=1",
     "PyMieSim>=6.0.4,<6.1",
 ]
@@ -77,7 +77,7 @@ scattering = [
     "PyMieSim>=6.0.4,<6.1",
 ]
 
-dev = ["martinpdes-maintenance[quality]", "pre-commit>=4,<5"]
+dev = ["martinpdes-maintenance[dev]==0.2.5"]
 
 [tool.cibuildwheel]
 build-frontend = "build"
@@ -106,7 +106,7 @@ build = ["cp311-*", "cp312-*", "cp313-*", "cp314-*"]
 test-command = 'cd /d %TEMP% && python -m pytest --import-mode=importlib --config-file={project}/pytest.ini {project}/tests'
 
 [dependency-groups]
-readme = ["martinpdes-maintenance"]
+readme = ["martinpdes-maintenance==0.2.5"]
 
 [tool.mps-maintenance]
 version-file = "PackLab/_version.py"
