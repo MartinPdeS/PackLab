@@ -18,7 +18,7 @@ sdist.exclude = [
 
 [project]
 name = "PackLab"
-version = "0.10.3"
+version = "0.11.0"
 description = "PackLab computes correlations and generates particle configurations for three-dimensional hard-sphere mixtures."
 license = "MIT"
 readme = "README.rst"
