@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PackLab.monte_carlo.results &#8212; PackLab 0.12.0 documentation</title>
+    <title>PackLab.monte_carlo.results &#8212; PackLab 0.13.0 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=b7cb6ee7"></script>
+    <script src="../../../_static/documentation_options.js?v=d304bea3"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PackLab/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.12.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.13.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.12.0" />
+  <meta name="docsearch:version" content="0.13.0" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -756,9 +756,9 @@
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">binding</span><span class="o">.</span><span class="n">domain</span>
 
-<div class="viewcode-block" id="PackingResult.compute_partial_pair_correlation_function">
-<a class="viewcode-back" href="../../../code.html#PackLab.monte_carlo.results.PackingResult.compute_partial_pair_correlation_function">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">compute_partial_pair_correlation_function</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<div class="viewcode-block" id="PackingResult.compute_partial_pair_correlations">
+<a class="viewcode-back" href="../../../code.html#PackLab.monte_carlo.results.PackingResult.compute_partial_pair_correlations">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_partial_pair_correlations</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Compute the partial pair correlation function g_ij(r).</span>
 
@@ -776,7 +776,7 @@
 <span class="sd">            - centers (Quantity): The radial distances with units.</span>
 <span class="sd">            - g_ij (np.ndarray): The partial pair correlation values.</span>
 <span class="sd">        """</span>
-        <span class="n">centers</span><span class="p">,</span> <span class="n">g_ij</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">binding</span><span class="o">.</span><span class="n">compute_partial_pair_correlation_function</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="n">centers</span><span class="p">,</span> <span class="n">g_ij</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">binding</span><span class="o">.</span><span class="n">compute_partial_pair_correlations</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">centers</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span> <span class="n">g_ij</span></div>
 
 
@@ -842,16 +842,16 @@
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">binding</span><span class="o">.</span><span class="n">pair_correlation_values</span><span class="p">)</span>
 
-<div class="viewcode-block" id="PackingResult.plot_centers_3d">
-<a class="viewcode-back" href="../../../code.html#PackLab.monte_carlo.results.PackingResult.plot_centers_3d">[docs]</a>
+<div class="viewcode-block" id="PackingResult.plot_centers">
+<a class="viewcode-back" href="../../../code.html#PackLab.monte_carlo.results.PackingResult.plot_centers">[docs]</a>
     <span class="nd">@post_mpl_plot</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">plot_centers_3d</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">maximum_points_3d</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10_000</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">plt</span><span class="o">.</span><span class="n">Figure</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot_centers</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">maximum_points</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10_000</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">plt</span><span class="o">.</span><span class="n">Figure</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Plot the sphere centers in a 3D scatter plot.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        maximum_points_3d : int</span>
+<span class="sd">        maximum_points : int</span>
 <span class="sd">            Maximum number of points to plot (subsampling if necessary).</span>
 
 <span class="sd">        Returns</span>
@@ -862,8 +862,8 @@
         <span class="n">n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">positions</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="n">random_generator</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">()</span>
 
-        <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="n">maximum_points_3d</span><span class="p">:</span>
-            <span class="n">selected</span> <span class="o">=</span> <span class="n">random_generator</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">maximum_points_3d</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="n">maximum_points</span><span class="p">:</span>
+            <span class="n">selected</span> <span class="o">=</span> <span class="n">random_generator</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">maximum_points</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">selected</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
 
@@ -926,9 +926,9 @@
         <span class="k">return</span> <span class="n">figure</span></div>
 
 
-<div class="viewcode-block" id="PackingResult.plot_packing_3d">
-<a class="viewcode-back" href="../../../code.html#PackLab.monte_carlo.results.PackingResult.plot_packing_3d">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">plot_packing_3d</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">show</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">:</span>
+<div class="viewcode-block" id="PackingResult.plot_packing">
+<a class="viewcode-back" href="../../../code.html#PackLab.monte_carlo.results.PackingResult.plot_packing">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot_packing</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">show</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Show all spheres and the simulation box in an interactive 3D view.</span>
 
 <span class="sd">        Parameters</span>
@@ -1064,7 +1064,7 @@
 <span class="sd">            Figure containing the overlaid plot of all g_ij(r) curves.</span>
 <span class="sd">        """</span>
         <span class="c1"># Call C++ to compute (centers, g_ij)</span>
-        <span class="n">centers</span><span class="p">,</span> <span class="n">g_matrix</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">binding</span><span class="o">.</span><span class="n">compute_partial_pair_correlation_function</span><span class="p">(</span>
+        <span class="n">centers</span><span class="p">,</span> <span class="n">g_matrix</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">binding</span><span class="o">.</span><span class="n">compute_partial_pair_correlations</span><span class="p">(</span>
             <span class="n">n_bins</span><span class="o">=</span><span class="n">n_bins</span><span class="p">,</span>
             <span class="n">maximum_pairs</span><span class="o">=</span><span class="n">maximum_pairs</span><span class="p">,</span>
             <span class="n">random_seed</span><span class="o">=</span><span class="n">random_seed</span><span class="p">,</span>

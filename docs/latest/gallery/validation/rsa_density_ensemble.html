@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>RSA ensembles across packing fractions &#8212; PackLab 0.12.0 documentation</title>
+    <title>RSA ensembles across packing fractions &#8212; PackLab 0.13.0 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=b7cb6ee7"></script>
+    <script src="../../_static/documentation_options.js?v=d304bea3"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PackLab/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.12.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.13.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.12.0" />
+  <meta name="docsearch:version" content="0.13.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -603,7 +603,7 @@ and the finite ensemble also affect the comparison.</p>
 </span>        <a class="sphx-glr-backref-module-PackLab-monte_carlo sphx-glr-backref-type-py-property reference internal" href="../../code.html#PackLab.monte_carlo.simulator.RSAOptions.maximum_attempts" title="PackLab.monte_carlo.RSAOptions.maximum_attempts"><span class="n">options</span><span class="o">.</span><span class="n">maximum_attempts</span></a> <span class="o">=</span> <span class="mi">100_000</span><span class="w">
 </span>        <a class="sphx-glr-backref-module-PackLab-monte_carlo sphx-glr-backref-type-py-property reference internal" href="../../code.html#PackLab.monte_carlo.simulator.RSAOptions.maximum_consecutive_rejections" title="PackLab.monte_carlo.RSAOptions.maximum_consecutive_rejections"><span class="n">options</span><span class="o">.</span><span class="n">maximum_consecutive_rejections</span></a> <span class="o">=</span> <span class="mi">20_000</span><span class="w">
 </span>        <a class="sphx-glr-backref-module-PackLab-monte_carlo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PackLab.monte_carlo.results.PackingResult" title="PackLab.monte_carlo.PackingResult"><span class="n">result</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PackLab-monte_carlo sphx-glr-backref-type-py-class reference internal" href="../../code.html#PackLab.monte_carlo.simulator.RSASimulator" title="PackLab.monte_carlo.RSASimulator"><span class="n">monte_carlo</span><span class="o">.</span><span class="n">RSASimulator</span></a><span class="p">(</span><a class="sphx-glr-backref-module-PackLab-monte_carlo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PackLab.monte_carlo.domain.PackingDomain" title="PackLab.monte_carlo.PackingDomain"><span class="n">domain</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PackLab-samplers sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PackLab.samplers.ConstantRadiusSampler" title="PackLab.samplers.ConstantRadiusSampler"><span class="n">sampler</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PackLab-monte_carlo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PackLab.monte_carlo.simulator.RSAOptions" title="PackLab.monte_carlo.RSAOptions"><span class="n">options</span></a><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="p">)</span><span class="w">
-</span>        <span class="n">centers</span><span class="p">,</span> <span class="n">partial_g</span> <span class="o">=</span> <a class="sphx-glr-backref-module-PackLab-monte_carlo sphx-glr-backref-type-py-method reference internal" href="../../code.html#PackLab.monte_carlo.results.PackingResult.compute_partial_pair_correlation_function" title="PackLab.monte_carlo.PackingResult.compute_partial_pair_correlation_function"><span class="n">result</span><span class="o">.</span><span class="n">compute_partial_pair_correlation_function</span></a><span class="p">(</span><span class="w">
+</span>        <span class="n">centers</span><span class="p">,</span> <span class="n">partial_g</span> <span class="o">=</span> <a class="sphx-glr-backref-module-PackLab-monte_carlo sphx-glr-backref-type-py-method reference internal" href="../../code.html#PackLab.monte_carlo.results.PackingResult.compute_partial_pair_correlations" title="PackLab.monte_carlo.PackingResult.compute_partial_pair_correlations"><span class="n">result</span><span class="o">.</span><span class="n">compute_partial_pair_correlations</span></a><span class="p">(</span><span class="w">
 </span>            <span class="n">n_bins</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span><span class="w">
 </span>            <span class="n">maximum_pairs</span><span class="o">=</span><span class="mi">100_000</span><span class="p">,</span><span class="w">
 </span>        <span class="p">)</span><span class="w">
@@ -644,7 +644,7 @@ target=0.10; measured range=0.1000–0.1000; independent runs=8
 target=0.20; measured range=0.2000–0.2000; independent runs=8
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.196 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.155 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-validation-rsa-density-ensemble-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/c5bad7be5f3960a8be759211ac6fa69f/rsa_density_ensemble.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">rsa_density_ensemble.ipynb</span></code></a></p>
@@ -678,7 +678,7 @@ target=0.20; measured range=0.2000–0.2000; independent runs=8
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/PackLab/edit/v0.12.0/docs/source/gallery/validation/rsa_density_ensemble.rst">
+    <a href="https://github.com/MartinPdeS/PackLab/edit/v0.13.0/docs/source/gallery/validation/rsa_density_ensemble.rst">
       <i class="fa-solid fa-pencil"></i>
       
       

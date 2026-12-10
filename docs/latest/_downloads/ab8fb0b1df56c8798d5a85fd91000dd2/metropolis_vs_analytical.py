@@ -65,7 +65,7 @@ for _ in range(5):
     # choose this interval from an autocorrelation analysis.
     metropolis_options.number_of_sweeps = 40
     sample = simulator.run()
-    centers, partial_g = sample.compute_partial_pair_correlation_function(
+    centers, partial_g = sample.compute_partial_pair_correlations(
         n_bins=80,
         maximum_pairs=100_000,
     )

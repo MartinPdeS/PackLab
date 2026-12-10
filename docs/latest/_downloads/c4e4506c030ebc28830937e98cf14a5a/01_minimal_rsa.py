@@ -37,6 +37,6 @@ print(result)
 print(f"Packing fraction: {result.achieved_volume_fraction:.3f}")
 
 # %%
-figure = result.plot_packing_3d(show=False)
+figure = result.plot_packing(show=False)
 figure.update_layout(title="Periodic RSA packing")
 figure.show()

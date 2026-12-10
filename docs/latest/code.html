@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>API reference &#8212; PackLab 0.12.0 documentation</title>
+    <title>API reference &#8212; PackLab 0.13.0 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=b7cb6ee7"></script>
+    <script src="_static/documentation_options.js?v=d304bea3"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PackLab/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.12.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.13.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.12.0" />
+  <meta name="docsearch:version" content="0.13.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -534,7 +534,7 @@
     
     <li class="nav-item"><a class="nav-link" href="#PackLab.scattering.plottings.plot_phase_function_3d">plot_phase_function_3d</a></li>
     
-    <li class="nav-item"><a class="nav-link" href="#PackLab.scattering.plottings.plot_phase_function_2d_projection">plot_phase_function_2d_projection</a></li>
+    <li class="nav-item"><a class="nav-link" href="#PackLab.scattering.plottings.plot_phase_function_2d">plot_phase_function_2d</a></li>
     
   </ul>
   
@@ -999,8 +999,8 @@ fractions returned by <a class="reference internal" href="#PackLab.samplers.Radi
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="PackLab.monte_carlo.simulator.PackingConfiguration.compute_partial_pair_correlation_function">
-<span class="sig-name descname"><span class="pre">compute_partial_pair_correlation_function</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#PackLab.monte_carlo.simulator.PackingConfiguration" title="PackLab.monte_carlo.simulator.PackingConfiguration"><span class="pre">PackLab.monte_carlo.simulator.PackingConfiguration</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">domain</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#PackLab.monte_carlo.domain.PackingDomain" title="PackLab.monte_carlo.domain.PackingDomain"><span class="pre">PackLab.monte_carlo.domain.PackingDomain</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_bins</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsInt</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maximum_pairs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsInt</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1000000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsInt</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.typing.NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">numpy.typing.NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#PackLab.monte_carlo.simulator.PackingConfiguration.compute_partial_pair_correlation_function" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object py" id="PackLab.monte_carlo.simulator.PackingConfiguration.compute_partial_pair_correlations">
+<span class="sig-name descname"><span class="pre">compute_partial_pair_correlations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#PackLab.monte_carlo.simulator.PackingConfiguration" title="PackLab.monte_carlo.simulator.PackingConfiguration"><span class="pre">PackLab.monte_carlo.simulator.PackingConfiguration</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">domain</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#PackLab.monte_carlo.domain.PackingDomain" title="PackLab.monte_carlo.domain.PackingDomain"><span class="pre">PackLab.monte_carlo.domain.PackingDomain</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_bins</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsInt</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maximum_pairs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsInt</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1000000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsInt</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.typing.NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">numpy.typing.NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#PackLab.monte_carlo.simulator.PackingConfiguration.compute_partial_pair_correlations" title="Link to this definition">#</a></dt>
 <dd><p>Estimate partial pair correlations from unordered particle pairs.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1626,8 +1626,8 @@ then maximum attempts.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="PackLab.monte_carlo.results.PackingResult.compute_partial_pair_correlation_function">
-<span class="sig-name descname"><span class="pre">compute_partial_pair_correlation_function</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/results.html#PackingResult.compute_partial_pair_correlation_function"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.results.PackingResult.compute_partial_pair_correlation_function" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object py" id="PackLab.monte_carlo.results.PackingResult.compute_partial_pair_correlations">
+<span class="sig-name descname"><span class="pre">compute_partial_pair_correlations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/results.html#PackingResult.compute_partial_pair_correlations"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.results.PackingResult.compute_partial_pair_correlations" title="Link to this definition">#</a></dt>
 <dd><p>Compute the partial pair correlation function g_ij(r).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1717,12 +1717,12 @@ Capped pairs are sampled uniformly without replacement.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="PackLab.monte_carlo.results.PackingResult.plot_centers_3d">
-<span class="sig-name descname"><span class="pre">plot_centers_3d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">maximum_points_3d</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10000</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/results.html#PackingResult.plot_centers_3d"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.results.PackingResult.plot_centers_3d" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object py" id="PackLab.monte_carlo.results.PackingResult.plot_centers">
+<span class="sig-name descname"><span class="pre">plot_centers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">maximum_points</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10000</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/results.html#PackingResult.plot_centers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.results.PackingResult.plot_centers" title="Link to this definition">#</a></dt>
 <dd><p>Plot the sphere centers in a 3D scatter plot.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>maximum_points_3d</strong> (<em>int</em>) – Maximum number of points to plot (subsampling if necessary).</p>
+<dd class="field-odd"><p><strong>maximum_points</strong> (<em>int</em>) – Maximum number of points to plot (subsampling if necessary).</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The matplotlib Figure object containing the 3D scatter plot.</p>
@@ -1766,8 +1766,8 @@ Capped pairs are sampled uniformly without replacement.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="PackLab.monte_carlo.results.PackingResult.plot_packing_3d">
-<span class="sig-name descname"><span class="pre">plot_packing_3d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/results.html#PackingResult.plot_packing_3d"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.results.PackingResult.plot_packing_3d" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object py" id="PackLab.monte_carlo.results.PackingResult.plot_packing">
+<span class="sig-name descname"><span class="pre">plot_packing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/results.html#PackingResult.plot_packing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.results.PackingResult.plot_packing" title="Link to this definition">#</a></dt>
 <dd><p>Show all spheres and the simulation box in an interactive 3D view.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -3531,8 +3531,8 @@ and correlated contributions both represent full-solid-angle integrals.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="PackLab.scattering.ScatteringDataset.get_phase_function">
-<span class="sig-name descname"><span class="pre">get_phase_function</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">densities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">H</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavenumber</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta_points</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">150</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/data.html#ScatteringDataset.get_phase_function"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.ScatteringDataset.get_phase_function" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object py" id="PackLab.scattering.ScatteringDataset.compute_phase_function">
+<span class="sig-name descname"><span class="pre">compute_phase_function</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">densities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">H</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavenumber</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta_points</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">150</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/data.html#ScatteringDataset.compute_phase_function"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.ScatteringDataset.compute_phase_function" title="Link to this definition">#</a></dt>
 <dd><p>Compute the mixture phase function including dependent scattering corrections.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -4170,8 +4170,8 @@ and correlated contributions both represent full-solid-angle integrals.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="PackLab.scattering.data.ScatteringDataset.get_phase_function">
-<span class="sig-name descname"><span class="pre">get_phase_function</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">densities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">H</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavenumber</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta_points</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">150</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/data.html#ScatteringDataset.get_phase_function"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.data.ScatteringDataset.get_phase_function" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object py" id="PackLab.scattering.data.ScatteringDataset.compute_phase_function">
+<span class="sig-name descname"><span class="pre">compute_phase_function</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">densities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">H</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavenumber</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta_points</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">150</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/data.html#ScatteringDataset.compute_phase_function"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.data.ScatteringDataset.compute_phase_function" title="Link to this definition">#</a></dt>
 <dd><p>Compute the mixture phase function including dependent scattering corrections.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -4340,8 +4340,8 @@ between 0 and pi radians. With neither angle argument, use a uniform
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="PackLab.scattering.plottings.plot_phase_function_2d_projection">
-<span class="sig-name descname"><span class="pre">plot_phase_function_2d_projection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">phi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phase_function</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">projection</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'azimuth_average'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_magnitude</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/plottings.html#plot_phase_function_2d_projection"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.plottings.plot_phase_function_2d_projection" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object py" id="PackLab.scattering.plottings.plot_phase_function_2d">
+<span class="sig-name descname"><span class="pre">plot_phase_function_2d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">phi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phase_function</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">projection</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'azimuth_average'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_magnitude</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/plottings.html#plot_phase_function_2d"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.plottings.plot_phase_function_2d" title="Link to this definition">#</a></dt>
 <dd><p>Plot a 2D representation of the phase function.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -4448,7 +4448,7 @@ plots because it reduces the 2D angular dependence into a 1D curve versus phi.</
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#module-PackLab.monte_carlo.simulator">RSA simulation</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.simulator.PackingConfiguration"><code class="docutils literal notranslate"><span class="pre">PackingConfiguration</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.simulator.PackingConfiguration.classes_index"><code class="docutils literal notranslate"><span class="pre">PackingConfiguration.classes_index</span></code></a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.simulator.PackingConfiguration.compute_partial_pair_correlation_function"><code class="docutils literal notranslate"><span class="pre">PackingConfiguration.compute_partial_pair_correlation_function()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.simulator.PackingConfiguration.compute_partial_pair_correlations"><code class="docutils literal notranslate"><span class="pre">PackingConfiguration.compute_partial_pair_correlations()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.simulator.PackingConfiguration.count"><code class="docutils literal notranslate"><span class="pre">PackingConfiguration.count</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.simulator.PackingConfiguration.from_arrays"><code class="docutils literal notranslate"><span class="pre">PackingConfiguration.from_arrays()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.simulator.PackingConfiguration.number_of_classes"><code class="docutils literal notranslate"><span class="pre">PackingConfiguration.number_of_classes</span></code></a></li>
@@ -4531,15 +4531,15 @@ plots because it reduces the 2D angular dependence into a 1D curve versus phi.</
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.results.PackingResult.statistics"><code class="docutils literal notranslate"><span class="pre">PackingResult.statistics</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.results.PackingResult.sphere_configuration"><code class="docutils literal notranslate"><span class="pre">PackingResult.sphere_configuration</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.results.PackingResult.domain"><code class="docutils literal notranslate"><span class="pre">PackingResult.domain</span></code></a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.results.PackingResult.compute_partial_pair_correlation_function"><code class="docutils literal notranslate"><span class="pre">PackingResult.compute_partial_pair_correlation_function()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.results.PackingResult.compute_partial_pair_correlations"><code class="docutils literal notranslate"><span class="pre">PackingResult.compute_partial_pair_correlations()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.results.PackingResult.partial_volume_fractions"><code class="docutils literal notranslate"><span class="pre">PackingResult.partial_volume_fractions</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.results.PackingResult.partial_volumes"><code class="docutils literal notranslate"><span class="pre">PackingResult.partial_volumes</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.results.PackingResult.compute_pair_correlation_function"><code class="docutils literal notranslate"><span class="pre">PackingResult.compute_pair_correlation_function()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.results.PackingResult.pair_correlation_centers"><code class="docutils literal notranslate"><span class="pre">PackingResult.pair_correlation_centers</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.results.PackingResult.pair_correlation_values"><code class="docutils literal notranslate"><span class="pre">PackingResult.pair_correlation_values</span></code></a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.results.PackingResult.plot_centers_3d"><code class="docutils literal notranslate"><span class="pre">PackingResult.plot_centers_3d()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.results.PackingResult.plot_centers"><code class="docutils literal notranslate"><span class="pre">PackingResult.plot_centers()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.results.PackingResult.plot_radius_distribution"><code class="docutils literal notranslate"><span class="pre">PackingResult.plot_radius_distribution()</span></code></a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.results.PackingResult.plot_packing_3d"><code class="docutils literal notranslate"><span class="pre">PackingResult.plot_packing_3d()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.results.PackingResult.plot_packing"><code class="docutils literal notranslate"><span class="pre">PackingResult.plot_packing()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.results.PackingResult.plot_pair_correlation"><code class="docutils literal notranslate"><span class="pre">PackingResult.plot_pair_correlation()</span></code></a></li>
 </ul>
 </li>
@@ -4723,7 +4723,7 @@ plots because it reduces the 2D angular dependence into a 1D curve versus phi.</
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.ScatteringDataset.get_mu"><code class="docutils literal notranslate"><span class="pre">ScatteringDataset.get_mu()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.ScatteringDataset.interpolate_last_axis_linear"><code class="docutils literal notranslate"><span class="pre">ScatteringDataset.interpolate_last_axis_linear()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.ScatteringDataset.get_interpolated_H"><code class="docutils literal notranslate"><span class="pre">ScatteringDataset.get_interpolated_H()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.ScatteringDataset.get_phase_function"><code class="docutils literal notranslate"><span class="pre">ScatteringDataset.get_phase_function()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.ScatteringDataset.compute_phase_function"><code class="docutils literal notranslate"><span class="pre">ScatteringDataset.compute_phase_function()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.compute_scattering_amplitudes"><code class="docutils literal notranslate"><span class="pre">compute_scattering_amplitudes()</span></code></a></li>
@@ -4761,7 +4761,7 @@ plots because it reduces the 2D angular dependence into a 1D curve versus phi.</
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.data.ScatteringDataset.get_mu"><code class="docutils literal notranslate"><span class="pre">ScatteringDataset.get_mu()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.data.ScatteringDataset.interpolate_last_axis_linear"><code class="docutils literal notranslate"><span class="pre">ScatteringDataset.interpolate_last_axis_linear()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.data.ScatteringDataset.get_interpolated_H"><code class="docutils literal notranslate"><span class="pre">ScatteringDataset.get_interpolated_H()</span></code></a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.data.ScatteringDataset.get_phase_function"><code class="docutils literal notranslate"><span class="pre">ScatteringDataset.get_phase_function()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.data.ScatteringDataset.compute_phase_function"><code class="docutils literal notranslate"><span class="pre">ScatteringDataset.compute_phase_function()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -4772,7 +4772,7 @@ plots because it reduces the 2D angular dependence into a 1D curve versus phi.</
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#module-PackLab.scattering.plottings">Phase-function plots</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.plottings.plot_phase_function_3d"><code class="docutils literal notranslate"><span class="pre">plot_phase_function_3d()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.plottings.plot_phase_function_2d_projection"><code class="docutils literal notranslate"><span class="pre">plot_phase_function_2d_projection()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.plottings.plot_phase_function_2d"><code class="docutils literal notranslate"><span class="pre">plot_phase_function_2d()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -4784,7 +4784,7 @@ plots because it reduces the 2D angular dependence into a 1D curve versus phi.</
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/PackLab/edit/v0.12.0/docs/source/code.rst">
+    <a href="https://github.com/MartinPdeS/PackLab/edit/v0.13.0/docs/source/code.rst">
       <i class="fa-solid fa-pencil"></i>
       
       

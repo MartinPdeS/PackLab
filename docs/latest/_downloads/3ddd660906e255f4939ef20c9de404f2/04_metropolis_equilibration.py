@@ -58,6 +58,6 @@ print(f"Completed sweeps: {statistics.completed_sweeps}")
 print(f"Packing fraction: {equilibrated_result.achieved_volume_fraction:.3f}")
 
 # %%
-figure = equilibrated_result.plot_packing_3d(show=False)
+figure = equilibrated_result.plot_packing(show=False)
 figure.update_layout(title="Hard-sphere configuration after Metropolis equilibration")
 figure.show()

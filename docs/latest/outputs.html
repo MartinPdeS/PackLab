@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Understanding results &#8212; PackLab 0.12.0 documentation</title>
+    <title>Understanding results &#8212; PackLab 0.13.0 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=b7cb6ee7"></script>
+    <script src="_static/documentation_options.js?v=d304bea3"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PackLab/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.12.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.13.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.12.0" />
+  <meta name="docsearch:version" content="0.13.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -546,7 +546,7 @@ public workflow.</p>
 <span class="n">positions</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">positions</span>       <span class="c1"># shape: (number_of_spheres, 3)</span>
 <span class="n">radii</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">radii</span>               <span class="c1"># shape: (number_of_spheres,)</span>
 <span class="n">statistics</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">statistics</span>
-<span class="n">centers</span><span class="p">,</span> <span class="n">g_ij</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">compute_partial_pair_correlation_function</span><span class="p">(</span><span class="n">n_bins</span><span class="o">=</span><span class="mi">80</span><span class="p">)</span>
+<span class="n">centers</span><span class="p">,</span> <span class="n">g_ij</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">compute_partial_pair_correlations</span><span class="p">(</span><span class="n">n_bins</span><span class="o">=</span><span class="mi">80</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">positions</span></code> and <code class="docutils literal notranslate"><span class="pre">radii</span></code> identify the actual packing. <code class="docutils literal notranslate"><span class="pre">statistics</span></code>
@@ -555,7 +555,7 @@ fraction. <code class="docutils literal notranslate"><span class="pre">centers</
 <code class="docutils literal notranslate"><span class="pre">(number_of_classes,</span> <span class="pre">number_of_classes,</span> <span class="pre">number_of_bins)</span></code>.</p>
 <p>The packing view returns an interactive Plotly figure. Save it as HTML to retain
 rotation and zoom; the other plotting helpers return Matplotlib figures:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">figure</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">plot_packing_3d</span><span class="p">(</span><span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">figure</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">plot_packing</span><span class="p">(</span><span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">figure</span><span class="o">.</span><span class="n">write_html</span><span class="p">(</span><span class="s2">"packing.html"</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -628,7 +628,7 @@ inputs and the model that produced the supplied structure.</p>
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/PackLab/edit/v0.12.0/docs/source/outputs.rst">
+    <a href="https://github.com/MartinPdeS/PackLab/edit/v0.13.0/docs/source/outputs.rst">
       <i class="fa-solid fa-pencil"></i>
       
       

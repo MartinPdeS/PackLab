@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Index &#8212; PackLab 0.12.0 documentation</title>
+    <title>Index &#8212; PackLab 0.13.0 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=b7cb6ee7"></script>
+    <script src="_static/documentation_options.js?v=d304bea3"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PackLab/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.12.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.13.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.12.0" />
+  <meta name="docsearch:version" content="0.13.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -572,14 +572,16 @@
 </li>
       <li><a href="code.html#PackLab.monte_carlo.results.PackingResult.compute_pair_correlation_function">compute_pair_correlation_function() (PackingResult method)</a>
 </li>
-      <li><a href="code.html#PackLab.monte_carlo.simulator.PackingConfiguration.compute_partial_pair_correlation_function">compute_partial_pair_correlation_function() (PackingConfiguration method)</a>
+      <li><a href="code.html#PackLab.monte_carlo.simulator.PackingConfiguration.compute_partial_pair_correlations">compute_partial_pair_correlations() (PackingConfiguration method)</a>
 
       <ul>
-        <li><a href="code.html#PackLab.monte_carlo.results.PackingResult.compute_partial_pair_correlation_function">(PackingResult method)</a>
+        <li><a href="code.html#PackLab.monte_carlo.results.PackingResult.compute_partial_pair_correlations">(PackingResult method)</a>
 </li>
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#PackLab.scattering.ScatteringDataset.compute_phase_function">compute_phase_function() (ScatteringDataset method)</a>, <a href="code.html#PackLab.scattering.data.ScatteringDataset.compute_phase_function">[1]</a>
+</li>
       <li><a href="code.html#PackLab.scattering.compute_scattering_amplitudes">compute_scattering_amplitudes() (in module PackLab.scattering)</a>
 
       <ul>
@@ -709,8 +711,6 @@
       <li><a href="code.html#PackLab.scattering.ScatteringDataset.get_mu_dependant">get_mu_dependant() (ScatteringDataset method)</a>, <a href="code.html#PackLab.scattering.data.ScatteringDataset.get_mu_dependant">[1]</a>
 </li>
       <li><a href="code.html#PackLab.scattering.ScatteringDataset.get_mu_independant">get_mu_independant() (ScatteringDataset method)</a>, <a href="code.html#PackLab.scattering.data.ScatteringDataset.get_mu_independant">[1]</a>
-</li>
-      <li><a href="code.html#PackLab.scattering.ScatteringDataset.get_phase_function">get_phase_function() (ScatteringDataset method)</a>, <a href="code.html#PackLab.scattering.data.ScatteringDataset.get_phase_function">[1]</a>
 </li>
   </ul></td>
 </tr></table>
@@ -1052,15 +1052,15 @@
 </li>
       <li><a href="code.html#PackLab.scattering.ScatteringData.plot">plot() (ScatteringData method)</a>, <a href="code.html#PackLab.scattering.data.ScatteringData.plot">[1]</a>
 </li>
-      <li><a href="code.html#PackLab.monte_carlo.results.PackingResult.plot_centers_3d">plot_centers_3d() (PackingResult method)</a>
+      <li><a href="code.html#PackLab.monte_carlo.results.PackingResult.plot_centers">plot_centers() (PackingResult method)</a>
 </li>
       <li><a href="code.html#PackLab.samplers.RadiusSampler.plot_histogram">plot_histogram() (RadiusSampler method)</a>
 </li>
-      <li><a href="code.html#PackLab.monte_carlo.results.PackingResult.plot_packing_3d">plot_packing_3d() (PackingResult method)</a>
+      <li><a href="code.html#PackLab.monte_carlo.results.PackingResult.plot_packing">plot_packing() (PackingResult method)</a>
 </li>
       <li><a href="code.html#PackLab.monte_carlo.results.PackingResult.plot_pair_correlation">plot_pair_correlation() (PackingResult method)</a>
 </li>
-      <li><a href="code.html#PackLab.scattering.plottings.plot_phase_function_2d_projection">plot_phase_function_2d_projection() (in module PackLab.scattering.plottings)</a>
+      <li><a href="code.html#PackLab.scattering.plottings.plot_phase_function_2d">plot_phase_function_2d() (in module PackLab.scattering.plottings)</a>
 </li>
       <li><a href="code.html#PackLab.scattering.plottings.plot_phase_function_3d">plot_phase_function_3d() (in module PackLab.scattering.plottings)</a>
 </li>

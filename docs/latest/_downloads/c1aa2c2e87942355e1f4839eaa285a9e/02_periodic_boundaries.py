@@ -34,5 +34,5 @@ print(
 )
 
 # %%
-figure = result.plot_centers_3d(show=False)
+figure = result.plot_centers(show=False)
 _ = figure.suptitle("Periodic RSA configuration")
