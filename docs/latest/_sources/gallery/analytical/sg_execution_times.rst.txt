@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:03.294** total execution time for 5 files **from gallery/analytical**:
+**00:03.119** total execution time for 5 files **from gallery/analytical**:
 
 .. container::
 
@@ -33,17 +33,17 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_analytical_scattering.py` (``scattering.py``)
-     - 00:02.504
+     - 00:02.352
      - 0.0
    * - :ref:`sphx_glr_gallery_analytical_analytical_poly_disperse.py` (``analytical_poly_disperse.py``)
-     - 00:00.463
+     - 00:00.457
      - 0.0
    * - :ref:`sphx_glr_gallery_analytical_01_monodisperse_volume_fraction.py` (``01_monodisperse_volume_fraction.py``)
-     - 00:00.136
+     - 00:00.127
      - 0.0
    * - :ref:`sphx_glr_gallery_analytical_02_binary_mixture_pair_correlations.py` (``02_binary_mixture_pair_correlations.py``)
-     - 00:00.096
+     - 00:00.091
      - 0.0
    * - :ref:`sphx_glr_gallery_analytical_03_binary_composition.py` (``03_binary_composition.py``)
-     - 00:00.094
+     - 00:00.090
      - 0.0
