@@ -50,6 +50,7 @@ for count in class_counts:
     medians.append(np.median(timings))
     print(f"{count} classes, {len(wavenumber)} wavenumbers: {medians[-1]:.4f} s")
 
+# %%
 figure, axis = plt.subplots()
 axis.plot(class_counts, medians, "o-")
 axis.set(

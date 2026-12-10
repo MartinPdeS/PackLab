@@ -26,6 +26,8 @@ coefficients = []
 for fraction in fractions:
     densities = np.array([fraction, 1 - fraction]) * total_density
     coefficients.append(dataset.get_mu_independant(densities).to("1 / meter").magnitude)
+
+# %%
 figure, axis = plt.subplots()
 axis.plot(fractions, coefficients, "o-")
 axis.set(

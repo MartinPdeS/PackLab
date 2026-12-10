@@ -26,6 +26,8 @@ domain = monte_carlo.PackingDomain(
     use_periodic_boundaries=True,
 )
 sampler = samplers.ConstantRadiusSampler(radius, bins=1)
+
+# %%
 figure, axes = plt.subplots(1, 3, figsize=(12, 3.5), sharey=True)
 for axis, target in zip(axes, (0.05, 0.10, 0.20)):
     curves, fractions = [], []

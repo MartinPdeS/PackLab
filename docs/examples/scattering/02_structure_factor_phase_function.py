@@ -57,6 +57,7 @@ relative_change = np.divide(
     where=independent > 0,
 )
 
+# %%
 figure, axis = plt.subplots(figsize=(7.8, 4.5), layout="constrained")
 correlation_color = "#00747c"
 axis.fill_between(

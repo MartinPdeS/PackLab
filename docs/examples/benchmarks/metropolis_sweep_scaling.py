@@ -39,6 +39,8 @@ for sweeps in counts:
         runs.append(perf_counter() - start)
     timings.append(np.median(runs))
     print(f"{sweeps} sweeps, {initial.statistics.sphere_count} spheres: median {timings[-1]:.4f} s")
+
+# %%
 figure, axis = plt.subplots()
 axis.plot(counts, timings, "o-")
 axis.set(xlabel="sweeps", ylabel="median wall time (s)", title="Metropolis sampling cost")

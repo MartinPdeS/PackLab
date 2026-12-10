@@ -47,6 +47,7 @@ for row, fraction in enumerate(volume_fractions):
             f"max change={errors[row, column]:.3g}"
         )
 
+# %%
 figure, axis = plt.subplots()
 image = axis.imshow(errors, origin="lower", aspect="auto")
 axis.set(

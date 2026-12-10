@@ -40,6 +40,8 @@ _ = figure.suptitle("Amplitude functions for a 150 nm sphere")
 # -----------------------------------------------------------
 
 dataset.process()
+
+# %%
 figure, axis = plt.subplots(figsize=(6, 4))
 _ = axis.plot(
     diameters.to("nanometer").magnitude,

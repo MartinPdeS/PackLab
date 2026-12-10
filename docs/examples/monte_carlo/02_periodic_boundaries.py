@@ -32,5 +32,6 @@ print(
     f"phi={result.statistics.packing_fraction_geometry:.3f}."
 )
 
+# %%
 figure = result.plot_centers_3d(show=False)
 _ = figure.suptitle("Periodic RSA configuration")

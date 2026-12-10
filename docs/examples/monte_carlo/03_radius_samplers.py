@@ -26,6 +26,7 @@ log_normal = samplers.LogNormalRadiusSampler(
     bins=8,
 )
 
+# %%
 figure, axes = plt.subplots(1, 2, figsize=(9, 3.5), sharey=True)
 for axis, sampler, label in zip(axes, (uniform, log_normal), ("Uniform", "Log-normal")):
     _ = sampler.plot_histogram(ax=axis, color="tab:blue", width=7)

@@ -36,6 +36,8 @@ for target in targets:
             f"N={result.statistics.sphere_count}, time={runs[-1]:.4f} s"
         )
     timings.append(np.median(runs))
+
+# %%
 figure, axis = plt.subplots()
 axis.plot(targets, timings, "o-")
 axis.set(

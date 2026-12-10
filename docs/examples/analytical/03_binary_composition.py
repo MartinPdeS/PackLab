@@ -14,6 +14,8 @@ from PackLab import analytical, ureg
 
 radii = np.array([0.1, 0.2]) * ureg.micrometer
 distances = np.linspace(0, 1.5, 200) * ureg.micrometer
+
+# %%
 figure, axis = plt.subplots()
 for small_fraction in (0.25, 0.5, 0.75):
     domain = analytical.PercusYevickDomain(
