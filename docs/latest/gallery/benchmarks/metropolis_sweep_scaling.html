@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Metropolis sampling cost per sweep &#8212; PackLab 0.10.2 documentation</title>
+    <title>Metropolis sampling cost per sweep &#8212; PackLab 0.10.3 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=f7a520e2"></script>
+    <script src="../../_static/documentation_options.js?v=5ee55484"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PackLab/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.10.2';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.10.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.10.2" />
+  <meta name="docsearch:version" content="0.10.3" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -637,10 +637,10 @@ Report hardware, package version, and thread settings with results.</p>
 </span>    <span class="n">timings</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">runs</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">sweeps</span><span class="si">}</span><span class="s2"> sweeps, </span><span class="si">{</span><a class="sphx-glr-backref-module-PackLab-monte_carlo sphx-glr-backref-type-py-property reference internal" href="../../code.html#PackLab.monte_carlo.statistics.PackingStatistics.sphere_count" title="PackLab.monte_carlo.PackingStatistics.sphere_count"><span class="n">initial</span><span class="o">.</span><span class="n">statistics</span><span class="o">.</span><span class="n">sphere_count</span></a><span class="si">}</span><span class="s2"> spheres: median </span><span class="si">{</span><span class="n">timings</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> s</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>20 sweeps, 191 spheres: median 0.0065 s
-50 sweeps, 191 spheres: median 0.0163 s
-100 sweeps, 191 spheres: median 0.0333 s
-200 sweeps, 191 spheres: median 0.0659 s
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>20 sweeps, 191 spheres: median 0.0118 s
+50 sweeps, 191 spheres: median 0.0292 s
+100 sweeps, 191 spheres: median 0.0579 s
+200 sweeps, 191 spheres: median 0.1159 s
 </pre></div>
 </div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">figure</span><span class="p">,</span> <span class="n">axis</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
@@ -649,7 +649,7 @@ Report hardware, package version, and thread settings with results.</p>
 </span><span class="n">axis</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span><span class="w">
 </span><span class="n">figure</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_metropolis_sweep_scaling_001.png" srcset="../../_images/sphx_glr_metropolis_sweep_scaling_001.png" alt="Metropolis sampling cost" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.412 seconds)</p>
+<img src="../../_images/sphx_glr_metropolis_sweep_scaling_001.png" srcset="../../_images/sphx_glr_metropolis_sweep_scaling_001.png" alt="Metropolis sampling cost" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.748 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-benchmarks-metropolis-sweep-scaling-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/340505f2b357cdd1f14937a205d90eb9/metropolis_sweep_scaling.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">metropolis_sweep_scaling.ipynb</span></code></a></p>

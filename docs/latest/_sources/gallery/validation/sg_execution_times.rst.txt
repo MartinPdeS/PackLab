@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:03.531** total execution time for 7 files **from gallery/validation**:
+**00:06.045** total execution time for 7 files **from gallery/validation**:
 
 .. container::
 
@@ -33,23 +33,23 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_validation_rsa_ensemble_vs_analytical.py` (``rsa_ensemble_vs_analytical.py``)
-     - 00:02.738
+     - 00:04.449
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_percus_yevick_grid_convergence.py` (``percus_yevick_grid_convergence.py``)
-     - 00:00.237
+     - 00:00.525
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_percus_yevick_regime_convergence.py` (``percus_yevick_regime_convergence.py``)
-     - 00:00.176
+     - 00:00.306
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_rsa_density_ensemble.py` (``rsa_density_ensemble.py``)
-     - 00:00.150
+     - 00:00.299
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_metropolis_vs_analytical.py` (``metropolis_vs_analytical.py``)
-     - 00:00.095
+     - 00:00.188
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_percus_yevick_vs_tsang_2001.py` (``percus_yevick_vs_tsang_2001.py``)
-     - 00:00.068
+     - 00:00.145
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_percus_yevick_vs_tsang_2001_monodisperse.py` (``percus_yevick_vs_tsang_2001_monodisperse.py``)
-     - 00:00.066
+     - 00:00.133
      - 0.0

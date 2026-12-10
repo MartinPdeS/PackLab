@@ -71,10 +71,10 @@ Report hardware, package version, and thread settings with results.
 
  .. code-block:: none
 
-    20 sweeps, 191 spheres: median 0.0065 s
-    50 sweeps, 191 spheres: median 0.0163 s
-    100 sweeps, 191 spheres: median 0.0333 s
-    200 sweeps, 191 spheres: median 0.0659 s
+    20 sweeps, 191 spheres: median 0.0118 s
+    50 sweeps, 191 spheres: median 0.0292 s
+    100 sweeps, 191 spheres: median 0.0579 s
+    200 sweeps, 191 spheres: median 0.1159 s
 
 
 
@@ -103,7 +103,7 @@ Report hardware, package version, and thread settings with results.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.412 seconds)
+   **Total running time of the script:** (0 minutes 0.748 seconds)
 
 
 .. _sphx_glr_download_gallery_benchmarks_metropolis_sweep_scaling.py:
