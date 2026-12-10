@@ -29,7 +29,7 @@ result = rsa_simulator.run()
 result.statistics.print()
 
 
-centers, g_matrix = result.binding.compute_partial_pair_correlation_function(
+centers, g_matrix = result.binding.compute_partial_pair_correlations(
     number_of_distance_bins=300,
     maximum_pairs=200_000,
 )

@@ -172,7 +172,7 @@ def make_metropolis_estimate():
             metropolis_options,
         )
         midpoint_sample = simulator.run()
-        _, midpoint_g = midpoint_sample.compute_partial_pair_correlation_function(
+        _, midpoint_g = midpoint_sample.compute_partial_pair_correlations(
             n_bins=MC_NUMBER_OF_BINS,
             maximum_pairs=MC_MAXIMUM_PAIRS,
         )
@@ -180,7 +180,7 @@ def make_metropolis_estimate():
 
         metropolis_options.number_of_sweeps = MC_BURN_IN_SWEEPS // 2
         sample = simulator.run()
-        sample_centers, partial_g = sample.compute_partial_pair_correlation_function(
+        sample_centers, partial_g = sample.compute_partial_pair_correlations(
             n_bins=MC_NUMBER_OF_BINS,
             maximum_pairs=MC_MAXIMUM_PAIRS,
         )

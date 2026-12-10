@@ -221,11 +221,11 @@ def empirical_structure(
         )
 
     if hasattr(owner, "sphere_configuration"):
-        distances, g = owner.compute_partial_pair_correlation_function(
+        distances, g = owner.compute_partial_pair_correlations(
             n_bins=n_bins, maximum_pairs=maximum_pairs, random_seed=random_seed
         )
     else:
-        distances, g = configuration.compute_partial_pair_correlation_function(
+        distances, g = configuration.compute_partial_pair_correlations(
             packing_domain, n_bins=n_bins, maximum_pairs=maximum_pairs, random_seed=random_seed
         )
         distances = np.asarray(distances) * ureg.meter

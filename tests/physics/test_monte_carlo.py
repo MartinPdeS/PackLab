@@ -593,7 +593,7 @@ def test_packing_estimator_progress_and_statistics(capfd):
 # ==========================================================
 #  Test that plotting functions run without errors
 # ==========================================================
-def test_plot_packing_3d_runs():
+def test_plot_packing_runs():
     domain = monte_carlo.PackingDomain(
         4.0 * ureg.meter, 4.0 * ureg.meter, 4.0 * ureg.meter, use_periodic_boundaries=True
     )
@@ -605,7 +605,7 @@ def test_plot_packing_3d_runs():
 
     result = monte_carlo.RSASimulator(domain, radius_sampler, options).run()
 
-    figure = result.plot_packing_3d(show=False)
+    figure = result.plot_packing(show=False)
     assert len(figure.data) == 2
 
 

@@ -246,7 +246,7 @@ def plot(
     packing_axes, correlation_axes = axes[0], axes[-1]
     figure.set_facecolor("white")
 
-    packing_figure = result.plot_packing_3d(show=False)
+    packing_figure = result.plot_packing(show=False)
     packing_figure.update_layout(title=None, margin=dict(l=0, r=0, t=0, b=0))
     image = plt.imread(BytesIO(packing_figure.to_image(format="png", width=800, height=800)))
     packing_axes.imshow(image)

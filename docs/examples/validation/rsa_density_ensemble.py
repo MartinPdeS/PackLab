@@ -38,7 +38,7 @@ for axis, target in zip(axes, (0.05, 0.10, 0.20)):
         options.maximum_attempts = 100_000
         options.maximum_consecutive_rejections = 20_000
         result = monte_carlo.RSASimulator(domain, sampler, options).run()
-        centers, partial_g = result.compute_partial_pair_correlation_function(
+        centers, partial_g = result.compute_partial_pair_correlations(
             n_bins=60,
             maximum_pairs=100_000,
         )

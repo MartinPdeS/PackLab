@@ -257,7 +257,7 @@ class ScatteringDataset(list):
             wavenumber = np.array([0.0, 2.0]) * self.k
 
         try:
-            polar, azimuth, differential = self.get_phase_function(
+            polar, azimuth, differential = self.compute_phase_function(
                 densities=structure.densities,
                 H=correlation,
                 wavenumber=wavenumber,
@@ -695,7 +695,7 @@ class ScatteringDataset(list):
         )
         return phi_evaluate, interpolated_H
 
-    def get_phase_function(
+    def compute_phase_function(
         self, densities: NDArray, H: NDArray, wavenumber: NDArray, theta_points: int = 150
     ) -> tuple[NDArray, NDArray, NDArray]:
         """

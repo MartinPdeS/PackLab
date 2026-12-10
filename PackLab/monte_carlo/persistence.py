@@ -72,7 +72,7 @@ class LoadedPackingConfiguration:
         """Non-negative particle class labels."""
         return np.asarray(self.sphere_configuration.classes_index)
 
-    def compute_partial_pair_correlation_function(
+    def compute_partial_pair_correlations(
         self, **kwargs: Any
     ) -> tuple[Any, np.ndarray]:
         """
@@ -84,7 +84,7 @@ class LoadedPackingConfiguration:
             ``n_bins``, optional ``maximum_pairs``, and ``random_seed`` forwarded to the native
             configuration method.
         """
-        centers, values = self.sphere_configuration.compute_partial_pair_correlation_function(
+        centers, values = self.sphere_configuration.compute_partial_pair_correlations(
             self.domain, **kwargs
         )
         return np.asarray(centers) * ureg.meter, np.asarray(values)

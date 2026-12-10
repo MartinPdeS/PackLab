@@ -30,7 +30,7 @@ def create_rsa_packing_figure() -> None:
     options.target_packing_fraction = 0.12
 
     result = monte_carlo.RSASimulator(domain, sampler, options).run()
-    figure = result.plot_packing_3d(show=False)
+    figure = result.plot_packing(show=False)
     figure.update_layout(title="Periodic RSA packing")
     figure.write_image(OUTPUT_DIRECTORY / "readme_rsa_packing.png", width=800, height=680, scale=2)
 
@@ -89,7 +89,7 @@ def create_metropolis_figure() -> None:
         options,
     ).run()
 
-    figure = result.plot_packing_3d(show=False)
+    figure = result.plot_packing(show=False)
     figure.update_layout(title="Hard spheres after Metropolis moves")
     figure.write_image(OUTPUT_DIRECTORY / "readme_metropolis.png", width=800, height=680, scale=2)
 

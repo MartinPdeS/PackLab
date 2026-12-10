@@ -132,10 +132,10 @@ class_i, class_j : numpy.ndarray
         // Partial g_ij(r)
         // -----------------------
         .def(
-            "compute_partial_pair_correlation_function",
+            "compute_partial_pair_correlations",
             [](const Result& r, std::size_t n_bins, std::size_t maximum_pairs, std::uint64_t random_seed)
             {
-                auto [centers, gij] = r.compute_partial_pair_correlation_function(n_bins, maximum_pairs, random_seed);
+                auto [centers, gij] = r.compute_partial_pair_correlations(n_bins, maximum_pairs, random_seed);
 
                 py::array::ShapeContainer shape({r.number_of_classes, r.number_of_classes, n_bins});
 

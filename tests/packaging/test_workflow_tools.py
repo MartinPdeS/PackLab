@@ -70,7 +70,7 @@ def test_getting_started_runs_rsa_with_continuous_radii() -> None:
     assert result.statistics.packing_fraction_geometry == pytest.approx(0.08, abs=0.001)
     assert set(result.sphere_configuration.classes_index) == {0}
     assert len(set(result.radii.magnitude)) > 1
-    centers, correlations = result.compute_partial_pair_correlation_function(n_bins=20)
+    centers, correlations = result.compute_partial_pair_correlations(n_bins=20)
     assert centers.shape == (20,)
     assert correlations.shape == (1, 1, 20)
 

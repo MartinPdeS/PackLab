@@ -33,21 +33,21 @@ def test_capped_pair_correlations_converge_for_both_particle_orders():
     classes = np.repeat([0, 1], 20)
     forward = _configuration(positions, np.full(40, 0.001), classes)
     reverse = _configuration(positions[::-1], np.full(40, 0.001), classes[::-1])
-    _, exact = forward.compute_partial_pair_correlation_function(domain, n_bins=8, maximum_pairs=0)
-    _, reversed_exact = reverse.compute_partial_pair_correlation_function(
+    _, exact = forward.compute_partial_pair_correlations(domain, n_bins=8, maximum_pairs=0)
+    _, reversed_exact = reverse.compute_partial_pair_correlations(
         domain, n_bins=8, maximum_pairs=0
     )
     np.testing.assert_array_equal(exact, reversed_exact)
     for configuration in (forward, reverse):
-        values = [configuration.compute_partial_pair_correlation_function(
+        values = [configuration.compute_partial_pair_correlations(
             domain, n_bins=8, maximum_pairs=120, random_seed=seed
         )[1] for seed in range(256)]
         averaged = np.mean(values, axis=0)
         assert np.linalg.norm(averaged - exact) / np.linalg.norm(exact) < 0.04
-        first = configuration.compute_partial_pair_correlation_function(
+        first = configuration.compute_partial_pair_correlations(
             domain, n_bins=8, maximum_pairs=120, random_seed=7
         )[1]
-        second = configuration.compute_partial_pair_correlation_function(
+        second = configuration.compute_partial_pair_correlations(
             domain, n_bins=8, maximum_pairs=120, random_seed=7
         )[1]
         np.testing.assert_array_equal(first, second)

@@ -141,7 +141,7 @@ classes_index : array-like, shape (N,)
 )doc"
         )
         .def(
-            "compute_partial_pair_correlation_function",
+            "compute_partial_pair_correlations",
             [](const std::shared_ptr<SphereConfiguration>& configuration,
                const std::shared_ptr<MCDomain>& domain,
                std::size_t n_bins,
@@ -154,7 +154,7 @@ classes_index : array-like, shape (N,)
                     maximum_class = std::max(maximum_class, class_index);
                 }
                 Result result(configuration, domain, Statistics{}, static_cast<std::size_t>(maximum_class + 1));
-                auto [centers, gij] = result.compute_partial_pair_correlation_function(n_bins, maximum_pairs, random_seed);
+                auto [centers, gij] = result.compute_partial_pair_correlations(n_bins, maximum_pairs, random_seed);
                 py::array_t<double> centers_array(centers.size(), centers.data());
                 py::array_t<double> gij_array({
                     static_cast<py::ssize_t>(maximum_class + 1),

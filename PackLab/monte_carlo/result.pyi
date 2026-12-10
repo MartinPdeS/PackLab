@@ -12,6 +12,6 @@ class PackingResult:
     def compute_partial_pair_distances(
         self, maximum_pairs: int, random_seed: int = 0
     ) -> tuple[Any, Any, Any]: ...
-    def compute_partial_pair_correlation_function(
+    def compute_partial_pair_correlations(
         self, n_bins: int, maximum_pairs: int = 1_000_000, random_seed: int = 0
     ) -> tuple[Any, Any]: ...

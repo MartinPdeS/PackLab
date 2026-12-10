@@ -37,7 +37,7 @@ class _Configuration:
     classes_index = np.array([0, 1], dtype=np.int64)
     count = 2
 
-    def compute_partial_pair_correlation_function(self, *args, **kwargs):
+    def compute_partial_pair_correlations(self, *args, **kwargs):
         return np.linspace(0.1, 0.4, 4), np.ones((2, 2, 4))
 
 
@@ -50,7 +50,7 @@ class _Binding:
     pair_correlation_centers = [0.1, 0.2]
     pair_correlation_values = [1.0, 0.8]
 
-    def compute_partial_pair_correlation_function(self, **kwargs):
+    def compute_partial_pair_correlations(self, **kwargs):
         return np.linspace(0.1, 0.4, 4), np.ones((2, 2, 4))
 
     def compute_pair_correlation_function(self, **kwargs):
@@ -70,7 +70,7 @@ def test_packing_result_properties_delegation_and_plots():
     assert result.domain is result.domain
     assert result.partial_volume_fractions.tolist() == [0.2, 0.3]
     assert result.partial_volumes.tolist() == [1.0, 2.0]
-    centers, values = result.compute_partial_pair_correlation_function(n_bins=4)
+    centers, values = result.compute_partial_pair_correlations(n_bins=4)
     assert centers.units == ureg.meter
     assert values.shape == (2, 2, 4)
     assert result.compute_pair_correlation_function(n_bins=2) == "computed"
@@ -78,16 +78,17 @@ def test_packing_result_properties_delegation_and_plots():
     assert result.pair_correlation_values.shape == (2,)
 
     figures = [
-        result.plot_centers_3d(show=False),
+        result.plot_centers(maximum_points=1, show=False),
         result.plot_radius_distribution(show=False, density=False),
         result.plot_pair_correlation(show=False),
     ]
     assert all(len(figure.axes) for figure in figures)
+    assert len(figures[0].axes[0].collections[0].get_offsets()) == 1
 
 
 def test_packing_3d_represents_each_sphere_and_box():
     result = PackingResult(_Binding())
-    figure = result.plot_packing_3d(show=False)
+    figure = result.plot_packing(show=False)
     mesh, box = figure.data
     vertices = np.column_stack((mesh.x, mesh.y, mesh.z)).reshape(2, -1, 3)
     np.testing.assert_allclose(vertices[0].max(axis=0), [0.6e6] * 3)
@@ -131,7 +132,7 @@ class _StructureConfiguration:
     classes_index = np.array([0, 2, 2], dtype=np.int64)
     radii = np.array([0.1, 0.2, 0.2]) * ureg.meter
 
-    def compute_partial_pair_correlation_function(self, **kwargs):
+    def compute_partial_pair_correlations(self, **kwargs):
         distances = np.linspace(0.1, 1.0, 8) * ureg.meter
         values = np.ones((3, 3, 8))
         return distances, values
@@ -141,8 +142,8 @@ class _StructureOwner:
     sphere_configuration = _StructureConfiguration()
     domain = _StructureDomain()
 
-    def compute_partial_pair_correlation_function(self, **kwargs):
-        return self.sphere_configuration.compute_partial_pair_correlation_function(**kwargs)
+    def compute_partial_pair_correlations(self, **kwargs):
+        return self.sphere_configuration.compute_partial_pair_correlations(**kwargs)
 
 
 def test_empirical_structure_supports_automatic_and_manual_grids():

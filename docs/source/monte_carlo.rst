@@ -64,7 +64,7 @@ box dimensions at the end of its RSA run or Metropolis sweep call. For example:
 .. code-block:: python
 
    print(result)
-   figure = result.plot_packing_3d()
+   figure = result.plot_packing()
 
 Compare the requested and achieved mixture on the same class axis:
 
@@ -88,7 +88,7 @@ Compute partial radial pair correlations directly from the result:
 
 .. code-block:: python
 
-   centers, partial_pair_correlations = result.compute_partial_pair_correlation_function(
+   centers, partial_pair_correlations = result.compute_partial_pair_correlations(
        n_bins=80,
    )
 

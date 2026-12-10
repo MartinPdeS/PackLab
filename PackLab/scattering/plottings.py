@@ -124,7 +124,7 @@ def plot_phase_function_3d(
     raise ValueError('mode must be "spherical" or "surface".')
 
 
-def plot_phase_function_2d_projection(
+def plot_phase_function_2d(
     phi: np.ndarray,
     theta: np.ndarray,
     phase_function: np.ndarray,

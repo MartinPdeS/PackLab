@@ -11,7 +11,7 @@ from PackLab.monte_carlo.diagnostics import run_metropolis_diagnostics
 from PackLab.scattering import ScatteringData, ScatteringDataset
 from PackLab.scattering.plottings import (
     _coerce_phase_function_axes,
-    plot_phase_function_2d_projection,
+    plot_phase_function_2d,
     plot_phase_function_3d,
 )
 from PackLab.units import ureg
@@ -62,14 +62,14 @@ def test_scattering_dataset_rejects_invalid_mixture_values():
     with pytest.raises(ValueError, match="non.?negative"):
         dataset.get_mu_independant(np.array([-1.0]) / ureg.meter**3)
     with pytest.raises(ValueError, match="at least 2"):
-        dataset.get_phase_function(
+        dataset.compute_phase_function(
             np.array([1.0]) / ureg.meter**3,
             H,
             wavenumber,
             theta_points=1,
         )
     with pytest.raises(ValueError, match="strictly increasing"):
-        dataset.get_phase_function(
+        dataset.compute_phase_function(
             np.array([1.0]) / ureg.meter**3,
             H,
             np.array([0.0, 2.0, 1.0]) / ureg.meter,
@@ -92,17 +92,17 @@ def test_phase_function_plot_helpers_support_both_layouts_and_modes():
     )
     assert figure_spherical.axes[0].get_title().startswith("Phase function mapped")
 
-    figure_average = plot_phase_function_2d_projection(
+    figure_average = plot_phase_function_2d(
         phi, theta, values.T, projection="azimuth_average", normalize=True
     )
     assert len(figure_average.axes[0].lines) == 1
-    figure_heatmap = plot_phase_function_2d_projection(
+    figure_heatmap = plot_phase_function_2d(
         phi, theta, values, projection="heatmap", use_magnitude=False
     )
     assert len(figure_heatmap.axes[0].images) == 1
 
     with pytest.raises(ValueError, match='projection must be'):
-        plot_phase_function_2d_projection(phi, theta, values, projection="invalid")
+        plot_phase_function_2d(phi, theta, values, projection="invalid")
     with pytest.raises(ValueError, match='mode must be'):
         plot_phase_function_3d(phi, theta, values, mode="invalid")
 

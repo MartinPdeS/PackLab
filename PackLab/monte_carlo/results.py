@@ -248,7 +248,7 @@ class PackingResult:
         """
         return self.binding.domain
 
-    def compute_partial_pair_correlation_function(self, **kwargs) -> tuple:
+    def compute_partial_pair_correlations(self, **kwargs) -> tuple:
         """
         Compute the partial pair correlation function g_ij(r).
 
@@ -266,7 +266,7 @@ class PackingResult:
             - centers (Quantity): The radial distances with units.
             - g_ij (np.ndarray): The partial pair correlation values.
         """
-        centers, g_ij = self.binding.compute_partial_pair_correlation_function(**kwargs)
+        centers, g_ij = self.binding.compute_partial_pair_correlations(**kwargs)
         return centers * ureg.meter, g_ij
 
     @cached_property
@@ -329,13 +329,13 @@ class PackingResult:
         return np.asarray(self.binding.pair_correlation_values)
 
     @post_mpl_plot
-    def plot_centers_3d(self, maximum_points_3d: int = 10_000) -> plt.Figure:
+    def plot_centers(self, maximum_points: int = 10_000) -> plt.Figure:
         """
         Plot the sphere centers in a 3D scatter plot.
 
         Parameters
         ----------
-        maximum_points_3d : int
+        maximum_points : int
             Maximum number of points to plot (subsampling if necessary).
 
         Returns
@@ -346,8 +346,8 @@ class PackingResult:
         n = self.positions.shape[0]
         random_generator = np.random.default_rng()
 
-        if n > maximum_points_3d:
-            selected = random_generator.choice(n, size=maximum_points_3d, replace=False)
+        if n > maximum_points:
+            selected = random_generator.choice(n, size=maximum_points, replace=False)
         else:
             selected = np.arange(n)
 
@@ -406,7 +406,7 @@ class PackingResult:
 
         return figure
 
-    def plot_packing_3d(self, *, show: bool = True) -> go.Figure:
+    def plot_packing(self, *, show: bool = True) -> go.Figure:
         """Show all spheres and the simulation box in an interactive 3D view.
 
         Parameters
@@ -539,7 +539,7 @@ class PackingResult:
             Figure containing the overlaid plot of all g_ij(r) curves.
         """
         # Call C++ to compute (centers, g_ij)
-        centers, g_matrix = self.binding.compute_partial_pair_correlation_function(
+        centers, g_matrix = self.binding.compute_partial_pair_correlations(
             n_bins=n_bins,
             maximum_pairs=maximum_pairs,
             random_seed=random_seed,

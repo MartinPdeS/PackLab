@@ -297,7 +297,7 @@ Result::get_uncorrelated_Cij(std::size_t n_bins) const
 }
 
 std::tuple<std::vector<double>, std::vector<std::vector<std::vector<double>>>>
-Result::compute_partial_pair_correlation_function(
+Result::compute_partial_pair_correlations(
     std::size_t n_bins,
     std::size_t maximum_pairs,
     std::uint64_t random_seed) const

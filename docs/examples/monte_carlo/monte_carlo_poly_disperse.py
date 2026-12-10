@@ -62,7 +62,7 @@ print("Accepted number fractions:", composition.number_fractions)
 # Visualise the full packing
 # --------------------------
 
-_ = result.plot_packing_3d()
+_ = result.plot_packing()
 
 # %%
 # Plot the pair correlation

@@ -161,7 +161,7 @@ def test_scattering_dataset_rejects_uncovered_wavenumbers_and_bad_shapes():
         )
 
     with pytest.raises(ValueError, match="H must have shape"):
-        dataset.get_phase_function(
+        dataset.compute_phase_function(
             densities=np.array([1.0]) / ureg.meter**3,
             H=np.zeros((1, 2, 3)),
             wavenumber=np.array([0.0, 1.0, 2.0]) / ureg.meter,
@@ -174,7 +174,7 @@ def test_phase_function_matches_independent_scattering_when_H_is_zero():
     densities = np.array([2.0]) / ureg.meter**3
     wavenumber = np.array([0.0, 1.0, 2.0]) / ureg.meter
 
-    returned_phi, theta, phase_function = dataset.get_phase_function(
+    returned_phi, theta, phase_function = dataset.compute_phase_function(
         densities=densities,
         H=np.zeros((1, 1, 3)),
         wavenumber=wavenumber,
@@ -223,7 +223,7 @@ def test_pymiesim_phase_function_integrates_to_total_scattering():
     # For one species, H = 1 doubles the differential scattering coefficient.
     expected = (2 * densities[0] * dataset[0].Csca).to("1/meter").magnitude
     total = dataset.get_mu(densities=densities, H=correlation, wavenumber=wavenumber)
-    phi, theta, differential = dataset.get_phase_function(
+    phi, theta, differential = dataset.compute_phase_function(
         densities=densities, H=correlation, wavenumber=wavenumber
     )
     differential_si = differential.to("1/meter").magnitude

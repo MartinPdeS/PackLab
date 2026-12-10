@@ -160,7 +160,7 @@ public:
             }
 
             auto [centers_i, g_matrix_i] =
-                result.compute_partial_pair_correlation_function(number_of_bins, maximum_pairs);
+                result.compute_partial_pair_correlations(number_of_bins, maximum_pairs);
 
             sample_count += 1;
 
@@ -169,12 +169,12 @@ public:
                 inferred_number_of_bins = centers.size();
 
                 if (inferred_number_of_bins == 0) {
-                    throw std::runtime_error("compute_partial_pair_correlation_function returned empty centers");
+                    throw std::runtime_error("compute_partial_pair_correlations returned empty centers");
                 }
 
                 inferred_number_of_species = g_matrix_i.size();
                 if (inferred_number_of_species == 0) {
-                    throw std::runtime_error("compute_partial_pair_correlation_function returned empty g_matrix");
+                    throw std::runtime_error("compute_partial_pair_correlations returned empty g_matrix");
                 }
 
                 for (std::size_t i = 0; i < inferred_number_of_species; ++i) {

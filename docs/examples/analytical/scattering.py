@@ -80,7 +80,7 @@ datas = scattering.compute_scattering_amplitudes(
 datas.process()
 
 
-phi, theta, phase_function = datas.get_phase_function(
+phi, theta, phase_function = datas.compute_phase_function(
     densities=py_result.densities,
     H=py_result.H,
     wavenumber=py_result.wavenumber,

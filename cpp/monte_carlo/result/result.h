@@ -94,7 +94,7 @@ public:
             - g_ij[k][i][j] is the partial pair-correlation between class i and j at bin k.
     */
     std::tuple<std::vector<double>, std::vector<std::vector<std::vector<double>>>>
-    compute_partial_pair_correlation_function(
+    compute_partial_pair_correlations(
         std::size_t n_bins,
         std::size_t maximum_pairs,
         std::uint64_t random_seed = 0

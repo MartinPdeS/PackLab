@@ -17,7 +17,7 @@ RSA and Metropolis results
    positions = result.positions       # shape: (number_of_spheres, 3)
    radii = result.radii               # shape: (number_of_spheres,)
    statistics = result.statistics
-   centers, g_ij = result.compute_partial_pair_correlation_function(n_bins=80)
+   centers, g_ij = result.compute_partial_pair_correlations(n_bins=80)
 
 ``positions`` and ``radii`` identify the actual packing. ``statistics``
 contains summary quantities such as sphere count and geometric packing
@@ -29,7 +29,7 @@ rotation and zoom; the other plotting helpers return Matplotlib figures:
 
 .. code-block:: python
 
-   figure = result.plot_packing_3d(show=False)
+   figure = result.plot_packing(show=False)
    figure.write_html("packing.html")
 
 Percus--Yevick results
