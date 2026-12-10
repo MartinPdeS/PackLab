@@ -43,6 +43,7 @@ radii = np.array([1.0]) * ureg.micrometer
 reduced_separation = np.linspace(0.0, 5.0, 500)
 cases = ((0.2, "C0", ":", "o"), (0.3, "C1", "-", "s"))
 
+# %%
 figure, axis = plt.subplots(figsize=(7, 4.5))
 for volume_fraction, colour, line_style, marker in cases:
     domain = analytical.PercusYevickDomain(

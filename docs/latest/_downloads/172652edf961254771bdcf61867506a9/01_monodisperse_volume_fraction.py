@@ -22,6 +22,7 @@ radius = 100 * ureg.nanometer
 distances = np.linspace(0.0, 1.2, 240) * ureg.micrometer
 volume_fractions = (0.05, 0.20, 0.40)
 
+# %%
 figure, axis = plt.subplots(figsize=(6.5, 4))
 for volume_fraction in volume_fractions:
     domain = analytical.PercusYevickDomain(

@@ -56,6 +56,7 @@ print(f"Metropolis acceptance rate: {statistics.acceptance_rate:.3f}")
 print(f"Completed sweeps: {statistics.completed_sweeps}")
 print(f"Packing fraction: {equilibrated_result.statistics.packing_fraction_geometry:.3f}")
 
+# %%
 figure = equilibrated_result.plot_packing_3d(show=False)
 figure.update_layout(title="Hard-sphere configuration after Metropolis equilibration")
 figure.show()

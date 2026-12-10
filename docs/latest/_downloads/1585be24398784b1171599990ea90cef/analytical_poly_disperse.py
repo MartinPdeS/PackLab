@@ -52,6 +52,7 @@ solver = analytical.PercusYevickSolver(
 result = solver.compute(distances=distances)
 
 
+# %%
 figure, ax = plt.subplots(1, 1)
 
 r = result.distances.magnitude

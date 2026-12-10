@@ -23,6 +23,8 @@ for wavelength in wavelengths:
     )
     dataset.process()
     cross_sections.append(dataset.Csca.to("nanometer**2").magnitude[0])
+
+# %%
 figure, axis = plt.subplots()
 axis.plot(wavelengths, cross_sections, "o-")
 axis.set(

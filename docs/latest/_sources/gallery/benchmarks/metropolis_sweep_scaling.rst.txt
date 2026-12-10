@@ -27,31 +27,7 @@ seed; the reported median of three runs includes sampler construction.
 These short timings measure work, not equilibration or statistical accuracy.
 Report hardware, package version, and thread settings with results.
 
-.. GENERATED FROM PYTHON SOURCE LINES 11-47
-
-
-
-.. image-sg:: /gallery/benchmarks/images/sphx_glr_metropolis_sweep_scaling_001.png
-   :alt: Metropolis sampling cost
-   :srcset: /gallery/benchmarks/images/sphx_glr_metropolis_sweep_scaling_001.png
-   :class: sphx-glr-single-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    20 sweeps, 191 spheres: median 0.0088 s
-    50 sweeps, 191 spheres: median 0.0218 s
-    100 sweeps, 191 spheres: median 0.0435 s
-    200 sweeps, 191 spheres: median 0.0868 s
-
-
-
-
-
-
-|
+.. GENERATED FROM PYTHON SOURCE LINES 11-43
 
 .. code-block:: Python
 
@@ -86,6 +62,27 @@ Report hardware, package version, and thread settings with results.
             runs.append(perf_counter() - start)
         timings.append(np.median(runs))
         print(f"{sweeps} sweeps, {initial.statistics.sphere_count} spheres: median {timings[-1]:.4f} s")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    20 sweeps, 191 spheres: median 0.0065 s
+    50 sweeps, 191 spheres: median 0.0163 s
+    100 sweeps, 191 spheres: median 0.0333 s
+    200 sweeps, 191 spheres: median 0.0659 s
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 44-49
+
+.. code-block:: Python
+
     figure, axis = plt.subplots()
     axis.plot(counts, timings, "o-")
     axis.set(xlabel="sweeps", ylabel="median wall time (s)", title="Metropolis sampling cost")
@@ -93,9 +90,20 @@ Report hardware, package version, and thread settings with results.
     figure.tight_layout()
 
 
+
+.. image-sg:: /gallery/benchmarks/images/sphx_glr_metropolis_sweep_scaling_001.png
+   :alt: Metropolis sampling cost
+   :srcset: /gallery/benchmarks/images/sphx_glr_metropolis_sweep_scaling_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.552 seconds)
+   **Total running time of the script:** (0 minutes 0.412 seconds)
 
 
 .. _sphx_glr_download_gallery_benchmarks_metropolis_sweep_scaling.py:

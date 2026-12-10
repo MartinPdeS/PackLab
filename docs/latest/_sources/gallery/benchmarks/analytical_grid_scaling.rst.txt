@@ -27,31 +27,7 @@ real-space resolution increases the high-wavenumber cutoff. The median of
 three runs is a timing measure, not an accuracy assessment. Report machine,
 software versions and thread settings when comparing measurements.
 
-.. GENERATED FROM PYTHON SOURCE LINES 11-45
-
-
-
-.. image-sg:: /gallery/benchmarks/images/sphx_glr_analytical_grid_scaling_001.png
-   :alt: Grid resolution and evaluation cost
-   :srcset: /gallery/benchmarks/images/sphx_glr_analytical_grid_scaling_001.png
-   :class: sphx-glr-single-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    451 wavenumbers: median 0.0010 s
-    901 wavenumbers: median 0.0019 s
-    1351 wavenumbers: median 0.0028 s
-    1801 wavenumbers: median 0.0037 s
-
-
-
-
-
-
-|
+.. GENERATED FROM PYTHON SOURCE LINES 11-37
 
 .. code-block:: Python
 
@@ -80,6 +56,27 @@ software versions and thread settings when comparing measurements.
         counts.append(len(grid))
         timings.append(np.median(runs))
         print(f"{len(grid)} wavenumbers: median {timings[-1]:.4f} s")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    451 wavenumbers: median 0.0007 s
+    901 wavenumbers: median 0.0015 s
+    1351 wavenumbers: median 0.0021 s
+    1801 wavenumbers: median 0.0028 s
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 38-47
+
+.. code-block:: Python
+
     figure, axis = plt.subplots()
     axis.plot(counts, timings, "o-")
     axis.set(
@@ -91,9 +88,20 @@ software versions and thread settings when comparing measurements.
     figure.tight_layout()
 
 
+
+.. image-sg:: /gallery/benchmarks/images/sphx_glr_analytical_grid_scaling_001.png
+   :alt: Grid resolution and evaluation cost
+   :srcset: /gallery/benchmarks/images/sphx_glr_analytical_grid_scaling_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.091 seconds)
+   **Total running time of the script:** (0 minutes 0.065 seconds)
 
 
 .. _sphx_glr_download_gallery_benchmarks_analytical_grid_scaling.py:

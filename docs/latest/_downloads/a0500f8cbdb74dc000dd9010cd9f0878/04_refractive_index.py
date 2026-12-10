@@ -23,6 +23,8 @@ for index in indices:
     )
     dataset.process()
     cross_sections.append(dataset.Csca.to("nanometer**2").magnitude[0])
+
+# %%
 figure, axis = plt.subplots()
 axis.plot(indices, cross_sections, "o-")
 axis.set(

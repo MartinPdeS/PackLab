@@ -100,7 +100,7 @@ Evaluate optical amplitudes for the same size classes
 Compare the azimuth-averaged differential scattering coefficients
 -----------------------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-99
+.. GENERATED FROM PYTHON SOURCE LINES 45-60
 
 .. code-block:: Python
 
@@ -118,6 +118,17 @@ Compare the azimuth-averaged differential scattering coefficients
         out=np.full_like(independent, np.nan),
         where=independent > 0,
     )
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 61-100
+
+.. code-block:: Python
 
     figure, axis = plt.subplots(figsize=(7.8, 4.5), layout="constrained")
     correlation_color = "#00747c"
@@ -173,7 +184,7 @@ Compare the azimuth-averaged differential scattering coefficients
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.115 seconds)
+   **Total running time of the script:** (0 minutes 0.083 seconds)
 
 
 .. _sphx_glr_download_gallery_scattering_02_structure_factor_phase_function.py:

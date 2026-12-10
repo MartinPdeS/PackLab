@@ -33,6 +33,8 @@ for divisor in (5, 10, 15, 20):
     counts.append(len(grid))
     timings.append(np.median(runs))
     print(f"{len(grid)} wavenumbers: median {timings[-1]:.4f} s")
+
+# %%
 figure, axis = plt.subplots()
 axis.plot(counts, timings, "o-")
 axis.set(

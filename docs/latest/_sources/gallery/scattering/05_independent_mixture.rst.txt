@@ -25,18 +25,7 @@ The independent scattering coefficient sums each cross section weighted by
 its number density. This approximation omits interference from particle
 correlations; see the structure-factor example for a correlated reference.
 
-.. GENERATED FROM PYTHON SOURCE LINES 9-38
-
-
-
-.. image-sg:: /gallery/scattering/images/sphx_glr_05_independent_mixture_001.png
-   :alt: Independent scattering at fixed total number density
-   :srcset: /gallery/scattering/images/sphx_glr_05_independent_mixture_001.png
-   :class: sphx-glr-single-img
-
-
-
-
+.. GENERATED FROM PYTHON SOURCE LINES 9-30
 
 .. code-block:: Python
 
@@ -60,6 +49,18 @@ correlations; see the structure-factor example for a correlated reference.
     for fraction in fractions:
         densities = np.array([fraction, 1 - fraction]) * total_density
         coefficients.append(dataset.get_mu_independant(densities).to("1 / meter").magnitude)
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 31-40
+
+.. code-block:: Python
+
     figure, axis = plt.subplots()
     axis.plot(fractions, coefficients, "o-")
     axis.set(
@@ -71,9 +72,20 @@ correlations; see the structure-factor example for a correlated reference.
     figure.tight_layout()
 
 
+
+.. image-sg:: /gallery/scattering/images/sphx_glr_05_independent_mixture_001.png
+   :alt: Independent scattering at fixed total number density
+   :srcset: /gallery/scattering/images/sphx_glr_05_independent_mixture_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.061 seconds)
+   **Total running time of the script:** (0 minutes 0.044 seconds)
 
 
 .. _sphx_glr_download_gallery_scattering_05_independent_mixture.py:

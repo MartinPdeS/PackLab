@@ -35,6 +35,7 @@ result = monte_carlo.RSASimulator(domain, radius_sampler, options).run()
 print(result)
 print(f"Packing fraction: {result.statistics.packing_fraction_geometry:.3f}")
 
+# %%
 figure = result.plot_packing_3d(show=False)
 figure.update_layout(title="Periodic RSA packing")
 figure.show()

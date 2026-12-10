@@ -43,6 +43,7 @@ solver = analytical.PercusYevickSolver(
 
 py_result = solver.compute(distances=distances)
 
+# %%
 fig, ax = plt.subplots(1, 1, figsize=(12, 8))
 
 K = len(particle_radii)
@@ -87,6 +88,7 @@ phi, theta, phase_function = datas.get_phase_function(
 )
 
 
+# %%
 _ = scattering.plottings.plot_phase_function_3d(
     phi=phi,
     theta=theta,

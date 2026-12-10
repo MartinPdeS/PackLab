@@ -24,7 +24,7 @@ Scattering Example: Percus Yevick Structure Factor and Phase Function
 Example of Percus Yevick structure factor computation for a polydisperse
 mixture and corresponding phase function calculation.
 
-.. GENERATED FROM PYTHON SOURCE LINES 9-66
+.. GENERATED FROM PYTHON SOURCE LINES 9-46
 
 .. code-block:: Python
 
@@ -65,6 +65,17 @@ mixture and corresponding phase function calculation.
 
     py_result = solver.compute(distances=distances)
 
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 47-67
+
+.. code-block:: Python
+
     fig, ax = plt.subplots(1, 1, figsize=(12, 8))
 
     K = len(particle_radii)
@@ -104,12 +115,12 @@ mixture and corresponding phase function calculation.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 67-69
+.. GENERATED FROM PYTHON SOURCE LINES 68-70
 
 Calculate and plot the scattering phase function
 -------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 69-98
+.. GENERATED FROM PYTHON SOURCE LINES 70-91
 
 .. code-block:: Python
 
@@ -134,6 +145,17 @@ Calculate and plot the scattering phase function
     )
 
 
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 92-100
+
+.. code-block:: Python
+
     _ = scattering.plottings.plot_phase_function_3d(
         phi=phi,
         theta=theta,
@@ -157,7 +179,7 @@ Calculate and plot the scattering phase function
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.382 seconds)
+   **Total running time of the script:** (0 minutes 1.687 seconds)
 
 
 .. _sphx_glr_download_gallery_analytical_scattering.py:

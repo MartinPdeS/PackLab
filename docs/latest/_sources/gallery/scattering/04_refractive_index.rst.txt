@@ -25,18 +25,7 @@ Change the sphere refractive index at fixed diameter, wavelength, and medium.
 The resulting cross sections describe isolated spheres, without structural
 correlations between particles.
 
-.. GENERATED FROM PYTHON SOURCE LINES 9-35
-
-
-
-.. image-sg:: /gallery/scattering/images/sphx_glr_04_refractive_index_001.png
-   :alt: Optical contrast in a medium of index 1.33
-   :srcset: /gallery/scattering/images/sphx_glr_04_refractive_index_001.png
-   :class: sphx-glr-single-img
-
-
-
-
+.. GENERATED FROM PYTHON SOURCE LINES 9-27
 
 .. code-block:: Python
 
@@ -57,6 +46,18 @@ correlations between particles.
         )
         dataset.process()
         cross_sections.append(dataset.Csca.to("nanometer**2").magnitude[0])
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 28-37
+
+.. code-block:: Python
+
     figure, axis = plt.subplots()
     axis.plot(indices, cross_sections, "o-")
     axis.set(
@@ -68,9 +69,20 @@ correlations between particles.
     figure.tight_layout()
 
 
+
+.. image-sg:: /gallery/scattering/images/sphx_glr_04_refractive_index_001.png
+   :alt: Optical contrast in a medium of index 1.33
+   :srcset: /gallery/scattering/images/sphx_glr_04_refractive_index_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.069 seconds)
+   **Total running time of the script:** (0 minutes 0.050 seconds)
 
 
 .. _sphx_glr_download_gallery_scattering_04_refractive_index.py:

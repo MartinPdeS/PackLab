@@ -25,18 +25,7 @@ Compare scattering cross sections of a fixed sphere across wavelengths in the
 same medium. This independent-particle optical calculation contains no
 packing structure or multiple scattering.
 
-.. GENERATED FROM PYTHON SOURCE LINES 9-33
-
-
-
-.. image-sg:: /gallery/scattering/images/sphx_glr_03_wavelength_sweep_001.png
-   :alt: Fixed 200 nm sphere
-   :srcset: /gallery/scattering/images/sphx_glr_03_wavelength_sweep_001.png
-   :class: sphx-glr-single-img
-
-
-
-
+.. GENERATED FROM PYTHON SOURCE LINES 9-27
 
 .. code-block:: Python
 
@@ -57,6 +46,18 @@ packing structure or multiple scattering.
         )
         dataset.process()
         cross_sections.append(dataset.Csca.to("nanometer**2").magnitude[0])
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 28-35
+
+.. code-block:: Python
+
     figure, axis = plt.subplots()
     axis.plot(wavelengths, cross_sections, "o-")
     axis.set(
@@ -66,9 +67,20 @@ packing structure or multiple scattering.
     figure.tight_layout()
 
 
+
+.. image-sg:: /gallery/scattering/images/sphx_glr_03_wavelength_sweep_001.png
+   :alt: Fixed 200 nm sphere
+   :srcset: /gallery/scattering/images/sphx_glr_03_wavelength_sweep_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.065 seconds)
+   **Total running time of the script:** (0 minutes 0.047 seconds)
 
 
 .. _sphx_glr_download_gallery_scattering_03_wavelength_sweep.py:

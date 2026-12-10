@@ -25,28 +25,7 @@ Periodic boundaries identify opposite faces of the simulation box. They are a
 good default when measuring bulk quantities because a sphere near one face
 interacts with spheres near the opposing face.
 
-.. GENERATED FROM PYTHON SOURCE LINES 9-37
-
-
-
-.. image-sg:: /gallery/monte_carlo/images/sphx_glr_02_periodic_boundaries_001.png
-   :alt: Periodic RSA configuration, RSA centers (subsampled)
-   :srcset: /gallery/monte_carlo/images/sphx_glr_02_periodic_boundaries_001.png
-   :class: sphx-glr-single-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Accepted 885 spheres at phi=0.100.
-
-
-
-
-
-
-|
+.. GENERATED FROM PYTHON SOURCE LINES 9-35
 
 .. code-block:: Python
 
@@ -76,13 +55,41 @@ interacts with spheres near the opposing face.
         f"phi={result.statistics.packing_fraction_geometry:.3f}."
     )
 
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Accepted 885 spheres at phi=0.100.
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 36-38
+
+.. code-block:: Python
+
     figure = result.plot_centers_3d(show=False)
     _ = figure.suptitle("Periodic RSA configuration")
 
 
+
+.. image-sg:: /gallery/monte_carlo/images/sphx_glr_02_periodic_boundaries_001.png
+   :alt: Periodic RSA configuration, RSA centers (subsampled)
+   :srcset: /gallery/monte_carlo/images/sphx_glr_02_periodic_boundaries_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.072 seconds)
+   **Total running time of the script:** (0 minutes 0.055 seconds)
 
 
 .. _sphx_glr_download_gallery_monte_carlo_02_periodic_boundaries.py:

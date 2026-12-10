@@ -101,12 +101,24 @@ Plot the polarisation-resolved amplitudes for one diameter
 Compare scattering cross sections across the diameter grid
 -----------------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-56
+.. GENERATED FROM PYTHON SOURCE LINES 41-44
 
 .. code-block:: Python
 
 
     dataset.process()
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 45-58
+
+.. code-block:: Python
+
     figure, axis = plt.subplots(figsize=(6, 4))
     _ = axis.plot(
         diameters.to("nanometer").magnitude,
@@ -135,7 +147,7 @@ Compare scattering cross sections across the diameter grid
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.116 seconds)
+   **Total running time of the script:** (0 minutes 0.081 seconds)
 
 
 .. _sphx_glr_download_gallery_scattering_01_single_particle_amplitudes.py:

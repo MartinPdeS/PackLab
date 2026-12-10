@@ -31,31 +31,7 @@ verify convergence separately before using it in a scientific calculation.
 The reported median of seven runs includes result construction. Timings depend
 on hardware, compiler, package versions and thread settings.
 
-.. GENERATED FROM PYTHON SOURCE LINES 15-62
-
-
-
-.. image-sg:: /gallery/benchmarks/images/sphx_glr_analytical_species_scaling_001.png
-   :alt: Percus--Yevick mixture-size scaling
-   :srcset: /gallery/benchmarks/images/sphx_glr_analytical_species_scaling_001.png
-   :class: sphx-glr-single-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    1 classes, 901 wavenumbers: 0.0015 s
-    2 classes, 901 wavenumbers: 0.0019 s
-    4 classes, 901 wavenumbers: 0.0032 s
-    8 classes, 901 wavenumbers: 0.0086 s
-
-
-
-
-
-
-|
+.. GENERATED FROM PYTHON SOURCE LINES 15-53
 
 .. code-block:: Python
 
@@ -97,6 +73,26 @@ on hardware, compiler, package versions and thread settings.
         medians.append(np.median(timings))
         print(f"{count} classes, {len(wavenumber)} wavenumbers: {medians[-1]:.4f} s")
 
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    1 classes, 901 wavenumbers: 0.0012 s
+    2 classes, 901 wavenumbers: 0.0014 s
+    4 classes, 901 wavenumbers: 0.0022 s
+    8 classes, 901 wavenumbers: 0.0052 s
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 54-63
+
+.. code-block:: Python
+
     figure, axis = plt.subplots()
     axis.plot(class_counts, medians, "o-")
     axis.set(
@@ -108,9 +104,20 @@ on hardware, compiler, package versions and thread settings.
     figure.tight_layout()
 
 
+
+.. image-sg:: /gallery/benchmarks/images/sphx_glr_analytical_species_scaling_001.png
+   :alt: Percus--Yevick mixture-size scaling
+   :srcset: /gallery/benchmarks/images/sphx_glr_analytical_species_scaling_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.187 seconds)
+   **Total running time of the script:** (0 minutes 0.129 seconds)
 
 
 .. _sphx_glr_download_gallery_benchmarks_analytical_species_scaling.py:

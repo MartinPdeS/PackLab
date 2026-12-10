@@ -28,36 +28,7 @@ Fourier convergence slower. This assesses numerical resolution of one model;
 it does not imply that irreversible RSA is equivalent to the equilibrium
 Percus--Yevick reference.
 
-.. GENERATED FROM PYTHON SOURCE LINES 12-63
-
-
-
-.. image-sg:: /gallery/validation/images/sphx_glr_percus_yevick_regime_convergence_001.png
-   :alt: Maximum change under grid refinement
-   :srcset: /gallery/validation/images/sphx_glr_percus_yevick_regime_convergence_001.png
-   :class: sphx-glr-single-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    volume fraction=0.05, size ratio=1.5: max change=2.67e-06
-    volume fraction=0.05, size ratio=2.0: max change=3.56e-06
-    volume fraction=0.05, size ratio=3.0: max change=5.33e-06
-    volume fraction=0.20, size ratio=1.5: max change=4.13e-06
-    volume fraction=0.20, size ratio=2.0: max change=5.5e-06
-    volume fraction=0.20, size ratio=3.0: max change=8.18e-06
-    volume fraction=0.35, size ratio=1.5: max change=6.81e-06
-    volume fraction=0.35, size ratio=2.0: max change=9.07e-06
-    volume fraction=0.35, size ratio=3.0: max change=1.34e-05
-
-
-
-
-
-
-|
+.. GENERATED FROM PYTHON SOURCE LINES 12-50
 
 .. code-block:: Python
 
@@ -99,6 +70,31 @@ Percus--Yevick reference.
                 f"max change={errors[row, column]:.3g}"
             )
 
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    volume fraction=0.05, size ratio=1.5: max change=2.67e-06
+    volume fraction=0.05, size ratio=2.0: max change=3.56e-06
+    volume fraction=0.05, size ratio=3.0: max change=5.33e-06
+    volume fraction=0.20, size ratio=1.5: max change=4.13e-06
+    volume fraction=0.20, size ratio=2.0: max change=5.5e-06
+    volume fraction=0.20, size ratio=3.0: max change=8.18e-06
+    volume fraction=0.35, size ratio=1.5: max change=6.81e-06
+    volume fraction=0.35, size ratio=2.0: max change=9.07e-06
+    volume fraction=0.35, size ratio=3.0: max change=1.34e-05
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 51-64
+
+.. code-block:: Python
+
     figure, axis = plt.subplots()
     image = axis.imshow(errors, origin="lower", aspect="auto")
     axis.set(
@@ -114,9 +110,20 @@ Percus--Yevick reference.
     figure.tight_layout()
 
 
+
+.. image-sg:: /gallery/validation/images/sphx_glr_percus_yevick_regime_convergence_001.png
+   :alt: Maximum change under grid refinement
+   :srcset: /gallery/validation/images/sphx_glr_percus_yevick_regime_convergence_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.229 seconds)
+   **Total running time of the script:** (0 minutes 0.176 seconds)
 
 
 .. _sphx_glr_download_gallery_validation_percus_yevick_regime_convergence.py:

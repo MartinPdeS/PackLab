@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:00.427** total execution time for 5 files **from gallery/scattering**:
+**00:00.305** total execution time for 5 files **from gallery/scattering**:
 
 .. container::
 
@@ -32,18 +32,18 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
-   * - :ref:`sphx_glr_gallery_scattering_01_single_particle_amplitudes.py` (``01_single_particle_amplitudes.py``)
-     - 00:00.116
-     - 0.0
    * - :ref:`sphx_glr_gallery_scattering_02_structure_factor_phase_function.py` (``02_structure_factor_phase_function.py``)
-     - 00:00.115
+     - 00:00.083
+     - 0.0
+   * - :ref:`sphx_glr_gallery_scattering_01_single_particle_amplitudes.py` (``01_single_particle_amplitudes.py``)
+     - 00:00.081
      - 0.0
    * - :ref:`sphx_glr_gallery_scattering_04_refractive_index.py` (``04_refractive_index.py``)
-     - 00:00.069
+     - 00:00.050
      - 0.0
    * - :ref:`sphx_glr_gallery_scattering_03_wavelength_sweep.py` (``03_wavelength_sweep.py``)
-     - 00:00.065
+     - 00:00.047
      - 0.0
    * - :ref:`sphx_glr_gallery_scattering_05_independent_mixture.py` (``05_independent_mixture.py``)
-     - 00:00.061
+     - 00:00.044
      - 0.0

@@ -26,18 +26,7 @@ volume fraction fixed. Number fraction is not volume fraction: large spheres
 contribute more volume per particle. These curves are equilibrium
 Percus--Yevick references, not RSA configurations.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-35
-
-
-
-.. image-sg:: /gallery/analytical/images/sphx_glr_03_binary_composition_001.png
-   :alt: Effect of mixture composition
-   :srcset: /gallery/analytical/images/sphx_glr_03_binary_composition_001.png
-   :class: sphx-glr-single-img
-
-
-
-
+.. GENERATED FROM PYTHON SOURCE LINES 10-18
 
 .. code-block:: Python
 
@@ -48,6 +37,18 @@ Percus--Yevick references, not RSA configurations.
 
     radii = np.array([0.1, 0.2]) * ureg.micrometer
     distances = np.linspace(0, 1.5, 200) * ureg.micrometer
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 19-37
+
+.. code-block:: Python
+
     figure, axis = plt.subplots()
     for small_fraction in (0.25, 0.5, 0.75):
         domain = analytical.PercusYevickDomain(
@@ -68,9 +69,20 @@ Percus--Yevick references, not RSA configurations.
     figure.tight_layout()
 
 
+
+.. image-sg:: /gallery/analytical/images/sphx_glr_03_binary_composition_001.png
+   :alt: Effect of mixture composition
+   :srcset: /gallery/analytical/images/sphx_glr_03_binary_composition_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.091 seconds)
+   **Total running time of the script:** (0 minutes 0.070 seconds)
 
 
 .. _sphx_glr_download_gallery_analytical_03_binary_composition.py:

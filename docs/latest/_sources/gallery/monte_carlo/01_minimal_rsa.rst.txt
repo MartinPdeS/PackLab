@@ -25,24 +25,7 @@ This example creates a small periodic RSA packing from a uniform radius
 distribution. It then visualises the complete three-dimensional
 accepted sphere configuration.
 
-.. GENERATED FROM PYTHON SOURCE LINES 9-41
-
-
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    PackingResult(source='rsa', spheres=1160, achieved_volume_fraction=0.0800063, stop_reason='target_packing_fraction', target_reached=True)
-    Packing fraction: 0.080
-
-
-
-
-
-
-|
+.. GENERATED FROM PYTHON SOURCE LINES 9-38
 
 .. code-block:: Python
 
@@ -75,14 +58,38 @@ accepted sphere configuration.
     print(result)
     print(f"Packing fraction: {result.statistics.packing_fraction_geometry:.3f}")
 
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    PackingResult(source='rsa', spheres=1160, achieved_volume_fraction=0.0800063, stop_reason='target_packing_fraction', target_reached=True)
+    Packing fraction: 0.080
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 39-42
+
+.. code-block:: Python
+
     figure = result.plot_packing_3d(show=False)
     figure.update_layout(title="Periodic RSA packing")
     figure.show()
 
 
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.168 seconds)
+   **Total running time of the script:** (0 minutes 0.188 seconds)
 
 
 .. _sphx_glr_download_gallery_monte_carlo_01_minimal_rsa.py:

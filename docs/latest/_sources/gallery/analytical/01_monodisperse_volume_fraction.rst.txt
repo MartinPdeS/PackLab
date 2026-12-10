@@ -49,7 +49,7 @@ Percus--Yevick calculation; it is not an RSA packing trajectory.
 Solve a one-radius fluid for several volume fractions
 -----------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 20-53
+.. GENERATED FROM PYTHON SOURCE LINES 20-25
 
 .. code-block:: Python
 
@@ -57,6 +57,17 @@ Solve a one-radius fluid for several volume fractions
     radius = 100 * ureg.nanometer
     distances = np.linspace(0.0, 1.2, 240) * ureg.micrometer
     volume_fractions = (0.05, 0.20, 0.40)
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 26-54
+
+.. code-block:: Python
 
     figure, axis = plt.subplots(figsize=(6.5, 4))
     for volume_fraction in volume_fractions:
@@ -101,7 +112,7 @@ Solve a one-radius fluid for several volume fractions
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.136 seconds)
+   **Total running time of the script:** (0 minutes 0.105 seconds)
 
 
 .. _sphx_glr_download_gallery_analytical_01_monodisperse_volume_fraction.py:
