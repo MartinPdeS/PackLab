@@ -5,6 +5,9 @@ from PackLab.monte_carlo.simulator import PackingConfiguration
 
 
 class MetropolisOptions:
+    def __init__(
+        self, *, random_seed: int = ..., number_of_sweeps: int = ..., maximum_displacement: Any = ...
+    ) -> None: ...
     random_seed: int
     number_of_sweeps: int
     maximum_displacement: Any

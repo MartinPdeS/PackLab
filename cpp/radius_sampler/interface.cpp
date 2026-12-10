@@ -2,6 +2,8 @@
 #include <pybind11/numpy.h>
 #include <pybind11/stl.h>
 #include <pybind11/pybind11.h>
+#include <cmath>
+#include <numeric>
 #include <sstream>
 
 #include "pint/pint.h"
@@ -288,6 +290,37 @@ weights : array-like, shape (n,)
             py::arg("radii"),
             py::arg("weights"),
             "Create a discrete radius sampler."
+        )
+        .def_static(
+            "from_number_fractions",
+            [](const py::object& radii, const std::vector<double>& number_fractions) {
+                const auto radii_m = to_vector_units(radii, "meter");
+
+                if (radii_m.size() != number_fractions.size()) {
+                    throw py::value_error("radii and number_fractions must have the same length.");
+                }
+
+                const double total = std::accumulate(number_fractions.begin(), number_fractions.end(), 0.0);
+
+                if (!std::isfinite(total) || std::abs(total - 1.0) > 1e-7) {
+                    throw py::value_error("number_fractions must sum to one.");
+                }
+
+                return std::make_shared<Discrete>(radii_m, number_fractions);
+            },
+            py::kw_only(),
+            py::arg("radii"),
+            py::arg("number_fractions"),
+            R"doc(Create a sampler from the number fraction of each proposed radius class.
+
+Parameters
+----------
+radii : length quantity, shape (n,)
+    Positive particle radii.
+number_fractions : array-like, shape (n,)
+    Nonnegative probabilities by particle count, summing to one within 1e-7.
+    RSA rejection can change the fractions in the accepted packing.
+)doc"
         )
         .def("__repr__", [](const Discrete& self) {
             return "<DiscreteRadiusSampler bins=" + std::to_string(self.number_of_bins()) + ">";

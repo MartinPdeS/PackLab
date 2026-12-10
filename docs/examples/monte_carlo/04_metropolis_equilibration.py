@@ -28,10 +28,11 @@ domain = monte_carlo.PackingDomain(
 )
 radius_sampler = samplers.ConstantRadiusSampler(150 * ureg.nanometer, bins=1)
 
-rsa_options = monte_carlo.RSAOptions()
-rsa_options.random_seed = 12
-rsa_options.maximum_attempts = 50_000
-rsa_options.target_packing_fraction = 0.08
+rsa_options = monte_carlo.RSAOptions(
+    random_seed=12,
+    maximum_attempts=50_000,
+    target_packing_fraction=0.08,
+)
 initial_result = monte_carlo.RSASimulator(domain, radius_sampler, rsa_options).run()
 
 
@@ -39,22 +40,22 @@ initial_result = monte_carlo.RSASimulator(domain, radius_sampler, rsa_options).r
 # Equilibrate with fixed-volume Metropolis sampling
 # -------------------------------------------------
 
-metropolis_options = monte_carlo.MetropolisOptions()
-metropolis_options.random_seed = 34
-metropolis_options.number_of_sweeps = 500
-metropolis_options.maximum_displacement = 50 * ureg.nanometer
+metropolis_options = monte_carlo.MetropolisOptions(
+    random_seed=34,
+    number_of_sweeps=500,
+    maximum_displacement=50 * ureg.nanometer,
+)
 
-simulator = monte_carlo.MetropolisSimulator(
-    domain,
-    initial_result.sphere_configuration,
-    metropolis_options,
+simulator = monte_carlo.MetropolisSimulator.from_packing(
+    packing=initial_result,
+    options=metropolis_options,
 )
 equilibrated_result = simulator.run()
 
 statistics = simulator.statistics
 print(f"Metropolis acceptance rate: {statistics.acceptance_rate:.3f}")
 print(f"Completed sweeps: {statistics.completed_sweeps}")
-print(f"Packing fraction: {equilibrated_result.statistics.packing_fraction_geometry:.3f}")
+print(f"Packing fraction: {equilibrated_result.achieved_volume_fraction:.3f}")
 
 # %%
 figure = equilibrated_result.plot_packing_3d(show=False)

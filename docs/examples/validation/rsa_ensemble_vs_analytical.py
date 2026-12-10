@@ -32,7 +32,7 @@ domain = monte_carlo.PackingDomain(
     36.0 * ureg.micrometer,
     use_periodic_boundaries=True,
 )
-sampler = samplers.DiscreteRadiusSampler(radii=radii, weights=number_fractions)
+sampler = samplers.DiscreteRadiusSampler.from_number_fractions(radii=radii, number_fractions=number_fractions)
 
 options = monte_carlo.RSAOptions()
 options.random_seed = 2026

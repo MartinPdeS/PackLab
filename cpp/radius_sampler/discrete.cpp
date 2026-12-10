@@ -16,7 +16,7 @@ Discrete::Discrete(std::vector<double> _radii, std::vector<double> weights)
         throw std::invalid_argument("weights must match radii size.");
 
     for (double r : radii) {
-        if (r <= 0.0)
+        if (!std::isfinite(r) || r <= 0.0)
             throw std::invalid_argument("radii must be positive.");
 
         maximum_radius = std::max(maximum_radius, r);
@@ -24,12 +24,12 @@ Discrete::Discrete(std::vector<double> _radii, std::vector<double> weights)
 
     double weight_sum = 0.0;
     for (double w : weights) {
-        if (w < 0.0)
+        if (!std::isfinite(w) || w < 0.0)
             throw std::invalid_argument("weights must be >= 0.");
         weight_sum += w;
     }
 
-    if (weight_sum <= 0.0)
+    if (!std::isfinite(weight_sum) || weight_sum <= 0.0)
         throw std::invalid_argument("weights must sum to a positive value.");
 
     // NEW: store normalized weights for to_bins()

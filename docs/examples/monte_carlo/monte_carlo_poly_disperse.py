@@ -33,17 +33,18 @@ domain = monte_carlo.PackingDomain(
     use_periodic_boundaries=True
 )
 
-radius_sampler = samplers.DiscreteRadiusSampler(
+radius_sampler = samplers.DiscreteRadiusSampler.from_number_fractions(
     radii=[0.1, 0.2] * ureg.millimeter,
-    weights=[0.5, 0.5],
+    number_fractions=[0.5, 0.5],
 )
 
-options = monte_carlo.RSAOptions()
-options.random_seed = 123
-options.maximum_attempts = 150_000
-options.maximum_consecutive_rejections = 20_000
-options.target_packing_fraction = 0.15
-options.minimum_center_separation_addition = 0.0
+options = monte_carlo.RSAOptions(
+    random_seed=123,
+    maximum_attempts=150_000,
+    maximum_consecutive_rejections=20_000,
+    target_packing_fraction=0.15,
+    minimum_center_separation_addition=0.0,
+)
 
 rsa_simulator = monte_carlo.RSASimulator(
     domain=domain,
@@ -53,7 +54,9 @@ rsa_simulator = monte_carlo.RSASimulator(
 
 result = rsa_simulator.run()
 
-result.statistics.print()
+composition = result.composition
+print("Requested number fractions:", composition.requested_number_fractions)
+print("Accepted number fractions:", composition.number_fractions)
 
 # %%
 # Visualise the full packing

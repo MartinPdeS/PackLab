@@ -9,6 +9,16 @@ namespace py = pybind11;
 
 namespace {
 
+void set_maximum_displacement(MetropolisOptions& options, const py::object& value) {
+    const double displacement = to_meters_strict(value);
+
+    if (!(displacement > 0.0) || !std::isfinite(displacement)) {
+        throw std::invalid_argument("maximum_displacement must be finite and positive.");
+    }
+
+    options.maximum_displacement = displacement;
+}
+
 py::object run_and_wrap(MetropolisSimulator& simulator) {
     auto cpp_result = simulator.run();
     py::object result_class = py::module_::import("PackLab.monte_carlo.results").attr("PackingResult");
@@ -48,7 +58,24 @@ Numerical settings for fixed-volume hard-sphere Metropolis sampling.
 The maximum displacement is the maximum absolute displacement proposed along
 each coordinate in one move.  Tune it to obtain a practical acceptance rate.
 )doc")
-        .def(py::init<>())
+        .def(
+            py::init([](std::uint64_t random_seed, std::size_t number_of_sweeps, const py::object& maximum_displacement) {
+                MetropolisOptions options;
+                options.random_seed = random_seed;
+                options.number_of_sweeps = number_of_sweeps;
+
+                if (!maximum_displacement.is_none()) {
+                    set_maximum_displacement(options, maximum_displacement);
+                }
+
+                return options;
+            }),
+            py::kw_only(),
+            py::arg("random_seed") = MetropolisOptions{}.random_seed,
+            py::arg("number_of_sweeps") = MetropolisOptions{}.number_of_sweeps,
+            py::arg("maximum_displacement") = py::none(),
+            "Configure the seed, sweep count, and optional length-valued displacement."
+        )
         .def_readwrite("random_seed", &MetropolisOptions::random_seed)
         .def_readwrite("number_of_sweeps", &MetropolisOptions::number_of_sweeps)
         .def_property(
@@ -56,13 +83,7 @@ each coordinate in one move.  Tune it to obtain a practical acceptance rate.
             [](const MetropolisOptions& options) {
                 return meters_quantity_with_ureg(get_shared_ureg(), options.maximum_displacement);
             },
-            [](MetropolisOptions& options, const py::object& value) {
-                const double displacement = to_meters_strict(value);
-                if (!(displacement > 0.0) || !std::isfinite(displacement)) {
-                    throw std::invalid_argument("maximum_displacement must be finite and positive.");
-                }
-                options.maximum_displacement = displacement;
-            },
+            &set_maximum_displacement,
             "pint.Quantity: Maximum absolute displacement along each coordinate."
         )
         .def("__repr__", [](const MetropolisOptions& options) {

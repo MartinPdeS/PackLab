@@ -1,4 +1,5 @@
 from typing import Any
+from numpy.typing import ArrayLike
 
 class RadiusSampler:
     @property
@@ -28,4 +29,6 @@ class LogNormalRadiusSampler(RadiusSampler):
     ) -> None: ...
 
 class DiscreteRadiusSampler(RadiusSampler):
+    @staticmethod
+    def from_number_fractions(*, radii: Any, number_fractions: ArrayLike) -> DiscreteRadiusSampler: ...
     def __init__(self, radii: Any, weights: Any) -> None: ...

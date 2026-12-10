@@ -166,6 +166,22 @@ def test_discrete_to_bins_returns_normalized_weights_and_original_radii():
     assert np.allclose(weights_out, np.array([0.5, 0.5]), rtol=0.0, atol=1e-12)
 
 
+def test_discrete_from_number_fractions_preserves_composition():
+    radii = [75, 140] * ureg.nanometer
+    sampler = samplers.DiscreteRadiusSampler.from_number_fractions(radii=radii, number_fractions=[0.7, 0.3])
+    sampled_radii, fractions = sampler.to_bins()
+    np.testing.assert_allclose(_as_meters_1d(sampled_radii), radii.to("meter").magnitude, atol=0)
+    np.testing.assert_allclose(fractions, [0.7, 0.3])
+
+
+@pytest.mark.parametrize("fractions", [[7, 3], [1], [-0.1, 1.1], [np.nan, 0], [np.inf, 0]])
+def test_discrete_from_number_fractions_rejects_invalid_composition(fractions):
+    with pytest.raises(ValueError):
+        samplers.DiscreteRadiusSampler.from_number_fractions(
+            radii=[75, 140] * ureg.nanometer, number_fractions=fractions
+        )
+
+
 def test_discrete_rejects_mismatched_lengths():
     particle_radii = np.array([1.0, 2.0]) * ureg.micrometer
     weights_in = np.array([1.0], dtype=float)

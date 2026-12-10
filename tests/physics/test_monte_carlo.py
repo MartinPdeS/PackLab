@@ -347,10 +347,10 @@ def test_metropolis_from_packing_preserves_the_snapshot():
     rsa_options = monte_carlo.RSAOptions(random_seed=42, maximum_attempts=1000, maximum_spheres=20)
     packing = monte_carlo.RSASimulator(domain=domain, radius_sampler=sampler, options=rsa_options).run()
     initial_positions = packing.positions.magnitude.copy()
-    options = monte_carlo.MetropolisOptions()
-    options.random_seed = 42
-    options.number_of_sweeps = 2
-    options.maximum_displacement = 50 * ureg.nanometer
+    options = monte_carlo.MetropolisOptions(
+        random_seed=42, number_of_sweeps=2, maximum_displacement=50 * ureg.nanometer
+    )
+    assert options.maximum_displacement.to("nanometer").magnitude == pytest.approx(50)
     simulator = monte_carlo.MetropolisSimulator.from_packing(packing=packing, options=options)
     equilibrated = simulator.run()
 
@@ -360,6 +360,7 @@ def test_metropolis_from_packing_preserves_the_snapshot():
     assert simulator.statistics.attempted_moves == 2 * len(initial_positions)
     np.testing.assert_array_equal(packing.positions.magnitude, initial_positions)
     np.testing.assert_array_equal(equilibrated.composition.counts, packing.composition.counts)
+    np.testing.assert_array_equal(equilibrated.radii.magnitude, packing.radii.magnitude)
     assert equilibrated.composition.requested_number_fractions is None
 
 
