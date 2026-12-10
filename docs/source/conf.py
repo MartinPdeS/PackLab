@@ -29,6 +29,7 @@ globals().update(
         gallery_options={"capture_repr": (), "image_scrapers": ("matplotlib", "gallery_plotly.scrape_figures")},
         logo_text="",
         logo_alt_text=f"{package_name} hard-sphere packing logo",
+        html_theme_options={"logo": {"image_dark": "../images/logo-dark.svg"}},
         html_css_files=["layout.css"],
         autodoc_default_options={
             "members": True,

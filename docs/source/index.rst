@@ -1,5 +1,4 @@
-PackLab documentation
-=====================
+.. title:: PackLab documentation
 
 Explore structure in three-dimensional hard-sphere systems. Compute a Percus–Yevick equilibrium reference, generate an irreversible RSA packing, or equilibrate a configuration with Metropolis moves.
 

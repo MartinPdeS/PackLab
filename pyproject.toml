@@ -68,7 +68,7 @@ release = ["martinpdes-maintenance==0.2.5"]
 testing = ["martinpdes-maintenance[testing]==0.2.5"]
 
 documentation = [
-    "MartinPdeS-docs==0.6.1",
+    "MartinPdeS-docs",
     "kaleido>=1",
     "PyMieSim>=6.0.4,<6.1",
 ]
