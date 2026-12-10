@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:01.016** total execution time for 6 files **from gallery/benchmarks**:
+**00:01.823** total execution time for 6 files **from gallery/benchmarks**:
 
 .. container::
 
@@ -33,20 +33,20 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_benchmarks_metropolis_sweep_scaling.py` (``metropolis_sweep_scaling.py``)
-     - 00:00.425
+     - 00:00.739
      - 0.0
    * - :ref:`sphx_glr_gallery_benchmarks_analytical_distance_scaling.py` (``analytical_distance_scaling.py``)
-     - 00:00.273
+     - 00:00.471
      - 0.0
    * - :ref:`sphx_glr_gallery_benchmarks_analytical_species_scaling.py` (``analytical_species_scaling.py``)
-     - 00:00.128
-     - 0.0
-   * - :ref:`sphx_glr_gallery_benchmarks_rsa_box_scaling.py` (``rsa_box_scaling.py``)
-     - 00:00.070
+     - 00:00.240
      - 0.0
    * - :ref:`sphx_glr_gallery_benchmarks_analytical_grid_scaling.py` (``analytical_grid_scaling.py``)
-     - 00:00.068
+     - 00:00.131
+     - 0.0
+   * - :ref:`sphx_glr_gallery_benchmarks_rsa_box_scaling.py` (``rsa_box_scaling.py``)
+     - 00:00.129
      - 0.0
    * - :ref:`sphx_glr_gallery_benchmarks_rsa_density_scaling.py` (``rsa_density_scaling.py``)
-     - 00:00.052
+     - 00:00.114
      - 0.0
