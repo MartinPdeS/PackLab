@@ -1,6 +1,7 @@
 """Sphinx configuration for PackLab documentation."""
 
 import os
+import sys
 from pathlib import Path
 
 from martinpdes_docs import configure
@@ -8,6 +9,8 @@ from martinpdes_docs import configure
 
 package_name = "PackLab"
 docs_source = Path(__file__).resolve().parent
+
+sys.path.insert(0, str(docs_source))
 
 # Validation examples use this root to locate manuscript reference data.
 os.environ["PACKLAB_DOCS_ROOT"] = str(docs_source.parent)
@@ -23,7 +26,7 @@ globals().update(
         favicon="_static/packlab-favicon.png",
         prefer_installed_package=True,
         gallery_default_thumb=str(docs_source / "_static" / "gallery-default.png"),
-        gallery_options={"capture_repr": ()},
+        gallery_options={"capture_repr": (), "image_scrapers": ("matplotlib", "gallery_plotly.scrape_figures")},
         logo_text="",
         logo_alt_text=f"{package_name} hard-sphere packing logo",
         html_css_files=["layout.css"],
