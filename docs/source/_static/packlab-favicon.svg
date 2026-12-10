@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="5 6 148 148" role="img" aria-labelledby="title">
+  <title id="title">PackLab favicon</title>
+  <circle cx="79" cy="80" r="68" fill="#13273b" stroke="#e5a165" stroke-width="8"/>
+  <g fill="#e5a165">
+    <circle cx="59" cy="54" r="17"/>
+    <circle cx="97" cy="53" r="16"/>
+    <circle cx="80" cy="88" r="19"/>
+    <circle cx="46" cy="90" r="9"/>
+    <circle cx="109" cy="87" r="7"/>
+    <circle cx="54" cy="111" r="11"/>
+    <circle cx="104" cy="110" r="9"/>
+    <circle cx="81" cy="122" r="7"/>
+  </g>
+</svg>
