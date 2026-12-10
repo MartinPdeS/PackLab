@@ -30,6 +30,13 @@ log-normal, and discrete distributions.
        bins=4,
    )
 
+For a discrete mixture, specify the fraction of proposed particles in each
+radius class. For example, a 70:30 mixture by count uses
+``DiscreteRadiusSampler.from_number_fractions(radii=[75, 140] * ureg.nanometer,
+number_fractions=[0.7, 0.3])`` from ``PackLab.samplers``. The fractions must sum
+to one. For relative weights such as counts from a histogram, use
+``DiscreteRadiusSampler(radii=..., weights=...)``.
+
 Run RSA
 -------
 
@@ -118,10 +125,11 @@ sphere overlap. It preserves the number of particles, radii, and class labels.
 
 .. code-block:: python
 
-   metropolis_options = monte_carlo.MetropolisOptions()
-   metropolis_options.random_seed = 42
-   metropolis_options.number_of_sweeps = 1_000
-   metropolis_options.maximum_displacement = 50 * ureg.nanometer
+   metropolis_options = monte_carlo.MetropolisOptions(
+       random_seed=42,
+       number_of_sweeps=1_000,
+       maximum_displacement=50 * ureg.nanometer,
+   )
 
    simulator = monte_carlo.MetropolisSimulator.from_packing(
        packing=result,

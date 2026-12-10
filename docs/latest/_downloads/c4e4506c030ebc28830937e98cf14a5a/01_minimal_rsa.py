@@ -24,16 +24,17 @@ radius_sampler = samplers.UniformRadiusSampler(
     bins=8,
 )
 
-options = monte_carlo.RSAOptions()
-options.random_seed = 12
-options.maximum_attempts = 20_000
-options.maximum_consecutive_rejections = 5_000
-options.target_packing_fraction = 0.08
+options = monte_carlo.RSAOptions(
+    random_seed=12,
+    maximum_attempts=20_000,
+    maximum_consecutive_rejections=5_000,
+    target_packing_fraction=0.08,
+)
 
 result = monte_carlo.RSASimulator(domain, radius_sampler, options).run()
 
 print(result)
-print(f"Packing fraction: {result.statistics.packing_fraction_geometry:.3f}")
+print(f"Packing fraction: {result.achieved_volume_fraction:.3f}")
 
 # %%
 figure = result.plot_packing_3d(show=False)

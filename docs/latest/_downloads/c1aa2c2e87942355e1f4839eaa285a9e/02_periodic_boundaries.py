@@ -19,17 +19,18 @@ domain = monte_carlo.PackingDomain(
 )
 radius_sampler = samplers.ConstantRadiusSampler(150 * ureg.nanometer, bins=1)
 
-options = monte_carlo.RSAOptions()
-options.random_seed = 8
-options.maximum_attempts = 30_000
-options.maximum_consecutive_rejections = 8_000
-options.target_packing_fraction = 0.10
+options = monte_carlo.RSAOptions(
+    random_seed=8,
+    maximum_attempts=30_000,
+    maximum_consecutive_rejections=8_000,
+    target_packing_fraction=0.10,
+)
 
 result = monte_carlo.RSASimulator(domain, radius_sampler, options).run()
 
 print(
     f"Accepted {result.statistics.sphere_count} spheres at "
-    f"phi={result.statistics.packing_fraction_geometry:.3f}."
+    f"phi={result.achieved_volume_fraction:.3f}."
 )
 
 # %%
