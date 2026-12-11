@@ -25,7 +25,7 @@ FORMAT_PATHS := tools/check_manuscript.py tools/clean.py \
 	development/compare_mctpy.py development/extract_mctpy_reference.py \
 	$(MANUSCRIPT_DIR)/figures
 
-.PHONY: help readme setup workflow-dirs configure build install uninstall quick rebuild editable \
+.PHONY: help readme readme-check setup workflow-dirs configure build install uninstall quick rebuild editable \
 	test test-fast docs manuscript manuscript-figures manuscript-validation \
 	manuscript-check manuscript-clean reproduce-paper quality check doctor \
 	release-check tag release major minor patch clean
@@ -39,8 +39,9 @@ help:
 	@echo "  make build                 Build the native extensions"
 	@echo "  make test                  Run the full test suite with coverage"
 	@echo "  make test-fast             Run tests without coverage reporting"
-	@echo "  make quality               Check formatting and linting"
+	@echo "  make quality               Check README freshness, formatting, and linting"
 	@echo "  make readme                Regenerate README.rst from readme.yml"
+	@echo "  make readme-check          Check that README.rst matches its inputs"
 	@echo "  make docs                  Build the Sphinx documentation"
 	@echo "  make manuscript            Build the SoftwareX manuscript"
 	@echo "  make manuscript-figures    Regenerate quantitative manuscript figures"
@@ -58,6 +59,9 @@ help:
 
 readme:
 	$(PYTHON) -m martinpdes_maintenance.cli readme
+
+readme-check:
+	$(PYTHON) -m martinpdes_maintenance.cli readme --check
 
 setup:
 	$(PYTHON) -m pip install -e ".[testing,documentation,dev,scattering]"
@@ -133,7 +137,7 @@ reproduce-paper:
 	$(MAKE) manuscript-validation
 	$(MAKE) manuscript-check
 
-quality:
+quality: readme-check
 	$(PYTHON) -m ruff check $(LINT_PATHS)
 	$(PYTHON) -m ruff format --check $(FORMAT_PATHS)
 

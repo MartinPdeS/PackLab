@@ -46,12 +46,12 @@ from `pyproject.toml`. From the repository root, run:
 ```bash
 python -m pip install --group readme
 make readme PYTHON=python
-mps-maintenance readme --check
+make readme-check PYTHON=python
 git diff -- README.rst
 ```
 
-Commit the generated `README.rst` with its input changes. CI runs the same
-read-only check.
+Commit the generated `README.rst` with its input changes. Both `make quality`
+and CI run the read-only `make readme-check` target.
 
 ## Contribution expectations
 

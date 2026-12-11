@@ -16,5 +16,5 @@ jobs:
       install-command: >-
         python -m pip install --upgrade pip && python -m pip install --group readme -e ".[dev]"
       quality-command: |
-        mps-maintenance readme --check
+        make readme-check PYTHON=python
         python -m ruff check PackLab tests
