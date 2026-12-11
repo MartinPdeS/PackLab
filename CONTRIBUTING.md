@@ -44,7 +44,7 @@ The generator embeds the selected gallery script and reads package metadata
 from `pyproject.toml`. From the repository root, run:
 
 ```bash
-python -m pip install --group readme
+python -m pip install --upgrade --group readme
 make readme PYTHON=python
 make readme-check PYTHON=python
 git diff -- README.rst
@@ -100,10 +100,10 @@ distributed under PackLab's MIT License.
 ## Shared release versioning
 
 Versions are explicit in `[project].version`; builds never derive versions from
-Git. Install the pinned release tool in the interpreter used by Make:
+Git. Install or update the release tool in the interpreter used by Make:
 
 ```sh
-python -m pip install "martinpdes-maintenance==0.2.5"
+python -m pip install --upgrade martinpdes-maintenance
 make release-check PYTHON=python
 ```
 
