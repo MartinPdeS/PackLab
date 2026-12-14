@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="552" height="160" viewBox="0 0 552 160" role="img" aria-labelledby="title">
+  <title id="title">PackLab — Hard-sphere simulations</title>
+  <defs>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M0 0v5" stroke="#e5a165" stroke-width="1.7"/>
+    </pattern>
+  </defs>
+  <circle cx="79" cy="80" r="68" fill="none" stroke="#e5a165" stroke-width="2.4"/>
+  <circle cx="79" cy="80" r="62" fill="none" stroke="#e5a165" stroke-width="1"/>
+  <circle cx="59" cy="54" r="18" fill="none" stroke="#e5a165" stroke-width="1.6"/>
+  <path d="M41 54 A18 18 0 0 0 77 54 Q59 68.04 41 54Z" fill="url(#hatch)"/>
+  <circle cx="97" cy="53" r="17" fill="none" stroke="#e5a165" stroke-width="1.6"/>
+  <path d="M80 53 A17 17 0 0 0 114 53 Q97 66.26 80 53Z" fill="url(#hatch)"/>
+  <circle cx="80" cy="88" r="21" fill="none" stroke="#e5a165" stroke-width="1.6"/>
+  <path d="M59 88 A21 21 0 0 0 101 88 Q80 104.38 59 88Z" fill="url(#hatch)"/>
+  <circle cx="46" cy="90" r="10" fill="none" stroke="#e5a165" stroke-width="1.6"/>
+  <path d="M36 90 A10 10 0 0 0 56 90 Q46 97.8 36 90Z" fill="url(#hatch)"/>
+  <circle cx="109" cy="87" r="7" fill="none" stroke="#e5a165" stroke-width="1.6"/>
+  <path d="M102 87 A7 7 0 0 0 116 87 Q109 92.46 102 87Z" fill="url(#hatch)"/>
+  <circle cx="54" cy="111" r="12" fill="none" stroke="#e5a165" stroke-width="1.6"/>
+  <path d="M42 111 A12 12 0 0 0 66 111 Q54 120.36 42 111Z" fill="url(#hatch)"/>
+  <circle cx="104" cy="110" r="10" fill="none" stroke="#e5a165" stroke-width="1.6"/>
+  <path d="M94 110 A10 10 0 0 0 114 110 Q104 117.8 94 110Z" fill="url(#hatch)"/>
+  <circle cx="81" cy="122" r="8" fill="none" stroke="#e5a165" stroke-width="1.6"/>
+  <path d="M73 122 A8 8 0 0 0 89 122 Q81 128.24 73 122Z" fill="url(#hatch)"/>
+  <text x="161" y="96" font-family="Georgia, Times New Roman, serif" font-size="86" fill="#e7edf5" letter-spacing="-3">PackLab</text>
+  <path d="M166 109h322" stroke="#e5a165" stroke-width="1"/>
+  <text x="164" y="139" font-family="Georgia, Times New Roman, serif" font-size="26" fill="#e5a165" font-style="italic">Hard-sphere simulations</text>
+</svg>
