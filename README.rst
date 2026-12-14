@@ -1,7 +1,11 @@
 PackLab
 ========
 
-.. image:: https://raw.githubusercontent.com/MartinPdeS/PackLab/HEAD/docs/images/logo.svg
+.. image:: https://raw.githubusercontent.com/MartinPdeS/PackLab/HEAD/docs/images/logo-light.svg#gh-light-mode-only
+   :alt: PackLab logo
+   :width: 100%
+
+.. image:: https://raw.githubusercontent.com/MartinPdeS/PackLab/HEAD/docs/images/logo-dark.svg#gh-dark-mode-only
    :alt: PackLab logo
    :width: 100%
 

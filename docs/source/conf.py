@@ -22,7 +22,7 @@ globals().update(
         version="auto",
         author="Martin Poinsinet de Sivry-Houle",
         repository=f"MartinPdeS/{package_name}",
-        logo="../images/logo.svg",
+        logo="../images/logo-light.svg",
         favicon="_static/packlab-favicon.ico",
         prefer_installed_package=True,
         gallery_default_thumb=str(docs_source / "_static" / "gallery-default.png"),
