@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Mixture phase function with a structure factor &#8212; PackLab 0.14.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=02978338" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=47ef99a5" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=050412cf" />
+    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=ff7c2d1f" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=361a893e"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../_static/plotly.min.js?v=ab5aad05"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'gallery/scattering/02_structure_factor_phase_function';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PackLab/documentation_page/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.14.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/martinpdes_ui.js?v=30bbec54"></script>
+    <link rel="icon" href="../../_static/packlab-favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Single-sphere wavelength sweep" href="03_wavelength_sweep.html" />
+    <link rel="prev" title="Single-particle scattering amplitudes" href="01_single_particle_amplitudes.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.14.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  
+    
+    <body data-default-mode="auto"
+          data-mpd-layout="docs"
+          >
+  
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+    
+    <div class="mpd-masthead d-print-none">
+      <div class="mpd-masthead-inner bd-page-width">
+        <span class="mpd-byline">
+          <span class="mpd-mark" aria-hidden="true"></span>
+          <span>Martin Poinsinet de Sivry-Houle</span>
+        </span>
+        
+          <a class="mpd-projects-link" href="https://github.com/MartinPdeS?tab=repositories">
+            Projects <span aria-hidden="true">↗</span>
+          </a>
+        
+      </div>
+    </div>
+  
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo-light.svg" class="logo__image only-light" alt="PackLab — Hard-sphere simulations"/>
+    <img src="../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PackLab — Hard-sphere simulations"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting_started.html">
+    Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guide.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../resources.html">
+    Resources
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MartinPdeS/PackLab" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PackLab/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://anaconda.org/MartinPdeS/PackLab" title="Anaconda" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">Anaconda</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+  
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting_started.html">
+    Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guide.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../resources.html">
+    Resources
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MartinPdeS/PackLab" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PackLab/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://anaconda.org/MartinPdeS/PackLab" title="Anaconda" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">Anaconda</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+
+  
+
+
+
+<nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
+  <p class="bd-links__title">
+    
+    <a href="../index.html">Examples</a>
+    
+  </p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../analytical/index.html">Analytical models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../analytical/01_monodisperse_volume_fraction.html">Monodisperse Percus–Yevick fluid at several densities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../analytical/02_binary_mixture_pair_correlations.html">Binary-mixture Percus–Yevick pair correlations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../analytical/03_binary_composition.html">Binary-mixture composition at fixed volume fraction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../analytical/analytical_poly_disperse.html">Percus Yevick mixture solver workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../analytical/scattering.html">Scattering Example: Percus Yevick Structure Factor and Phase Function</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../benchmarks/index.html">Benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../benchmarks/analytical_distance_scaling.html">Analytical evaluation scaling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../benchmarks/analytical_grid_scaling.html">Analytical wavenumber-grid cost</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../benchmarks/analytical_species_scaling.html">Percus–Yevick mixture-size scaling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../benchmarks/metropolis_particle_scaling.html">Metropolis cost as the box grows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../benchmarks/metropolis_sweep_scaling.html">Metropolis sampling cost per sweep</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../benchmarks/rsa_box_scaling.html">RSA generation scaling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../benchmarks/rsa_density_scaling.html">RSA cost at different target fractions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../monte_carlo/index.html">Monte-Carlo hard-sphere workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../monte_carlo/01_minimal_rsa.html">Minimal random sequential adsorption</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../monte_carlo/02_periodic_boundaries.html">Periodic-boundary RSA packing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../monte_carlo/03_radius_samplers.html">Comparing radius samplers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../monte_carlo/04_metropolis_equilibration.html">Equilibrating an RSA configuration with Metropolis moves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../monte_carlo/monte_carlo_poly_disperse.html">A full workflow example with PackLab</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Scattering</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01_single_particle_amplitudes.html">Single-particle scattering amplitudes</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Mixture phase function with a structure factor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_wavelength_sweep.html">Single-sphere wavelength sweep</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_refractive_index.html">Effect of optical contrast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05_independent_mixture.html">Independent scattering from a size mixture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06_preparation_history.html">Does preparation history change predicted scattering?</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../validation/index.html">Validation and comparison</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../validation/metropolis_vs_analytical.html">Metropolis hard-sphere samples versus Percus–Yevick</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/percus_yevick_grid_convergence.html">Convergence of the Percus–Yevick reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/percus_yevick_regime_convergence.html">Grid refinement across mixture regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/percus_yevick_vs_tsang_2001.html">PackLab Percus–Yevick versus the Tsang et al. reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/percus_yevick_vs_tsang_2001_monodisperse.html">PackLab monodisperse Percus–Yevick versus Tsang et al.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/periodic_modes.html">Check the reciprocal grid and particle mesh</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/rsa_density_ensemble.html">RSA ensembles across packing fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/rsa_ensemble_vs_analytical.html">RSA ensemble versus a Percus–Yevick reference</a></li>
+</ul>
+</details></li>
+</ul></div>
+  
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Examples</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Scattering</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Mixture phase function with a structure factor</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  
+  
+  
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-gallery-scattering-02-structure-factor-phase-function-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="mixture-phase-function-with-a-structure-factor">
+<span id="sphx-glr-gallery-scattering-02-structure-factor-phase-function-py"></span><h1>Mixture phase function with a structure factor<a class="headerlink" href="#mixture-phase-function-with-a-structure-factor" title="Link to this heading">#</a></h1>
+<p>Compare independent scattering with a Percus–Yevick correction for a
+binary hard-sphere mixture. Both calculations use the same particle amplitudes
+and number densities. The curves show absolute differential scattering
+coefficients so the change in scattering strength is visible.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">plotly</span><span class="nn">.</span><span class="nn">graph_objects</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">go</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">PackLab</span><span class="w"> </span><span class="kn">import</span> <span class="n">analytical</span><span class="p">,</span> <span class="n">scattering</span><span class="p">,</span> <span class="n">ureg</span><span class="w">
+</span></pre></div></div>
+<section id="calculate-the-percus-yevick-mixture-structure">
+<h2>Calculate the Percus–Yevick mixture structure<a class="headerlink" href="#calculate-the-percus-yevick-mixture-structure" title="Link to this heading">#</a></h2>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">radii</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="mi">75</span><span class="p">,</span> <span class="mi">125</span><span class="p">]</span><span class="p">)</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="w">
+</span><a class="sphx-glr-backref-module-PackLab-analytical sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PackLab.analytical.solver.PercusYevickSolver" title="PackLab.analytical.PercusYevickSolver"><span class="n">solver</span></a> <span class="o">=</span> <span class="n">analytical</span><span class="o">.</span><span class="n">PercusYevickSolver</span><span class="o">.</span><span class="n">from_composition</span><span class="p">(</span><span class="w">
+</span>    <span class="n">radii</span><span class="o">=</span><span class="n">radii</span><span class="p">,</span><span class="w">
+</span>    <span class="n">volume_fraction</span><span class="o">=</span><span class="mf">0.12</span><span class="p">,</span><span class="w">
+</span>    <span class="n">number_fractions</span><span class="o">=</span><span class="p">[</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-PackLab-analytical sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PackLab.analytical.solver.PercusYevickResult" title="PackLab.analytical.PercusYevickResult"><span class="n">structure</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PackLab-analytical sphx-glr-backref-type-py-method reference internal" href="../../code.html#PackLab.analytical.solver.PercusYevickSolver.compute_structure_factors" title="PackLab.analytical.PercusYevickSolver.compute_structure_factors"><span class="n">solver</span><span class="o">.</span><span class="n">compute_structure_factors</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+</section>
+<section id="evaluate-optical-amplitudes-for-the-same-size-classes">
+<h2>Evaluate optical amplitudes for the same size classes<a class="headerlink" href="#evaluate-optical-amplitudes-for-the-same-size-classes" title="Link to this heading">#</a></h2>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-PackLab-scattering sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PackLab.scattering.data.ScatteringDataset" title="PackLab.scattering.ScatteringDataset"><span class="n">dataset</span></a> <span class="o">=</span> <span class="n">scattering</span><span class="o">.</span><span class="n">compute_scattering_amplitudes</span><span class="p">(</span><span class="w">
+</span>    <span class="n">wavelength</span><span class="o">=</span><span class="mi">532</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span><span class="w">
+</span>    <span class="n">diameters</span><span class="o">=</span><span class="mi">2</span> <span class="o">*</span> <span class="n">radii</span><span class="p">,</span><span class="w">
+</span>    <span class="n">material</span><span class="o">=</span><span class="mf">1.59</span><span class="p">,</span><span class="w">
+</span>    <span class="n">medium</span><span class="o">=</span><span class="mf">1.33</span><span class="p">,</span><span class="w">
+</span>    <span class="n">polar_angles</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">181</span><span class="p">)</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+</section>
+<section id="compare-the-azimuth-averaged-differential-scattering-coefficients">
+<h2>Compare the azimuth-averaged differential scattering coefficients<a class="headerlink" href="#compare-the-azimuth-averaged-differential-scattering-coefficients" title="Link to this heading">#</a></h2>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-PackLab-scattering sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PackLab.scattering.data.AngularScatteringResult" title="PackLab.scattering.AngularScatteringResult"><span class="n">independent_result</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PackLab-scattering sphx-glr-backref-type-py-method reference internal" href="../../code.html#PackLab.scattering.data.ScatteringDataset.angular_scattering" title="PackLab.scattering.ScatteringDataset.angular_scattering"><span class="n">dataset</span><span class="o">.</span><span class="n">angular_scattering</span></a><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-PackLab-analytical sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PackLab.analytical.solver.PercusYevickResult" title="PackLab.analytical.PercusYevickResult"><span class="n">structure</span></a><span class="o">=</span><a class="sphx-glr-backref-module-PackLab-analytical sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PackLab.analytical.solver.PercusYevickResult" title="PackLab.analytical.PercusYevickResult"><span class="n">structure</span></a><span class="p">,</span> <span class="n">include_correlations</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">azimuth_samples</span><span class="o">=</span><span class="mi">120</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-PackLab-scattering sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PackLab.scattering.data.AngularScatteringResult" title="PackLab.scattering.AngularScatteringResult"><span class="n">corrected_result</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PackLab-scattering sphx-glr-backref-type-py-method reference internal" href="../../code.html#PackLab.scattering.data.ScatteringDataset.angular_scattering" title="PackLab.scattering.ScatteringDataset.angular_scattering"><span class="n">dataset</span><span class="o">.</span><span class="n">angular_scattering</span></a><span class="p">(</span><a class="sphx-glr-backref-module-PackLab-analytical sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PackLab.analytical.solver.PercusYevickResult" title="PackLab.analytical.PercusYevickResult"><span class="n">structure</span></a><span class="o">=</span><a class="sphx-glr-backref-module-PackLab-analytical sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PackLab.analytical.solver.PercusYevickResult" title="PackLab.analytical.PercusYevickResult"><span class="n">structure</span></a><span class="p">,</span> <span class="n">azimuth_samples</span><span class="o">=</span><span class="mi">120</span><span class="p">)</span><span class="w">
+</span><span class="n">polar_angles</span> <span class="o">=</span> <a class="sphx-glr-backref-module-PackLab-scattering sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PackLab.scattering.data.AngularScatteringResult" title="PackLab.scattering.AngularScatteringResult"><span class="n">corrected_result</span></a><span class="o">.</span><span class="n">polar_angles</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">degree</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span><span class="w">
+</span><span class="n">independent</span> <span class="o">=</span> <a class="sphx-glr-backref-module-PackLab-scattering sphx-glr-backref-type-py-method reference internal" href="../../code.html#PackLab.scattering.data.AngularScatteringResult.azimuth_average" title="PackLab.scattering.AngularScatteringResult.azimuth_average"><span class="n">independent_result</span><span class="o">.</span><span class="n">azimuth_average</span></a><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">1/millimeter/steradian</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span><span class="w">
+</span><span class="n">corrected</span> <span class="o">=</span> <a class="sphx-glr-backref-module-PackLab-scattering sphx-glr-backref-type-py-method reference internal" href="../../code.html#PackLab.scattering.data.AngularScatteringResult.azimuth_average" title="PackLab.scattering.AngularScatteringResult.azimuth_average"><span class="n">corrected_result</span><span class="o">.</span><span class="n">azimuth_average</span></a><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">1/millimeter/steradian</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span><span class="w">
+</span><span class="n">relative_change</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span><span class="w">
+</span>    <span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">corrected</span> <span class="o">-</span> <span class="n">independent</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">independent</span><span class="p">,</span><span class="w">
+</span>    <span class="n">out</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">independent</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">where</span><span class="o">=</span><span class="n">independent</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">figure</span> <span class="o">=</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">figure</span><span class="o">.</span><span class="n">add_scatter</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">polar_angles</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">independent</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Independent</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">line_dash</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">dash</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">figure</span><span class="o">.</span><span class="n">add_scatter</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">polar_angles</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">corrected</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">With correlations</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">line_color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">#00747c</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">figure</span><span class="o">.</span><span class="n">add_scatter</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">polar_angles</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">relative_change</span><span class="p">,</span> <span class="n">xaxis</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">x2</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">yaxis</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">y2</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Change (</span><span class="s2">%</span><span class="s2">)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">figure</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span><span class="w">
+</span>    <span class="n">xaxis_title</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Polar scattering angle (°)</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">yaxis_title</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Differential scattering (mm⁻¹ sr⁻¹)</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">xaxis2</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="mf">0.58</span><span class="p">,</span> <span class="mf">0.96</span><span class="p">]</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">y2</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Angle (°)</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">yaxis2</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="mf">0.34</span><span class="p">,</span> <span class="mf">0.82</span><span class="p">]</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">x2</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Change (</span><span class="s2">%</span><span class="s2">)</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">__main__</span><span class="s2">&quot;</span><span class="p">:</span><span class="w">
+</span>    <span class="n">figure</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div style="height:525px; width:100%;">                            <div id="aa34bfa7-8d73-4a7f-8482-31f1ab913ef3" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("aa34bfa7-8d73-4a7f-8482-31f1ab913ef3")) {                    Plotly.newPlot(                        "aa34bfa7-8d73-4a7f-8482-31f1ab913ef3",                        [{"line":{"dash":"dash"},"name":"Independent","x":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAADwPwAAAAAAAABAAQAAAAAACEAAAAAAAAAQQAAAAAAAABRAAQAAAAAAGEAAAAAAAAAcQAAAAAAAACBAAAAAAAAAIkAAAAAAAAAkQAAAAAAAACZAAQAAAAAAKEAAAAAAAAAqQAAAAAAAACxA\u002f\u002f\u002f\u002f\u002f\u002f\u002f\u002fLUAAAAAAAAAwQAAAAAAAADFAAAAAAAAAMkAAAAAAAAAzQAAAAAAAADRAAAAAAAAANUAAAAAAAAA2QAAAAAAAADdAAQAAAAAAOEAAAAAAAAA5QAAAAAAAADpAAAAAAAAAO0AAAAAAAAA8QAEAAAAAAD1A\u002f\u002f\u002f\u002f\u002f\u002f\u002f\u002fPUAAAAAAAAA\u002fQAAAAAAAAEBAAAAAAACAQEAAAAAAAABBQAAAAAAAgEFAAAAAAAAAQkAAAAAAAIBCQAAAAAAAAENAAAAAAACAQ0AAAAAAAABEQAAAAAAAgERAAAAAAAAARUAAAAAAAIBFQAAAAAAAAEZAAAAAAACARkAAAAAAAABHQAAAAAAAgEdAAQAAAAAASEAAAAAAAIBIQAAAAAAAAElAAAAAAACASUAAAAAAAABKQAAAAAAAgEpAAAAAAAAAS0AAAAAAAIBLQAAAAAAAAExAAQAAAACATEABAAAAAABNQAEAAAAAgE1A\u002f\u002f\u002f\u002f\u002f\u002f\u002f\u002fTUAAAAAAAIBOQAAAAAAAAE9AAAAAAACAT0AAAAAAAABQQAAAAAAAQFBAAAAAAACAUEAAAAAAAMBQQAAAAAAAAFFAAAAAAABAUUAAAAAAAIBRQAAAAAAAwFFAAAAAAAAAUkAAAAAAAEBSQAAAAAAAgFJAAAAAAADAUkAAAAAAAABTQAAAAAAAQFNAAAAAAACAU0AAAAAAAMBTQAAAAAAAAFRAAAAAAABAVEAAAAAAAIBUQAAAAAAAwFRAAAAAAAAAVUAAAAAAAEBVQAAAAAAAgFVAAAAAAADAVUAAAAAAAABWQAAAAAAAQFZAAAAAAACAVkAAAAAAAMBWQAAAAAAAAFdAAAAAAABAV0AAAAAAAIBXQAAAAAAAwFdAAQAAAAAAWEAAAAAAAEBYQAAAAAAAgFhAAAAAAADAWEAAAAAAAABZQAAAAAAAQFlAAAAAAACAWUAAAAAAAMBZQAAAAAAAAFpAAQAAAABAWkAAAAAAAIBaQAAAAAAAwFpAAAAAAAAAW0AAAAAAAEBbQAAAAAAAgFtAAAAAAADAW0AAAAAAAABcQAAAAAAAQFxAAQAAAACAXEAAAAAAAMBcQAEAAAAAAF1AAAAAAABAXUABAAAAAIBdQAAAAAAAwF1A\u002f\u002f\u002f\u002f\u002f\u002f\u002f\u002fXUAAAAAAAEBeQAAAAAAAgF5AAQAAAADAXkAAAAAAAABfQAEAAAAAQF9AAAAAAACAX0ABAAAAAMBfQAAAAAAAAGBAAAAAAAAgYEAAAAAAAEBgQAAAAAAAYGBAAAAAAACAYEAAAAAAAKBgQAAAAAAAwGBAAAAAAADgYEAAAAAAAABhQAAAAAAAIGFAAAAAAABAYUAAAAAAAGBhQAAAAAAAgGFAAAAAAACgYUAAAAAAAMBhQAAAAAAA4GFAAAAAAAAAYkAAAAAAACBiQAAAAAAAQGJAAAAAAABgYkAAAAAAAIBiQAAAAAAAoGJAAAAAAADAYkAAAAAAAOBiQAAAAAAAAGNAAAAAAAAgY0AAAAAAAEBjQAAAAAAAYGNAAAAAAACAY0AAAAAAAKBjQAAAAAAAwGNAAAAAAADgY0AAAAAAAABkQAAAAAAAIGRAAAAAAABAZEAAAAAAAGBkQAAAAAAAgGRAAAAAAACgZEAAAAAAAMBkQAAAAAAA4GRAAAAAAAAAZUAAAAAAACBlQAAAAAAAQGVAAAAAAABgZUAAAAAAAIBlQAAAAAAAoGVAAAAAAADAZUAAAAAAAOBlQAAAAAAAAGZAAAAAAAAgZkAAAAAAAEBmQAAAAAAAYGZAAAAAAACAZkA="},"y":{"dtype":"f8","bdata":"bUerC9ngSkBvn2ZSS95KQII0aLSj1kpA1LSB2ebJSkAsYrJ+HLhKQIQDIm5PoUpA3hL3c42FSkCsdhhQ52RKQIyK76RwP0pAMYhD4z8VSkCqfkszbuZJQJfuF1sXs0lAscp4oll7SUBdAoi0VT9JQEPXA38u\u002f0hAyAunDwm7SECxcK9vDHNIQDN5xX1hJ0hAu0N5xjLYR0CY7opbrIVHQHobNar7L0dAQTCxUE\u002fXRkAtMS3z1ntGQLD+ahDDHUZAEVRA1kS9RUAUHC72jVpFQCORRHrQ9URAAS2Imj6PREAuqQmTCidEQBJG4XpmvUNAEj07HIRSQ0BAsqDNlOZCQJewpUzJeUJAgMAhmlEMQkC\u002fgBXYXJ5BQLldXCkZMEFABhpGk7PBQECXWTDhV1NAQDKlaRRhyj9AzVv6Mc3uPkDPD5QrQxQ+QLDcbeUOOz1ANF2D9HhjPEAUpC+Axo07QJGMUyg5ujpABtz\u002f7w7pOUDAbpUsgho5QIO4R3nJTjhAYUborheGN0DgsNzfm8A2QB+TG1iB\u002fjVAhakIoe8\u002fNUCsNQSJCoU0QCYvfi7yzTNAuqdaDsMaM0AKGHIVlmsyQEMP9rSAwDFAjvaA+ZQZMUC3QJak4XYwQC\u002frrpDksC9ANRZkyp58LkCvzZMS\u002fVAtQJJhyeIELixAKJM1VrYTK0DPdCdwDAIqQB+SKmT9+ChAZ\u002fhb33r4J0D5gYtScgAnQIMQwzzNECZAQhjSdXEpJUB69IB4QUokQMDmFKwccyNAfE3TrN+jIkAngTiTZNwhQHfRnDmDHCFAoUAIgBFkIEA7nvcbx2UfQPjA+iOYER5AKd9y\u002fTjLHEDowyeLSpIbQHyPDh1sZhpAyFZv2jtHGUAZeUcmVzQYQCMoyf1aLRdAkQjjUOQxFkArusRUkEEVQJRwXtD8WxRA3oviYsiAE0BUSVjEkq8SQOwvVgD95xFA1MIBq6kpEUDGR3gQPXQQQPsZlL26jg9A6iptlWVFDkAA1rhezwsNQIwiJlJR4QtAn2xRV0nFCkCRkn8oGrcJQL09FW4rtghAiYBJ0unBB0A07ZQNx9kGQA9BX+w5\u002fQVAVdNtTr4rBUDsOJQg1WQEQNwPJ1EEqANAk7Suv9b0AkAA1VQo3EoCQIF3hAupqQFAIzIwktYQAUB7BS5vAoAAQCJWJ3yd7f8\u002fLWfyv8Pp\u002fj\u002fTQAWtzPP9P5qCFzsVC\u002f0\u002f7DKYBwIv\u002fD\u002fO5IUF\u002f177P5Q0bCx\u002fmvo\u002f0UYQJ\u002fzg+T9MtEoC9jH5P9A0gtzyjPg\u002f23Mvln7x9z++2ceDKl\u002f3Px7BYiGN1fY\u002fWppiyEFU9j\u002fe7WFn6Nr1PwYImzwlafU\u002f\u002fmj4kqD+9D9X2POBBpv0Pz8\u002fYrAGPvQ\u002fYixDGlTn8z8DJaTZpJbzPwKnofKxS\u002fM\u002f0P6JIjcG8z9q0SCy8sXyP6py\u002fUqlivI\u002frtD5zxFU8j9T4qM4\u002fSHyPzYcoG8u9PE\u002fBnHoM27K8T91ytD8hqTxP\u002fqxt+BEgvE\u002fzQZIfnVj8T9oGy\u002fo50fxP9piKZNsL\u002fE\u002fsu5GRtUZ8T9SXUgN9QbxPzZ29Cyg9vA\u002fPopGGazo8D8Pu1Vt79zwP1yJ1eRB0\u002fA\u002fBnAQV3zL8D\u002f93j2zeMXwP8eUFf4RwfA\u002fPR+DUCS+8D+yLF3XjLzwP0hMBdQpvPA\u002fkMHVndq88D+ZIkSkf77wP\u002faToHH6wPA\u002fX5pari3E8D+tobUk\u002fcfwP5iD2MRNzPA\u002fbYMkqQXR8D\u002f9XMEaDNbwPwUrTZZJ2\u002fA\u002f2Aqg0Kfg8D+qfpS7EebwP56lxopz6\u002fA\u002fcG49uLrw8D+a8PEI1vXwP7YVKpG1+vA\u002fwLOcuEr\u002f8D+4JlY+iAPxP3ReVTxiB\u002fE\u002fvTPaKs4K8T8Sr17jwg3xP1W7NaM4EPE\u002f9IjKDSkS8T\u002fkqXwujxPxPwGvFXpnFPE\u002f4MnVz68U8T8="},"type":"scatter"},{"line":{"color":"#00747c"},"name":"With correlations","x":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAADwPwAAAAAAAABAAQAAAAAACEAAAAAAAAAQQAAAAAAAABRAAQAAAAAAGEAAAAAAAAAcQAAAAAAAACBAAAAAAAAAIkAAAAAAAAAkQAAAAAAAACZAAQAAAAAAKEAAAAAAAAAqQAAAAAAAACxA\u002f\u002f\u002f\u002f\u002f\u002f\u002f\u002fLUAAAAAAAAAwQAAAAAAAADFAAAAAAAAAMkAAAAAAAAAzQAAAAAAAADRAAAAAAAAANUAAAAAAAAA2QAAAAAAAADdAAQAAAAAAOEAAAAAAAAA5QAAAAAAAADpAAAAAAAAAO0AAAAAAAAA8QAEAAAAAAD1A\u002f\u002f\u002f\u002f\u002f\u002f\u002f\u002fPUAAAAAAAAA\u002fQAAAAAAAAEBAAAAAAACAQEAAAAAAAABBQAAAAAAAgEFAAAAAAAAAQkAAAAAAAIBCQAAAAAAAAENAAAAAAACAQ0AAAAAAAABEQAAAAAAAgERAAAAAAAAARUAAAAAAAIBFQAAAAAAAAEZAAAAAAACARkAAAAAAAABHQAAAAAAAgEdAAQAAAAAASEAAAAAAAIBIQAAAAAAAAElAAAAAAACASUAAAAAAAABKQAAAAAAAgEpAAAAAAAAAS0AAAAAAAIBLQAAAAAAAAExAAQAAAACATEABAAAAAABNQAEAAAAAgE1A\u002f\u002f\u002f\u002f\u002f\u002f\u002f\u002fTUAAAAAAAIBOQAAAAAAAAE9AAAAAAACAT0AAAAAAAABQQAAAAAAAQFBAAAAAAACAUEAAAAAAAMBQQAAAAAAAAFFAAAAAAABAUUAAAAAAAIBRQAAAAAAAwFFAAAAAAAAAUkAAAAAAAEBSQAAAAAAAgFJAAAAAAADAUkAAAAAAAABTQAAAAAAAQFNAAAAAAACAU0AAAAAAAMBTQAAAAAAAAFRAAAAAAABAVEAAAAAAAIBUQAAAAAAAwFRAAAAAAAAAVUAAAAAAAEBVQAAAAAAAgFVAAAAAAADAVUAAAAAAAABWQAAAAAAAQFZAAAAAAACAVkAAAAAAAMBWQAAAAAAAAFdAAAAAAABAV0AAAAAAAIBXQAAAAAAAwFdAAQAAAAAAWEAAAAAAAEBYQAAAAAAAgFhAAAAAAADAWEAAAAAAAABZQAAAAAAAQFlAAAAAAACAWUAAAAAAAMBZQAAAAAAAAFpAAQAAAABAWkAAAAAAAIBaQAAAAAAAwFpAAAAAAAAAW0AAAAAAAEBbQAAAAAAAgFtAAAAAAADAW0AAAAAAAABcQAAAAAAAQFxAAQAAAACAXEAAAAAAAMBcQAEAAAAAAF1AAAAAAABAXUABAAAAAIBdQAAAAAAAwF1A\u002f\u002f\u002f\u002f\u002f\u002f\u002f\u002fXUAAAAAAAEBeQAAAAAAAgF5AAQAAAADAXkAAAAAAAABfQAEAAAAAQF9AAAAAAACAX0ABAAAAAMBfQAAAAAAAAGBAAAAAAAAgYEAAAAAAAEBgQAAAAAAAYGBAAAAAAACAYEAAAAAAAKBgQAAAAAAAwGBAAAAAAADgYEAAAAAAAABhQAAAAAAAIGFAAAAAAABAYUAAAAAAAGBhQAAAAAAAgGFAAAAAAACgYUAAAAAAAMBhQAAAAAAA4GFAAAAAAAAAYkAAAAAAACBiQAAAAAAAQGJAAAAAAABgYkAAAAAAAIBiQAAAAAAAoGJAAAAAAADAYkAAAAAAAOBiQAAAAAAAAGNAAAAAAAAgY0AAAAAAAEBjQAAAAAAAYGNAAAAAAACAY0AAAAAAAKBjQAAAAAAAwGNAAAAAAADgY0AAAAAAAABkQAAAAAAAIGRAAAAAAABAZEAAAAAAAGBkQAAAAAAAgGRAAAAAAACgZEAAAAAAAMBkQAAAAAAA4GRAAAAAAAAAZUAAAAAAACBlQAAAAAAAQGVAAAAAAABgZUAAAAAAAIBlQAAAAAAAoGVAAAAAAADAZUAAAAAAAOBlQAAAAAAAAGZAAAAAAAAgZkAAAAAAAEBmQAAAAAAAYGZAAAAAAACAZkA="},"y":{"dtype":"f8","bdata":"h0ph5pA5NkDR5Jxxdzk2QN6YQxb4NjZA9bXVLk4yNkAvOkQ2Ni02QOk4LEG4JTZAfNIgD00cNkARbbuWNxI2QPslx2+7BTZAMtHf\u002fZP3NUC560hbgug1QJfK2OoI1zVACa+bbC3ENUD4F5yFIbA1QBRmDZasmTVAwP+9pSiCNUBkhlRgJWk1QNsolze4TTVApiXdHpsxNUDemH8RpRM1QFHgOVNF8zRA8W1iWqLSNEDdHS7PwK80QP8VIMfFijRAClFre2ZlNEC6o9nbpD00QHcArXJSFDRATWt8tB3qM0BaJpxzjb0zQFkZjhEGkDNAFT\u002fQuhBhM0D2kFbQyy8zQDXQbsM3\u002fjJA9ZYyYaDKMkB4dcXwN5UyQAbmMDJaXzJAPaunaUwnMkCtwAdhOu4xQCe25PsCtDFA5Szndrt3MUCnJkmJPjsxQN8flSLz\u002fDBA872MUFi9MEA9BEd6In0wQJyBIAYgOzBAXOc\u002fkWTxL0DwYsKV+mkvQDoIL2st4C5AFlQCBqpVLkDzk+pZTsgtQLsSpPRXOi1A2Gp8QoCqLEANppNnIxksQP88DaQ4hytAJ+EM8XbzKkBEn\u002fXPtV8qQIf\u002f292vyilAzGdNq0Y1KUBtzSK5gp8oQIYjoyxHCShA1CvPY1VzJ0DaCeNOMd0mQLE04xSVRyZAwN6lMkiyJUBLUIM+sR0lQCgY+XHciSRAz48sChb3I0BhDWlBXGUjQBM3FJMm1SJAjk4xqylGIkAVzIRULrkhQAFTjIOULSFALok1PVakIECD74Wh1BwgQLUkz3fDLx9AFmgMMAkqHkDRaSbJvCkdQLxaj1A6LhxAAiTdW2o4G0A9WphA40caQDCwmaROXRlAibGamlp4GECR3rrDmJkXQE7ObTikwBZAeEznLCPuFUBq4vTjcCEVQFRkNc50WxRAK2K9aCCbE0CnbQuQxOESQCugrNbFLRJAdlkE5\u002f6AEUDKmtaoLdkQQHSsVlWMOBBAHKOQ2so5D0CKNflQ1A8OQKQAQPmI8AxAriBPXRPdC0CNWdqW6tQKQCP9e+gK1wlA2+xRxv3kCEDSXpVjsfsHQD0PPx+\u002fHQdA7SGjatBIBkDCOfVMqH0FQCODSkMVvARA0WLpQ5sCBEDWeyvxmVIDQL4Y1SY3qgJAjhceKBoKAkAh4u9uHnIBQIhcO83S4ABAWYcPa0hXAECUxnnh96j\u002fP5FOT64+sP4\u002fnHbFhibF\u002fT8KkAQMfOX8P\u002fk01TC8Efw\u002facja3e5J+z+Y9j3DCYz6P7g3RAbZ2Pk\u002fed2vvxww+T9HLjf1JZD4PwOAPc6Q+fc\u002fg7rMax5s9z9P7mU8lOb2P7ypfjgVafY\u002f1Dshxo7z9T9EE5e2QoX1P+nivDu3HfU\u002f8BPnghy99D+LqrNqHGP0PwfZg+DJDvQ\u002funS2Z2zA8z+1\u002fGIeyXfzP7\u002fA+\u002fOCNPM\u002fBZmTgvr18j+O7vg1Y7zyPz94LbN7h\u002fI\u002fYkN\u002fCv1W8j9UNEFLWSryPwtDzKu2AfI\u002fwgHHadzc8T\u002f8c8iyk7vxPwGhwXZ8nfE\u002fR3atj3WC8T\u002fUyvXaa2rxP9Oz3y4vVfE\u002fR+jD7pBC8T\u002fhZouLSTLxP2BUCI0yJPE\u002fy4dM6ToY8T\u002fHdfiVOQ7xP+gNYuMGBvE\u002fmSEQd3z\u002f8D8++c8dZPrwPwGUE8ed9vA\u002fXHGvNxf08D\u002fN6GIir\u002fLwP2H4iIJF8vA\u002fRbkUnLvy8D9XTBv88\u002fPwP9pZ1nnS9fA\u002ff\u002fb3Vi\u002f48D+n9jOz+vrwPz64chsh\u002fvA\u002fj4NEhIsB8T+ZH842JAXxP5LmW9PWCPE\u002fGxT+U5AM8T80KiMPPxDxP91RJrrSE\u002fE\u002fGpbIazwX8T\u002f6xYyebhrxP2is7jJdHfE\u002fGiNvcf0f8T+rUm8MRiLxP2I01iEvJPE\u002fdSR8PLIl8T\u002fzBVlVyibxP28lctRzJ\u002fE\u002f8a2Fkawn8T8="},"type":"scatter"},{"name":"Change (%)","x":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAADwPwAAAAAAAABAAQAAAAAACEAAAAAAAAAQQAAAAAAAABRAAQAAAAAAGEAAAAAAAAAcQAAAAAAAACBAAAAAAAAAIkAAAAAAAAAkQAAAAAAAACZAAQAAAAAAKEAAAAAAAAAqQAAAAAAAACxA\u002f\u002f\u002f\u002f\u002f\u002f\u002f\u002fLUAAAAAAAAAwQAAAAAAAADFAAAAAAAAAMkAAAAAAAAAzQAAAAAAAADRAAAAAAAAANUAAAAAAAAA2QAAAAAAAADdAAQAAAAAAOEAAAAAAAAA5QAAAAAAAADpAAAAAAAAAO0AAAAAAAAA8QAEAAAAAAD1A\u002f\u002f\u002f\u002f\u002f\u002f\u002f\u002fPUAAAAAAAAA\u002fQAAAAAAAAEBAAAAAAACAQEAAAAAAAABBQAAAAAAAgEFAAAAAAAAAQkAAAAAAAIBCQAAAAAAAAENAAAAAAACAQ0AAAAAAAABEQAAAAAAAgERAAAAAAAAARUAAAAAAAIBFQAAAAAAAAEZAAAAAAACARkAAAAAAAABHQAAAAAAAgEdAAQAAAAAASEAAAAAAAIBIQAAAAAAAAElAAAAAAACASUAAAAAAAABKQAAAAAAAgEpAAAAAAAAAS0AAAAAAAIBLQAAAAAAAAExAAQAAAACATEABAAAAAABNQAEAAAAAgE1A\u002f\u002f\u002f\u002f\u002f\u002f\u002f\u002fTUAAAAAAAIBOQAAAAAAAAE9AAAAAAACAT0AAAAAAAABQQAAAAAAAQFBAAAAAAACAUEAAAAAAAMBQQAAAAAAAAFFAAAAAAABAUUAAAAAAAIBRQAAAAAAAwFFAAAAAAAAAUkAAAAAAAEBSQAAAAAAAgFJAAAAAAADAUkAAAAAAAABTQAAAAAAAQFNAAAAAAACAU0AAAAAAAMBTQAAAAAAAAFRAAAAAAABAVEAAAAAAAIBUQAAAAAAAwFRAAAAAAAAAVUAAAAAAAEBVQAAAAAAAgFVAAAAAAADAVUAAAAAAAABWQAAAAAAAQFZAAAAAAACAVkAAAAAAAMBWQAAAAAAAAFdAAAAAAABAV0AAAAAAAIBXQAAAAAAAwFdAAQAAAAAAWEAAAAAAAEBYQAAAAAAAgFhAAAAAAADAWEAAAAAAAABZQAAAAAAAQFlAAAAAAACAWUAAAAAAAMBZQAAAAAAAAFpAAQAAAABAWkAAAAAAAIBaQAAAAAAAwFpAAAAAAAAAW0AAAAAAAEBbQAAAAAAAgFtAAAAAAADAW0AAAAAAAABcQAAAAAAAQFxAAQAAAACAXEAAAAAAAMBcQAEAAAAAAF1AAAAAAABAXUABAAAAAIBdQAAAAAAAwF1A\u002f\u002f\u002f\u002f\u002f\u002f\u002f\u002fXUAAAAAAAEBeQAAAAAAAgF5AAQAAAADAXkAAAAAAAABfQAEAAAAAQF9AAAAAAACAX0ABAAAAAMBfQAAAAAAAAGBAAAAAAAAgYEAAAAAAAEBgQAAAAAAAYGBAAAAAAACAYEAAAAAAAKBgQAAAAAAAwGBAAAAAAADgYEAAAAAAAABhQAAAAAAAIGFAAAAAAABAYUAAAAAAAGBhQAAAAAAAgGFAAAAAAACgYUAAAAAAAMBhQAAAAAAA4GFAAAAAAAAAYkAAAAAAACBiQAAAAAAAQGJAAAAAAABgYkAAAAAAAIBiQAAAAAAAoGJAAAAAAADAYkAAAAAAAOBiQAAAAAAAAGNAAAAAAAAgY0AAAAAAAEBjQAAAAAAAYGNAAAAAAACAY0AAAAAAAKBjQAAAAAAAwGNAAAAAAADgY0AAAAAAAABkQAAAAAAAIGRAAAAAAABAZEAAAAAAAGBkQAAAAAAAgGRAAAAAAACgZEAAAAAAAMBkQAAAAAAA4GRAAAAAAAAAZUAAAAAAACBlQAAAAAAAQGVAAAAAAABgZUAAAAAAAIBlQAAAAAAAoGVAAAAAAADAZUAAAAAAAOBlQAAAAAAAAGZAAAAAAAAgZkAAAAAAAEBmQAAAAAAAYGZAAAAAAACAZkA="},"xaxis":"x2","y":{"dtype":"f8","bdata":"qHvDVwhUTcBpbHISKVJNwAlJlr6WTk3A+Dp9EhpJTcAiOJNPE0BNwBomi7pXNU3ApQIA3XUoTcAuxdIIOxhNwEYkFqdIBk3AmQmZ4uvxTMA+WZ3sZ9pMwLa0AgYpwUzA03Jk3C+lTMCRKiteRoZMwFA5gGCeZUzACpZFsdxBTMApftOvaxtMwCuWJxs580vAY0Uu43nHS8Ag1X07XJlLwIDu9zV7aUvAKz5yFIM1S8AlSlKjk\u002f9KwDXaLgaJx0rAB7ye+HGLSsD5csuHj01KwNe0AurzDErALp2Z\u002f8rIScA4AD7z3IJJwK33\u002fuF3OUnAipVI8CztSMDMajOWKJ9IwI8uA6zNTEjACHi9cGP4R8B7V3gGuaFHwCSYs77pRkfAAe7ZG3zqRsBEhf+Xy4pGwGW\u002ffm8TKEbACnvNOd3DRcBbPGi5RVtFwHnSAgf98ETAZMKu4laERMAFfbCmMhREwCTjopjaokPAFN7kU+0tQ8C3gIl4MbdCwC9dbRG6PkLAE1vaWgPDQcBw+lh9hEZBwJzIkmEUx0DAy83qLl5GQMDwbP3ImIg\u002fwMbeC2cCgD7AEKKDhN12PcAL2Z7EI2k8wLo2TnvwWjvA7QNlo7FKOsDjYfC5IDk5wCkCKheCJzjAU7HEY2oUN8DyO1rtYQI2wKBIZ1oB8DTAF+jF7BXfM8Ax3q3NRc8ywDRxE2B+wTHAFtcB07W1MMBvn\u002f9OOlovwJr0J364TS3A2QRXjedKK8DN4pVf0EwpwFm7\u002fineWyfA3aR12o1wJcDzCxLxo5MjwEpevxZeviHAISFwlYDwH8BqnXW4s3ccwK+UFeAnHhnANnzmsL3bFcB9cqwnarkSwDnjndTDYQ\u002fAtDXadkiTCcBmFMdrjfoDwH1CLifmUP2\u002fT3HlB1QU879Dd52K7ePiv+UnSd5R4IS\u002fOvvz72ni4D9dURJQ+cnwP4TpYayPW\u002fg\u002fBScFMaHN\u002fz8B25qktysDQLqzrdCEagZAm7h7aNo6CUB5mMDjjfkLQN0iPmxhZg5Av2S7KIlUEEDmVaM61V0RQGZN9JvoQxJAlpBrtNIkE0DOMSB089ITQFH4jZlogBRAe+kb6RcKFUDGRrsRBoQVQATYXMbc8RVAru37eWE8FkCaT\u002f71OYcWQLfnuW0WshZA8K3EQm7SFkC8CpAMTu0WQAYQZj6O5xZAqNc\u002f1QLjFkDjhzcGMc4WQHk+1Xl4qBZAEt8jEjyEFkANfRttlUoWQIQo713wCRZARqXYYAvLFUD\u002fFxPzV3YVQLUZeaeYHxVAYNsZKN3KFEDKG5eUrGMUQKvmO6Rj+xNAhywYLWWVE0Anl++hAyMTQLzIbit7rRJAAg8gqog6EkB9afTfBsMRQI+AbFs+RBFArAofDVzIEEDpKCrDQU8QQKUfnL2VmA9A+\u002f2Uq1WWDkBXqdWkWJoNQD8MWoUToQxAUnpdlgWbC0A176\u002fS55sKQABQhdyUowlApOyal3+wCEBkfFlDFLQHQNCxMNAVvwZAm3857mPRBUCphd9E3uoEQIH+LzuPAwRAaOcAU4ceA0AaI+MSMUECQMyj0FpsawFA2L\u002fQExmdAEBsYDisYaL\u002fPzqoUGkFEf4\u002fb6BF\u002fjmP\u002fD+hbo5Tuhz7P0v3wPhBufk\u002fYD5IoI1k+D+BmxPX8hf3P1wvo0CQ1PU\u002fdeDotzeg9D8V9GGfoXrzPwY\u002fd2CIY\u002fI\u002f62CLvaha8T\u002f\u002faAYWwl\u002fwPxu6oDot5e4\u002f3xXcREQc7T+Om+CFk2vrP7\u002fwr2hE1uk\u002fyeFxrt5b6D\u002f3epwh8fvmPytUlsYRtuU\u002f3r1y\u002fd2J5D8KQhKX+nbjP3OM1t8TfeI\u002fD6T1od2b4T+T8FEhE9PgP6rwkhJ3IuA\u002ftj8eHqcT3z+aHdcN9BHeP9reUmWGP90\u002f0J1bCh6c3D9MoUk+iSfcPzaJ7Yik4ds\u002fPgS5qFrK2z8="},"yaxis":"y2","type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"#E5ECF6","showlakes":true,"showland":true,"subunitcolor":"white"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"bgcolor":"#E5ECF6","radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","gridwidth":2,"linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white"},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","gridwidth":2,"linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white"},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","gridwidth":2,"linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"bgcolor":"#E5ECF6","caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","zerolinewidth":2}}},"xaxis":{"title":{"text":"Polar scattering angle (\u00b0)"}},"yaxis":{"title":{"text":"Differential scattering (mm\u207b\u00b9 sr\u207b\u00b9)"}},"xaxis2":{"anchor":"y2","domain":[0.58,0.96],"title":{"text":"Angle (\u00b0)"}},"yaxis2":{"anchor":"x2","domain":[0.34,0.82],"title":{"text":"Change (%)"}}},                        {"responsive": true}                    )                };            </script>        </div><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.025 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-scattering-02-structure-factor-phase-function-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/6c764e238b5ff3b8a6e1e7224f34efb2/02_structure_factor_phase_function.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">02_structure_factor_phase_function.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/a3108931253d9a58c50c2323095c005b/02_structure_factor_phase_function.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">02_structure_factor_phase_function.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/084631bb2151fddb757907656151536f/02_structure_factor_phase_function.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">02_structure_factor_phase_function.zip</span></code></a></p>
+</div>
+</div>
+</section>
+</section>
+
+
+  
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#calculate-the-percus-yevick-mixture-structure">Calculate the Percus–Yevick mixture structure</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluate-optical-amplitudes-for-the-same-size-classes">Evaluate optical amplitudes for the same size classes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compare-the-azimuth-averaged-differential-scattering-coefficients">Compare the azimuth-averaged differential scattering coefficients</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Martin Poinsinet de Sivry-Houle.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

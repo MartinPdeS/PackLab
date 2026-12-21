@@ -7,7 +7,7 @@ same medium. This independent-particle optical calculation contains no
 packing structure or multiple scattering.
 """
 
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 import numpy as np
 from PackLab import scattering, ureg
 
@@ -25,10 +25,9 @@ for wavelength in wavelengths:
     cross_sections.append(dataset.Csca.to("nanometer**2").magnitude[0])
 
 # %%
-figure, axis = plt.subplots()
-axis.plot(wavelengths, cross_sections, "o-")
-axis.set(
-    xlabel="wavelength (nm)", ylabel="scattering cross section (nm²)", title="Fixed 200 nm sphere"
-)
-axis.grid(alpha=0.2)
-figure.tight_layout()
+figure = go.Figure()
+figure.add_scatter(x=wavelengths, y=cross_sections, mode="lines+markers", name=None)
+figure.update_layout(xaxis_title="wavelength (nm)")
+figure.update_layout(yaxis_title="scattering cross section (nm²)")
+figure.update_layout(title="Fixed 200 nm sphere")
+figure.show()

@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PackLab.monte_carlo.results &#8212; PackLab 0.13.2 documentation</title>
+    <title>PackLab.monte_carlo.results &#8212; PackLab 0.14.0 documentation</title>
   
   
   
@@ -35,8 +35,8 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/default.css?v=02978338" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_layout.css?v=d37d3476" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_brand.css?v=0a4cfd6e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_layout.css?v=47ef99a5" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_brand.css?v=050412cf" />
     <link rel="stylesheet" type="text/css" href="../../../_static/layout.css?v=ff7c2d1f" />
   
   <!-- So that users can add custom icons -->
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=5af5502e"></script>
+    <script src="../../../_static/documentation_options.js?v=361a893e"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PackLab/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.13.2';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.14.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.13.2" />
+  <meta name="docsearch:version" content="0.14.0" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -528,24 +528,26 @@
   
   <h1>Source code for PackLab.monte_carlo.results</h1><div class="highlight"><pre>
 <span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">product</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">cached_property</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">wraps</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">plotly.graph_objects</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">go</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit.units</span><span class="w"> </span><span class="kn">import</span> <span class="n">Length</span><span class="p">,</span> <span class="n">ureg</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PackLab.monte_carlo.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Geometry</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PackLab.monte_carlo.reciprocal</span><span class="w"> </span><span class="kn">import</span> <span class="n">compute_structure_factors</span>
 
 
-<div class="viewcode-block" id="post_mpl_plot">
-<a class="viewcode-back" href="../../../code.html#PackLab.monte_carlo.results.post_mpl_plot">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">post_mpl_plot</span><span class="p">(</span><span class="n">plot_function</span><span class="p">):</span>
+<div class="viewcode-block" id="display_plot">
+<a class="viewcode-back" href="../../../code.html#PackLab.monte_carlo.results.display_plot">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">display_plot</span><span class="p">(</span><span class="n">plot_function</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Return a plotting wrapper with the former ``show`` convenience option."""</span>
 
     <span class="nd">@wraps</span><span class="p">(</span><span class="n">plot_function</span><span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="n">show</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
         <span class="n">figure</span> <span class="o">=</span> <span class="n">plot_function</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+            <span class="n">figure</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">figure</span>
 
     <span class="k">return</span> <span class="n">wrapper</span></div>
@@ -876,8 +878,8 @@
 
 <div class="viewcode-block" id="PackingResult.plot_centers">
 <a class="viewcode-back" href="../../../code.html#PackLab.monte_carlo.results.PackingResult.plot_centers">[docs]</a>
-    <span class="nd">@post_mpl_plot</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">plot_centers</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">maximum_points</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10_000</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">plt</span><span class="o">.</span><span class="n">Figure</span><span class="p">:</span>
+    <span class="nd">@display_plot</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot_centers</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">maximum_points</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10_000</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Plot the sphere centers in a 3D scatter plot.</span>
 
@@ -888,52 +890,54 @@
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">        plt.Figure</span>
-<span class="sd">            The matplotlib Figure object containing the 3D scatter plot.</span>
+<span class="sd">        go.Figure</span>
+<span class="sd">            The Plotly Figure object containing the 3D scatter plot.</span>
 <span class="sd">        """</span>
         <span class="n">n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">positions</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-        <span class="n">random_generator</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">()</span>
+        <span class="n">random_generator</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="n">maximum_points</span><span class="p">:</span>
             <span class="n">selected</span> <span class="o">=</span> <span class="n">random_generator</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">maximum_points</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">selected</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
 
-        <span class="n">figure</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">subplot_kw</span><span class="o">=</span><span class="p">{</span><span class="s2">"projection"</span><span class="p">:</span> <span class="s2">"3d"</span><span class="p">},</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
-
         <span class="n">positions</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">positions</span>
         <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">positions</span><span class="p">,</span> <span class="s2">"to"</span><span class="p">):</span>
             <span class="n">positions</span> <span class="o">=</span> <span class="n">positions</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"meter"</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span>
 
         <span class="n">lengths</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">domain</span><span class="o">.</span><span class="n">length_x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">domain</span><span class="o">.</span><span class="n">length_y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">domain</span><span class="o">.</span><span class="n">length_z</span><span class="p">)</span>
-        <span class="n">lengths</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="n">length</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"meter"</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="s2">"to"</span><span class="p">)</span> <span class="k">else</span> <span class="n">length</span> <span class="k">for</span> <span class="n">length</span> <span class="ow">in</span> <span class="n">lengths</span>
-        <span class="p">]</span>
+        <span class="n">lengths</span> <span class="o">=</span> <span class="p">[</span><span class="n">length</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"meter"</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="s2">"to"</span><span class="p">)</span> <span class="k">else</span> <span class="n">length</span> <span class="k">for</span> <span class="n">length</span> <span class="ow">in</span> <span class="n">lengths</span><span class="p">]</span>
 
-        <span class="n">axes</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span>
-            <span class="n">positions</span><span class="p">[</span><span class="n">selected</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
-            <span class="n">positions</span><span class="p">[</span><span class="n">selected</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
-            <span class="n">positions</span><span class="p">[</span><span class="n">selected</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
-            <span class="n">s</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
-            <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span>
+        <span class="n">figure</span> <span class="o">=</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">(</span>
+            <span class="n">go</span><span class="o">.</span><span class="n">Scatter3d</span><span class="p">(</span>
+                <span class="n">x</span><span class="o">=</span><span class="n">positions</span><span class="p">[</span><span class="n">selected</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+                <span class="n">y</span><span class="o">=</span><span class="n">positions</span><span class="p">[</span><span class="n">selected</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+                <span class="n">z</span><span class="o">=</span><span class="n">positions</span><span class="p">[</span><span class="n">selected</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
+                <span class="n">mode</span><span class="o">=</span><span class="s2">"markers"</span><span class="p">,</span>
+                <span class="n">marker</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span>
+                    <span class="n">size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+                    <span class="n">color</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">radii</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"meter"</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span><span class="p">[</span><span class="n">selected</span><span class="p">],</span>
+                    <span class="n">colorscale</span><span class="o">=</span><span class="s2">"Viridis"</span><span class="p">,</span>
+                    <span class="n">colorbar_title</span><span class="o">=</span><span class="s2">"Radius (m)"</span><span class="p">,</span>
+                <span class="p">),</span>
+            <span class="p">)</span>
         <span class="p">)</span>
-        <span class="n">axes</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">lengths</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-        <span class="n">axes</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">lengths</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
-        <span class="n">axes</span><span class="o">.</span><span class="n">set_zlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">lengths</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
-        <span class="n">axes</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"x (m)"</span><span class="p">)</span>
-        <span class="n">axes</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"y (m)"</span><span class="p">)</span>
-        <span class="n">axes</span><span class="o">.</span><span class="n">set_zlabel</span><span class="p">(</span><span class="s2">"z (m)"</span><span class="p">)</span>
-        <span class="n">axes</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"RSA centers (subsampled)"</span><span class="p">)</span>
-
+        <span class="n">figure</span><span class="o">.</span><span class="n">update_scenes</span><span class="p">(</span>
+            <span class="n">aspectmode</span><span class="o">=</span><span class="s2">"data"</span><span class="p">,</span>
+            <span class="o">**</span><span class="p">{</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">axis</span><span class="si">}</span><span class="s2">axis"</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">axis</span><span class="si">}</span><span class="s2"> (m)"</span><span class="p">,</span> <span class="nb">range</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">length</span><span class="p">])</span>
+                <span class="k">for</span> <span class="n">axis</span><span class="p">,</span> <span class="n">length</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="s2">"xyz"</span><span class="p">,</span> <span class="n">lengths</span><span class="p">)</span>
+            <span class="p">},</span>
+        <span class="p">)</span>
         <span class="k">return</span> <span class="n">figure</span></div>
 
 
 <div class="viewcode-block" id="PackingResult.plot_radius_distribution">
 <a class="viewcode-back" href="../../../code.html#PackLab.monte_carlo.results.PackingResult.plot_radius_distribution">[docs]</a>
-    <span class="nd">@post_mpl_plot</span>
+    <span class="nd">@display_plot</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">plot_radius_distribution</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">bins</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">40</span><span class="p">,</span> <span class="n">density</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.85</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">plt</span><span class="o">.</span><span class="n">Figure</span><span class="p">:</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Plot the distribution of sphere radii.</span>
 
@@ -946,34 +950,48 @@
 <span class="sd">        alpha : float</span>
 <span class="sd">            Transparency level for the histogram bars.</span>
 <span class="sd">        """</span>
-        <span class="n">radii</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">radii</span>
-
-        <span class="n">figure</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
-
-        <span class="n">axes</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">radii</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="n">bins</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="n">density</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">)</span>
-        <span class="n">axes</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"radius"</span><span class="p">)</span>
-        <span class="n">axes</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"density"</span> <span class="k">if</span> <span class="n">density</span> <span class="k">else</span> <span class="s2">"count"</span><span class="p">)</span>
-        <span class="n">axes</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Radius distribution"</span><span class="p">)</span>
-
+        <span class="n">values</span><span class="p">,</span> <span class="n">edges</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">histogram</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">radii</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"meter"</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="n">bins</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="n">density</span><span class="p">)</span>
+        <span class="n">figure</span> <span class="o">=</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">(</span>
+            <span class="n">go</span><span class="o">.</span><span class="n">Bar</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="p">(</span><span class="n">edges</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">edges</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">edges</span><span class="p">),</span> <span class="n">y</span><span class="o">=</span><span class="n">values</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="n">alpha</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">figure</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span><span class="n">xaxis_title</span><span class="o">=</span><span class="s2">"Radius (m)"</span><span class="p">,</span> <span class="n">yaxis_title</span><span class="o">=</span><span class="s2">"Density (1/m)"</span> <span class="k">if</span> <span class="n">density</span> <span class="k">else</span> <span class="s2">"Count"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">figure</span></div>
+
+
+    <span class="nd">@cached_property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">geometry</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Return periodic spatial observables for this snapshot."""</span>
+        <span class="k">return</span> <span class="n">Geometry</span><span class="p">(</span><span class="n">packing</span><span class="o">=</span><span class="bp">self</span><span class="p">)</span>
+
+<div class="viewcode-block" id="PackingResult.compute_structure_factors">
+<a class="viewcode-back" href="../../../code.html#PackLab.monte_carlo.results.PackingResult.compute_structure_factors">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_structure_factors</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Compute direct, FFT or radial structure factors on this snapshot."""</span>
+        <span class="k">return</span> <span class="n">compute_structure_factors</span><span class="p">(</span><span class="n">packing</span><span class="o">=</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="PackingResult.plot_packing">
 <a class="viewcode-back" href="../../../code.html#PackLab.monte_carlo.results.PackingResult.plot_packing">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">plot_packing</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">show</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot_packing</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">show</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">periodic_images</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">color_by</span><span class="o">=</span><span class="s2">"radius"</span><span class="p">,</span> <span class="n">contact_gap</span><span class="o">=</span><span class="kc">None</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Show all spheres and the simulation box in an interactive 3D view.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        show : bool, default=True</span>
 <span class="sd">            Open the Plotly figure after constructing it.</span>
+<span class="sd">        periodic_images : bool, default=False</span>
+<span class="sd">            Include image spheres intersecting the periodic box.</span>
+<span class="sd">        color_by : {"radius", "species", "coordination"}</span>
+<span class="sd">            Choose the value shown on the color scale.</span>
+<span class="sd">        contact_gap : length, optional</span>
+<span class="sd">            Draw contacts within this surface separation. Required for coordination.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        plotly.graph_objects.Figure</span>
 <span class="sd">            A figure in micrometres, with sphere radii represented geometrically.</span>
-<span class="sd">            Spheres are shown whole at their stored centres; periodic images are</span>
-<span class="sd">            not drawn, so particles at a periodic boundary can extend outside the box.</span>
 
 <span class="sd">        Notes</span>
 <span class="sd">        -----</span>
@@ -985,15 +1003,39 @@
         <span class="n">positions</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span>
             <span class="n">positions</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"micrometer"</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">positions</span><span class="p">,</span> <span class="s2">"to"</span><span class="p">)</span> <span class="k">else</span> <span class="n">positions</span> <span class="o">*</span> <span class="mf">1e6</span>
         <span class="p">)</span>
-        <span class="n">radii</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span>
-            <span class="n">radii</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"micrometer"</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">radii</span><span class="p">,</span> <span class="s2">"to"</span><span class="p">)</span> <span class="k">else</span> <span class="n">radii</span> <span class="o">*</span> <span class="mf">1e6</span>
-        <span class="p">)</span>
+        <span class="n">radii</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">radii</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"micrometer"</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">radii</span><span class="p">,</span> <span class="s2">"to"</span><span class="p">)</span> <span class="k">else</span> <span class="n">radii</span> <span class="o">*</span> <span class="mf">1e6</span><span class="p">)</span>
         <span class="n">lengths</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span>
             <span class="p">[</span>
                 <span class="n">length</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"micrometer"</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="s2">"to"</span><span class="p">)</span> <span class="k">else</span> <span class="n">length</span> <span class="o">*</span> <span class="mf">1e6</span>
                 <span class="k">for</span> <span class="n">length</span> <span class="ow">in</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">domain</span><span class="o">.</span><span class="n">length_x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">domain</span><span class="o">.</span><span class="n">length_y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">domain</span><span class="o">.</span><span class="n">length_z</span><span class="p">)</span>
             <span class="p">]</span>
         <span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">domain</span><span class="o">.</span><span class="n">use_periodic_boundaries</span><span class="p">:</span>
+            <span class="n">positions</span> <span class="o">=</span> <span class="n">positions</span> <span class="o">%</span> <span class="n">lengths</span>
+        <span class="k">if</span> <span class="n">color_by</span> <span class="o">==</span> <span class="s2">"radius"</span><span class="p">:</span>
+            <span class="n">colors</span> <span class="o">=</span> <span class="n">radii</span>
+        <span class="k">elif</span> <span class="n">color_by</span> <span class="o">==</span> <span class="s2">"species"</span><span class="p">:</span>
+            <span class="n">colors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sphere_configuration</span><span class="o">.</span><span class="n">classes_index</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">color_by</span> <span class="o">==</span> <span class="s2">"coordination"</span> <span class="ow">and</span> <span class="n">contact_gap</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">colors</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">coordination</span><span class="p">(</span><span class="n">gap</span><span class="o">=</span><span class="n">contact_gap</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Choose radius, species, or coordination with contact_gap."</span><span class="p">)</span>
+        <span class="n">figure</span> <span class="o">=</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">contact_gap</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">pairs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">contacts</span><span class="p">(</span><span class="n">gap</span><span class="o">=</span><span class="n">contact_gap</span><span class="p">)</span>
+            <span class="n">delta</span> <span class="o">=</span> <span class="n">positions</span><span class="p">[</span><span class="n">pairs</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]]</span> <span class="o">-</span> <span class="n">positions</span><span class="p">[</span><span class="n">pairs</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]]</span>
+            <span class="n">end</span> <span class="o">=</span> <span class="n">positions</span><span class="p">[</span><span class="n">pairs</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]]</span> <span class="o">+</span> <span class="n">delta</span> <span class="o">-</span> <span class="n">lengths</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">rint</span><span class="p">(</span><span class="n">delta</span> <span class="o">/</span> <span class="n">lengths</span><span class="p">)</span>
+            <span class="n">edges</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">((</span><span class="n">positions</span><span class="p">[</span><span class="n">pairs</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]],</span> <span class="n">end</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">end</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+            <span class="n">figure</span><span class="o">.</span><span class="n">add_scatter3d</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">edges</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">y</span><span class="o">=</span><span class="n">edges</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">z</span><span class="o">=</span><span class="n">edges</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"lines"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Contacts"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">periodic_images</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">domain</span><span class="o">.</span><span class="n">use_periodic_boundaries</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Periodic images require a periodic domain."</span><span class="p">)</span>
+            <span class="n">copies</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">for</span> <span class="n">shift</span> <span class="ow">in</span> <span class="n">product</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">repeat</span><span class="o">=</span><span class="mi">3</span><span class="p">):</span>
+                <span class="n">shifted</span> <span class="o">=</span> <span class="n">positions</span> <span class="o">+</span> <span class="n">lengths</span> <span class="o">*</span> <span class="n">shift</span>
+                <span class="n">mask</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">shifted</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">shifted</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">lengths</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">radii</span>
+                <span class="n">copies</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">shifted</span><span class="p">[</span><span class="n">mask</span><span class="p">],</span> <span class="n">radii</span><span class="p">[</span><span class="n">mask</span><span class="p">],</span> <span class="n">colors</span><span class="p">[</span><span class="n">mask</span><span class="p">]))</span>
+            <span class="n">positions</span><span class="p">,</span> <span class="n">radii</span><span class="p">,</span> <span class="n">colors</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">items</span><span class="p">)</span> <span class="k">for</span> <span class="n">items</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">copies</span><span class="p">))</span>
         <span class="n">longitude</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="mi">13</span><span class="p">)[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
         <span class="n">latitude</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span>
         <span class="n">theta</span><span class="p">,</span> <span class="n">phi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">longitude</span><span class="p">,</span> <span class="n">latitude</span><span class="p">)</span>
@@ -1021,7 +1063,6 @@
         <span class="n">triangles</span> <span class="o">=</span> <span class="p">(</span>
             <span class="n">triangles</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:]</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">radii</span><span class="p">))[:,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">vertices_per_sphere</span>
         <span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
-        <span class="n">figure</span> <span class="o">=</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">()</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">radii</span><span class="p">):</span>
             <span class="n">figure</span><span class="o">.</span><span class="n">add_trace</span><span class="p">(</span>
                 <span class="n">go</span><span class="o">.</span><span class="n">Mesh3d</span><span class="p">(</span>
@@ -1031,8 +1072,10 @@
                     <span class="n">i</span><span class="o">=</span><span class="n">triangles</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span>
                     <span class="n">j</span><span class="o">=</span><span class="n">triangles</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span>
                     <span class="n">k</span><span class="o">=</span><span class="n">triangles</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">],</span>
-                    <span class="n">color</span><span class="o">=</span><span class="s2">"#2583b8"</span><span class="p">,</span>
-                    <span class="n">opacity</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+                    <span class="n">intensity</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">colors</span><span class="p">,</span> <span class="n">vertices_per_sphere</span><span class="p">),</span>
+                    <span class="n">colorscale</span><span class="o">=</span><span class="s2">"Viridis"</span><span class="p">,</span>
+                    <span class="n">colorbar_title</span><span class="o">=</span><span class="s2">"Radius (µm)"</span> <span class="k">if</span> <span class="n">color_by</span> <span class="o">==</span> <span class="s2">"radius"</span> <span class="k">else</span> <span class="n">color_by</span><span class="p">,</span>
+                    <span class="n">opacity</span><span class="o">=</span><span class="mf">1.0</span> <span class="k">if</span> <span class="n">contact_gap</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="mf">0.45</span><span class="p">,</span>
                     <span class="n">flatshading</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
                     <span class="n">lighting</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">ambient</span><span class="o">=</span><span class="mf">0.55</span><span class="p">,</span> <span class="n">diffuse</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">specular</span><span class="o">=</span><span class="mf">0.25</span><span class="p">),</span>
                     <span class="n">hoverinfo</span><span class="o">=</span><span class="s2">"skip"</span><span class="p">,</span>
@@ -1059,9 +1102,7 @@
             <span class="p">)</span>
         <span class="p">)</span>
         <span class="n">figure</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span>
-            <span class="n">scene</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span>
-                <span class="n">xaxis_title</span><span class="o">=</span><span class="s2">"x (µm)"</span><span class="p">,</span> <span class="n">yaxis_title</span><span class="o">=</span><span class="s2">"y (µm)"</span><span class="p">,</span> <span class="n">zaxis_title</span><span class="o">=</span><span class="s2">"z (µm)"</span><span class="p">,</span> <span class="n">aspectmode</span><span class="o">=</span><span class="s2">"data"</span>
-            <span class="p">),</span>
+            <span class="n">scene</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">xaxis_title</span><span class="o">=</span><span class="s2">"x (µm)"</span><span class="p">,</span> <span class="n">yaxis_title</span><span class="o">=</span><span class="s2">"y (µm)"</span><span class="p">,</span> <span class="n">zaxis_title</span><span class="o">=</span><span class="s2">"z (µm)"</span><span class="p">,</span> <span class="n">aspectmode</span><span class="o">=</span><span class="s2">"data"</span><span class="p">),</span>
             <span class="n">margin</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">l</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="mi">35</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span>
             <span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Packing: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">radii</span><span class="p">)</span><span class="si">}</span><span class="s2"> spheres"</span><span class="p">,</span>
         <span class="p">)</span>
@@ -1072,13 +1113,12 @@
 
 <div class="viewcode-block" id="PackingResult.plot_pair_correlation">
 <a class="viewcode-back" href="../../../code.html#PackLab.monte_carlo.results.PackingResult.plot_pair_correlation">[docs]</a>
-    <span class="nd">@post_mpl_plot</span>
+    <span class="nd">@display_plot</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">plot_pair_correlation</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">n_bins</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">80</span><span class="p">,</span> <span class="n">maximum_pairs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">300_000</span><span class="p">,</span> <span class="n">random_seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">plt</span><span class="o">.</span><span class="n">Figure</span><span class="p">:</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Plot the partial pair correlation functions g_ij(r) obtained from the RSA</span>
-<span class="sd">        configuration, overlaying all (i, j) curves on a single axis.</span>
+<span class="sd">        Plot each distinct partial pair correlation g_ij(r) on a common axis.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -1092,51 +1132,23 @@
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">        matplotlib.figure.Figure</span>
+<span class="sd">        go.Figure</span>
 <span class="sd">            Figure containing the overlaid plot of all g_ij(r) curves.</span>
 <span class="sd">        """</span>
-        <span class="c1"># Call C++ to compute (centers, g_ij)</span>
         <span class="n">centers</span><span class="p">,</span> <span class="n">g_matrix</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">binding</span><span class="o">.</span><span class="n">compute_partial_pair_correlations</span><span class="p">(</span>
             <span class="n">n_bins</span><span class="o">=</span><span class="n">n_bins</span><span class="p">,</span>
             <span class="n">maximum_pairs</span><span class="o">=</span><span class="n">maximum_pairs</span><span class="p">,</span>
             <span class="n">random_seed</span><span class="o">=</span><span class="n">random_seed</span><span class="p">,</span>
         <span class="p">)</span>
 
-        <span class="n">centers</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">centers</span><span class="p">)</span>
         <span class="n">g_matrix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">g_matrix</span><span class="p">)</span>  <span class="c1"># shape (K, K, bins)</span>
         <span class="n">K</span> <span class="o">=</span> <span class="n">g_matrix</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
-        <span class="n">figure</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-
+        <span class="n">figure</span> <span class="o">=</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">()</span>
         <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">K</span><span class="p">):</span>
-            <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">K</span><span class="p">):</span>
-                <span class="n">gij</span> <span class="o">=</span> <span class="n">g_matrix</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span>
-                <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-                    <span class="n">centers</span><span class="p">,</span>
-                    <span class="n">gij</span><span class="p">,</span>
-                    <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span>
-                    <span class="n">alpha</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span>
-                    <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"g[</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">,</span><span class="si">{</span><span class="n">j</span><span class="si">}</span><span class="s2">](r)"</span><span class="p">,</span>
-                <span class="p">)</span>
-
-        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"r"</span><span class="p">)</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"g_ij(r)"</span><span class="p">)</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span>
-
-        <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">"Partial pair correlation functions g_ij(r), "</span>
-            <span class="sa">f</span><span class="s2">"K=</span><span class="si">{</span><span class="n">K</span><span class="si">}</span><span class="s2">, periodic=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">domain</span><span class="o">.</span><span class="n">use_periodic_boundaries</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
-            <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span>
-            <span class="n">weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span>
-        <span class="p">)</span>
-
-        <span class="c1"># Legend can get large when K grows, so keep it compact</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span>
-            <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
-            <span class="n">ncol</span><span class="o">=</span><span class="nb">min</span><span class="p">(</span><span class="n">K</span> <span class="o">*</span> <span class="n">K</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
-            <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-        <span class="p">)</span>
-
+            <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">K</span><span class="p">):</span>
+                <span class="n">figure</span><span class="o">.</span><span class="n">add_scatter</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">centers</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">g_matrix</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">],</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"lines"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"g[</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">,</span><span class="si">{</span><span class="n">j</span><span class="si">}</span><span class="s2">]"</span><span class="p">)</span>
+        <span class="n">figure</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span><span class="n">xaxis_title</span><span class="o">=</span><span class="s2">"Separation (m)"</span><span class="p">,</span> <span class="n">yaxis_title</span><span class="o">=</span><span class="s2">"Partial pair correlation"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">figure</span></div>
 </div>
 

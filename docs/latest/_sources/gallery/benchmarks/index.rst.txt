@@ -79,6 +79,23 @@ physical inputs.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Hold the radius, target volume fraction and displacement fixed. The median of three ten-sweep runs excludes sampler construction and includes one snapshot per run. Set PACKLAB_LARGE_BENCHMARK=1 to include a box with about 100,000 spheres. Timings depend on the machine and compiler.">
+
+.. only:: html
+
+  .. image:: /gallery/benchmarks/images/thumb/sphx_glr_metropolis_particle_scaling_thumb.png
+    :alt:
+
+  :doc:`/gallery/benchmarks/metropolis_particle_scaling`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Metropolis cost as the box grows</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Measure the cost of advancing the same initial periodic configuration for several sweep counts. Each measurement starts a new sampler with the same seed; the reported median of three runs includes sampler construction. These short timings measure work, not equilibration or statistical accuracy. Report hardware, package version, and thread settings with results.">
 
 .. only:: html
@@ -141,6 +158,7 @@ physical inputs.
    /gallery/benchmarks/analytical_distance_scaling
    /gallery/benchmarks/analytical_grid_scaling
    /gallery/benchmarks/analytical_species_scaling
+   /gallery/benchmarks/metropolis_particle_scaling
    /gallery/benchmarks/metropolis_sweep_scaling
    /gallery/benchmarks/rsa_box_scaling
    /gallery/benchmarks/rsa_density_scaling

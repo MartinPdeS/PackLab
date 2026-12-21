@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Benchmarks &#8212; PackLab 0.13.2 documentation</title>
+    <title>Benchmarks &#8212; PackLab 0.14.0 documentation</title>
   
   
   
@@ -36,8 +36,8 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=02978338" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=d37d3476" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=0a4cfd6e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=47ef99a5" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=050412cf" />
     <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=ff7c2d1f" />
   
   <!-- So that users can add custom icons -->
@@ -46,16 +46,17 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=5af5502e"></script>
+    <script src="../../_static/documentation_options.js?v=361a893e"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../_static/plotly.min.js?v=ab5aad05"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'gallery/benchmarks/index';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PackLab/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.13.2';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.14.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -69,7 +70,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.13.2" />
+  <meta name="docsearch:version" content="0.14.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -503,6 +504,7 @@
 <li class="toctree-l2"><a class="reference internal" href="analytical_distance_scaling.html">Analytical evaluation scaling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="analytical_grid_scaling.html">Analytical wavenumber-grid cost</a></li>
 <li class="toctree-l2"><a class="reference internal" href="analytical_species_scaling.html">Percus–Yevick mixture-size scaling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="metropolis_particle_scaling.html">Metropolis cost as the box grows</a></li>
 <li class="toctree-l2"><a class="reference internal" href="metropolis_sweep_scaling.html">Metropolis sampling cost per sweep</a></li>
 <li class="toctree-l2"><a class="reference internal" href="rsa_box_scaling.html">RSA generation scaling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="rsa_density_scaling.html">RSA cost at different target fractions</a></li>
@@ -522,6 +524,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../scattering/03_wavelength_sweep.html">Single-sphere wavelength sweep</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../scattering/04_refractive_index.html">Effect of optical contrast</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../scattering/05_independent_mixture.html">Independent scattering from a size mixture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scattering/06_preparation_history.html">Does preparation history change predicted scattering?</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../validation/index.html">Validation and comparison</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -530,6 +533,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../validation/percus_yevick_regime_convergence.html">Grid refinement across mixture regimes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../validation/percus_yevick_vs_tsang_2001.html">PackLab Percus–Yevick versus the Tsang et al. reference</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../validation/percus_yevick_vs_tsang_2001_monodisperse.html">PackLab monodisperse Percus–Yevick versus Tsang et al.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/periodic_modes.html">Check the reciprocal grid and particle mesh</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../validation/rsa_density_ensemble.html">RSA ensembles across packing fractions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../validation/rsa_ensemble_vs_analytical.html">RSA ensemble versus a Percus–Yevick reference</a></li>
 </ul>
@@ -615,6 +619,9 @@ physical inputs.</p>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Measure the cost of evaluating mixtures with different numbers of radius classes on fixed radial and wavenumber grids. The physical size distribution changes with the number of classes, so this benchmark measures computational scaling rather than a numerical convergence sequence. The manual grid uses 12 samples per longest-distance oscillation and a 0.01 µm radial resolution; verify convergence separately before using it in a scientific calculation."><img alt="" src="../../_images/sphx_glr_analytical_species_scaling_thumb.png" />
 <p><a class="reference internal" href="analytical_species_scaling.html"><span class="doc">Percus–Yevick mixture-size scaling</span></a></p>
   <div class="sphx-glr-thumbnail-title">Percus--Yevick mixture-size scaling</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Hold the radius, target volume fraction and displacement fixed. The median of three ten-sweep runs excludes sampler construction and includes one snapshot per run. Set PACKLAB_LARGE_BENCHMARK=1 to include a box with about 100,000 spheres. Timings depend on the machine and compiler."><img alt="" src="../../_images/sphx_glr_metropolis_particle_scaling_thumb.png" />
+<p><a class="reference internal" href="metropolis_particle_scaling.html"><span class="doc">Metropolis cost as the box grows</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Metropolis cost as the box grows</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Measure the cost of advancing the same initial periodic configuration for several sweep counts. Each measurement starts a new sampler with the same seed; the reported median of three runs includes sampler construction. These short timings measure work, not equilibration or statistical accuracy. Report hardware, package version, and thread settings with results."><img alt="" src="../../_images/sphx_glr_metropolis_sweep_scaling_thumb.png" />
 <p><a class="reference internal" href="metropolis_sweep_scaling.html"><span class="doc">Metropolis sampling cost per sweep</span></a></p>
   <div class="sphx-glr-thumbnail-title">Metropolis sampling cost per sweep</div>

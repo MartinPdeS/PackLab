@@ -14,7 +14,7 @@ autocorrelation, finite-size effects, and uncertainty before interpreting a
 scientific comparison.
 """
 
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 import numpy as np
 
 from PackLab import analytical, monte_carlo, samplers, ureg
@@ -95,21 +95,31 @@ print(f"Measured volume fraction: {volume_fraction:.3f}")
 # Plot the comparison
 # -------------------
 
-figure, axis = plt.subplots(figsize=(7, 4))
-_ = axis.plot(centers, mean_g, color="C1", label="Metropolis chain mean")
-_ = axis.fill_between(
-    centers,
-    mean_g - sample_spread,
-    mean_g + sample_spread,
-    color="C1",
-    alpha=0.25,
-    label="variation across chain samples",
+figure = go.Figure()
+figure.add_scatter(x=centers.to("micrometer").magnitude, y=mean_g, mode="lines", name="Metropolis chain mean")
+figure.add_scatter(
+    x=centers.to("micrometer").magnitude,
+    y=mean_g - sample_spread,
+    mode="lines",
+    line_width=0,
+    showlegend=False,
 )
-_ = axis.plot(centers, py_result.g[0, 0], "k--", label="Percus--Yevick")
-axis.set_xlabel("separation $r$ [$\\mu$m]")
-axis.set_ylabel("$g(r)$")
-axis.set_title("Metropolis hard spheres and matching Percus--Yevick reference")
-axis.grid(alpha=0.2)
-_ = axis.legend()
-figure.tight_layout()
-plt.show()
+figure.add_scatter(
+    x=centers.to("micrometer").magnitude,
+    y=mean_g + sample_spread,
+    mode="lines",
+    name="variation across chain samples",
+    fill="tonexty",
+    line_width=0,
+)
+figure.add_scatter(
+    x=centers.to("micrometer").magnitude,
+    y=py_result.g[0, 0],
+    mode="lines",
+    name="Percus--Yevick",
+    line_dash="dash",
+)
+figure.update_layout(xaxis_title="separation $r$ [$\\mu$m]")
+figure.update_layout(yaxis_title="$g(r)$")
+figure.update_layout(title="Metropolis hard spheres and matching Percus--Yevick reference")
+figure.show()

@@ -7,7 +7,7 @@ its number density. This approximation omits interference from particle
 correlations; see the structure-factor example for a correlated reference.
 """
 
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 import numpy as np
 from PackLab import scattering, ureg
 
@@ -28,12 +28,9 @@ for fraction in fractions:
     coefficients.append(dataset.get_mu_independant(densities).to("1 / meter").magnitude)
 
 # %%
-figure, axis = plt.subplots()
-axis.plot(fractions, coefficients, "o-")
-axis.set(
-    xlabel="number fraction of 150 nm spheres",
-    ylabel="scattering coefficient (1/m)",
-    title="Independent scattering at fixed total number density",
-)
-axis.grid(alpha=0.2)
-figure.tight_layout()
+figure = go.Figure()
+figure.add_scatter(x=fractions, y=coefficients, mode="lines+markers", name=None)
+figure.update_layout(xaxis_title="number fraction of 150 nm spheres")
+figure.update_layout(yaxis_title="scattering coefficient (1/m)")
+figure.update_layout(title="Independent scattering at fixed total number density")
+figure.show()

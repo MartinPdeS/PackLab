@@ -36,4 +36,5 @@ Choose a workflow
    monte_carlo
    scattering
    outputs
+   matched_systems
    theory

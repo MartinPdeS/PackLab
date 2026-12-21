@@ -227,6 +227,23 @@ physical inputs.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Hold the radius, target volume fraction and displacement fixed. The median of three ten-sweep runs excludes sampler construction and includes one snapshot per run. Set PACKLAB_LARGE_BENCHMARK=1 to include a box with about 100,000 spheres. Timings depend on the machine and compiler.">
+
+.. only:: html
+
+  .. image:: /gallery/benchmarks/images/thumb/sphx_glr_metropolis_particle_scaling_thumb.png
+    :alt:
+
+  :doc:`/gallery/benchmarks/metropolis_particle_scaling`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Metropolis cost as the box grows</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Measure the cost of advancing the same initial periodic configuration for several sweep counts. Each measurement starts a new sampler with the same seed; the reported median of three runs includes sampler construction. These short timings measure work, not equilibration or statistical accuracy. Report hardware, package version, and thread settings with results.">
 
 .. only:: html
@@ -506,6 +523,23 @@ simulation of an RSA configuration.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare one RSA deposit and one later Metropolis state in the same periodic box. The particle count and radii stay fixed. The Percus–Yevick reference uses the measured density. A short trajectory illustrates the calculation. Independent chains, box-size checks and a radial resolution study are needed to distinguish preparation effects from finite sampling. The correction neglects recurrent scattering and near-field coupling.">
+
+.. only:: html
+
+  .. image:: /gallery/scattering/images/thumb/sphx_glr_06_preparation_history_thumb.png
+    :alt:
+
+  :doc:`/gallery/scattering/06_preparation_history`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Does preparation history change predicted scattering?</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -628,6 +662,23 @@ is informative but is not an expectation of exact equality.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">PackLab monodisperse Percus--Yevick versus Tsang et al.</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="For a periodic cube of side L the first nonzero wavenumber is 2π/L. The particle mesh approximates direct summation on the same lattice. Compare their errors as the mesh is refined. The plotted interval for the pair correlation is pointwise across independent RSA replicas.">
+
+.. only:: html
+
+  .. image:: /gallery/validation/images/thumb/sphx_glr_periodic_modes_thumb.png
+    :alt:
+
+  :doc:`/gallery/validation/periodic_modes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Check the reciprocal grid and particle mesh</div>
     </div>
 
 

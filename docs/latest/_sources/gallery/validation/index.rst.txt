@@ -123,6 +123,23 @@ is informative but is not an expectation of exact equality.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="For a periodic cube of side L the first nonzero wavenumber is 2π/L. The particle mesh approximates direct summation on the same lattice. Compare their errors as the mesh is refined. The plotted interval for the pair correlation is pointwise across independent RSA replicas.">
+
+.. only:: html
+
+  .. image:: /gallery/validation/images/thumb/sphx_glr_periodic_modes_thumb.png
+    :alt:
+
+  :doc:`/gallery/validation/periodic_modes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Check the reciprocal grid and particle mesh</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Compare independent monodisperse RSA configurations with Percus--Yevick at three packing fractions. Each analytical curve uses the mean measured RSA fraction; individual runs have the same radius and periodic box size. Shading shows one standard error across independent RSA configurations, not the error of the analytical model or a confidence interval for model discrepancy.">
 
 .. only:: html
@@ -170,6 +187,7 @@ is informative but is not an expectation of exact equality.
    /gallery/validation/percus_yevick_regime_convergence
    /gallery/validation/percus_yevick_vs_tsang_2001
    /gallery/validation/percus_yevick_vs_tsang_2001_monodisperse
+   /gallery/validation/periodic_modes
    /gallery/validation/rsa_density_ensemble
    /gallery/validation/rsa_ensemble_vs_analytical
 

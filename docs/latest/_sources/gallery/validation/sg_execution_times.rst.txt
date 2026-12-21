@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:04.818** total execution time for 7 files **from gallery/validation**:
+**00:03.353** total execution time for 8 files **from gallery/validation**:
 
 .. container::
 
@@ -33,23 +33,26 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_validation_rsa_ensemble_vs_analytical.py` (``rsa_ensemble_vs_analytical.py``)
-     - 00:03.755
+     - 00:02.870
      - 0.0
-   * - :ref:`sphx_glr_gallery_validation_percus_yevick_grid_convergence.py` (``percus_yevick_grid_convergence.py``)
-     - 00:00.328
+   * - :ref:`sphx_glr_gallery_validation_periodic_modes.py` (``periodic_modes.py``)
+     - 00:00.159
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_percus_yevick_regime_convergence.py` (``percus_yevick_regime_convergence.py``)
-     - 00:00.228
+     - 00:00.125
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_rsa_density_ensemble.py` (``rsa_density_ensemble.py``)
-     - 00:00.198
+     - 00:00.072
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_metropolis_vs_analytical.py` (``metropolis_vs_analytical.py``)
-     - 00:00.127
+     - 00:00.042
      - 0.0
-   * - :ref:`sphx_glr_gallery_validation_percus_yevick_vs_tsang_2001.py` (``percus_yevick_vs_tsang_2001.py``)
-     - 00:00.093
+   * - :ref:`sphx_glr_gallery_validation_percus_yevick_grid_convergence.py` (``percus_yevick_grid_convergence.py``)
+     - 00:00.037
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_percus_yevick_vs_tsang_2001_monodisperse.py` (``percus_yevick_vs_tsang_2001_monodisperse.py``)
-     - 00:00.088
+     - 00:00.024
+     - 0.0
+   * - :ref:`sphx_glr_gallery_validation_percus_yevick_vs_tsang_2001.py` (``percus_yevick_vs_tsang_2001.py``)
+     - 00:00.022
      - 0.0

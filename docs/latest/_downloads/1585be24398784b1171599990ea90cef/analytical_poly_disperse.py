@@ -19,7 +19,7 @@ each species pair :math:`(i, j)`.
 
 """
 
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 import numpy as np
 
 from PackLab import ureg
@@ -53,24 +53,21 @@ result = solver.compute(distances=distances)
 
 
 # %%
-figure, ax = plt.subplots(1, 1)
+figure = go.Figure()
 
-r = result.distances.magnitude
+separations = result.distances.to("micrometer").magnitude
 n = result.g.shape[0]
 
 
 for i in range(n):
     for j in range(n):
-        _ = ax.plot(
-            result.distances.magnitude,
-            result.g[i, j, :],
-            label=f"g[{i},{j}]"
+        figure.add_scatter(
+            x=separations, y=result.g[i, j, :], mode="lines", name=f"g[{i},{j}]"
         )
 
-ax.set_xlabel("r")
-ax.set_ylabel("g(r)")
-ax.set_title("Radial distribution functions")
+figure.update_layout(xaxis_title="Separation (µm)")
+figure.update_layout(yaxis_title="g(r)")
+figure.update_layout(title="Radial distribution functions")
 
-_ = ax.legend()
 
-plt.show()
+figure.show()

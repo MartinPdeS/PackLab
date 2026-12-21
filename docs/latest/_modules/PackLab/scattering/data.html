@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PackLab.scattering.data &#8212; PackLab 0.13.2 documentation</title>
+    <title>PackLab.scattering.data &#8212; PackLab 0.14.0 documentation</title>
   
   
   
@@ -35,8 +35,8 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/default.css?v=02978338" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_layout.css?v=d37d3476" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_brand.css?v=0a4cfd6e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_layout.css?v=47ef99a5" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_brand.css?v=050412cf" />
     <link rel="stylesheet" type="text/css" href="../../../_static/layout.css?v=ff7c2d1f" />
   
   <!-- So that users can add custom icons -->
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=5af5502e"></script>
+    <script src="../../../_static/documentation_options.js?v=361a893e"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PackLab/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.13.2';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.14.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.13.2" />
+  <meta name="docsearch:version" content="0.14.0" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -530,6 +530,7 @@
 <span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">plotly.graph_objects</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">go</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">NDArray</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span><span class="p">,</span> <span class="n">validate_quantity</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit.units</span><span class="w"> </span><span class="kn">import</span> <span class="n">Angle</span><span class="p">,</span> <span class="n">Length</span>
@@ -542,7 +543,7 @@
 
 
 <div class="viewcode-block" id="ScatteringData">
-<a class="viewcode-back" href="../../../code.html#PackLab.scattering.ScatteringData">[docs]</a>
+<a class="viewcode-back" href="../../../code.html#PackLab.scattering.data.ScatteringData">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">ScatteringData</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Far-field scattering data for a single particle diameter.</span>
@@ -559,30 +560,27 @@
     <span class="n">diameter</span><span class="p">:</span> <span class="n">Length</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
 <div class="viewcode-block" id="ScatteringData.plot">
-<a class="viewcode-back" href="../../../code.html#PackLab.scattering.ScatteringData.plot">[docs]</a>
+<a class="viewcode-back" href="../../../code.html#PackLab.scattering.data.ScatteringData.plot">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">plot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">tight_layout</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Plot the magnitudes of the two scattering amplitudes."""</span>
-        <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 
         <span class="n">phi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">phi</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"radian"</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">phi</span><span class="p">,</span> <span class="s2">"to"</span><span class="p">)</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">phi</span>
         <span class="n">s1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">S1</span><span class="o">.</span><span class="n">magnitude</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">S1</span><span class="p">,</span> <span class="s2">"magnitude"</span><span class="p">)</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">S1</span><span class="p">)</span>
         <span class="n">s2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">S2</span><span class="o">.</span><span class="n">magnitude</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">S2</span><span class="p">,</span> <span class="s2">"magnitude"</span><span class="p">)</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">S2</span><span class="p">)</span>
 
-        <span class="n">figure</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
-        <span class="n">axes</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">phi</span><span class="p">,</span> <span class="n">s1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"|S1|"</span><span class="p">)</span>
-        <span class="n">axes</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">phi</span><span class="p">,</span> <span class="n">s2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"|S2|"</span><span class="p">)</span>
-        <span class="n">axes</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"polar angle (rad)"</span><span class="p">)</span>
-        <span class="n">axes</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"amplitude"</span><span class="p">)</span>
-        <span class="n">axes</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+        <span class="n">figure</span> <span class="o">=</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">()</span>
+        <span class="n">figure</span><span class="o">.</span><span class="n">add_scatter</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">phi</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">s1</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"|S1|"</span><span class="p">)</span>
+        <span class="n">figure</span><span class="o">.</span><span class="n">add_scatter</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">phi</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">s2</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"|S2|"</span><span class="p">)</span>
+        <span class="n">figure</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span><span class="n">xaxis_title</span><span class="o">=</span><span class="s2">"Polar angle (rad)"</span><span class="p">,</span> <span class="n">yaxis_title</span><span class="o">=</span><span class="s2">"Amplitude"</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">tight_layout</span><span class="p">:</span>
-            <span class="n">figure</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+            <span class="n">figure</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span><span class="n">margin</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">t</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">l</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mi">20</span><span class="p">))</span>
         <span class="k">return</span> <span class="n">figure</span></div>
 </div>
 
 
 
 <div class="viewcode-block" id="AngularScatteringResult">
-<a class="viewcode-back" href="../../../code.html#PackLab.scattering.AngularScatteringResult">[docs]</a>
+<a class="viewcode-back" href="../../../code.html#PackLab.scattering.data.AngularScatteringResult">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">AngularScatteringResult</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Differential scattering resolved by physical polar and azimuth angles.</span>
@@ -609,7 +607,7 @@
         <span class="k">return</span> <span class="n">values</span> <span class="o">*</span> <span class="n">differential</span><span class="o">.</span><span class="n">units</span>
 
 <div class="viewcode-block" id="AngularScatteringResult.azimuth_average">
-<a class="viewcode-back" href="../../../code.html#PackLab.scattering.AngularScatteringResult.azimuth_average">[docs]</a>
+<a class="viewcode-back" href="../../../code.html#PackLab.scattering.data.AngularScatteringResult.azimuth_average">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">azimuth_average</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Average the differential scattering coefficient at each polar angle.</span>
 
@@ -623,7 +621,7 @@
 
 
 <div class="viewcode-block" id="AngularScatteringResult.integrate_solid_angle">
-<a class="viewcode-back" href="../../../code.html#PackLab.scattering.AngularScatteringResult.integrate_solid_angle">[docs]</a>
+<a class="viewcode-back" href="../../../code.html#PackLab.scattering.data.AngularScatteringResult.integrate_solid_angle">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">integrate_solid_angle</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Integrate the differential scattering coefficient over the sampled solid angle.</span>
 
@@ -648,7 +646,7 @@
 <span class="c1"># and the azimuthal rotation around the incident axis is in [0, 2*pi).</span>
 <span class="c1"># In this class, `self.phi` is used with sin(self.phi) weights, so it behaves like a polar angle.</span>
 <div class="viewcode-block" id="ScatteringDataset">
-<a class="viewcode-back" href="../../../code.html#PackLab.scattering.ScatteringDataset">[docs]</a>
+<a class="viewcode-back" href="../../../code.html#PackLab.scattering.data.ScatteringDataset">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ScatteringDataset</span><span class="p">(</span><span class="nb">list</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Container for multi size scattering data and mixture level post processing.</span>
@@ -731,7 +729,7 @@
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Scattering diameters must match twice the structure radii in species order."</span><span class="p">)</span>
 
 <div class="viewcode-block" id="ScatteringDataset.scattering_coefficient">
-<a class="viewcode-back" href="../../../code.html#PackLab.scattering.ScatteringDataset.scattering_coefficient">[docs]</a>
+<a class="viewcode-back" href="../../../code.html#PackLab.scattering.data.ScatteringDataset.scattering_coefficient">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">scattering_coefficient</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="o">*</span><span class="p">,</span>
@@ -774,7 +772,7 @@
 
 
 <div class="viewcode-block" id="ScatteringDataset.angular_scattering">
-<a class="viewcode-back" href="../../../code.html#PackLab.scattering.ScatteringDataset.angular_scattering">[docs]</a>
+<a class="viewcode-back" href="../../../code.html#PackLab.scattering.data.ScatteringDataset.angular_scattering">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">angular_scattering</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="o">*</span><span class="p">,</span>
@@ -826,7 +824,7 @@
 
 
 <div class="viewcode-block" id="ScatteringDataset.process">
-<a class="viewcode-back" href="../../../code.html#PackLab.scattering.ScatteringDataset.process">[docs]</a>
+<a class="viewcode-back" href="../../../code.html#PackLab.scattering.data.ScatteringDataset.process">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">process</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Stack per diameter fields into dense arrays.</span>
@@ -938,7 +936,7 @@
         <span class="k">return</span> <span class="n">density_values</span><span class="p">,</span> <span class="n">H_values</span><span class="p">,</span> <span class="n">wavenumber_values</span>
 
 <div class="viewcode-block" id="ScatteringDataset.get_alpha_beta_factor">
-<a class="viewcode-back" href="../../../code.html#PackLab.scattering.ScatteringDataset.get_alpha_beta_factor">[docs]</a>
+<a class="viewcode-back" href="../../../code.html#PackLab.scattering.data.ScatteringDataset.get_alpha_beta_factor">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_alpha_beta_factor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">densities</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">NDArray</span><span class="p">,</span> <span class="n">NDArray</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Build number density factors for mixture sums.</span>
@@ -971,7 +969,7 @@
 
 
 <div class="viewcode-block" id="ScatteringDataset.get_F_matrix">
-<a class="viewcode-back" href="../../../code.html#PackLab.scattering.ScatteringDataset.get_F_matrix">[docs]</a>
+<a class="viewcode-back" href="../../../code.html#PackLab.scattering.data.ScatteringDataset.get_F_matrix">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_F_matrix</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">theta_points</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Construct the vector scattering amplitude tensor F for each size, angle, and azimuth.</span>
@@ -1025,7 +1023,7 @@
 
 
 <div class="viewcode-block" id="ScatteringDataset.get_mu_independant">
-<a class="viewcode-back" href="../../../code.html#PackLab.scattering.ScatteringDataset.get_mu_independant">[docs]</a>
+<a class="viewcode-back" href="../../../code.html#PackLab.scattering.data.ScatteringDataset.get_mu_independant">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_mu_independant</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">densities</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Compute the independent scattering contribution to the attenuation coefficient.</span>
@@ -1064,7 +1062,7 @@
 
 
 <div class="viewcode-block" id="ScatteringDataset.get_mu_dependant">
-<a class="viewcode-back" href="../../../code.html#PackLab.scattering.ScatteringDataset.get_mu_dependant">[docs]</a>
+<a class="viewcode-back" href="../../../code.html#PackLab.scattering.data.ScatteringDataset.get_mu_dependant">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_mu_dependant</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">densities</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">,</span> <span class="n">H</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">,</span> <span class="n">wavenumber</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">,</span> <span class="n">theta_points</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">150</span>
     <span class="p">):</span>
@@ -1120,7 +1118,7 @@
 
 
 <div class="viewcode-block" id="ScatteringDataset.get_mu">
-<a class="viewcode-back" href="../../../code.html#PackLab.scattering.ScatteringDataset.get_mu">[docs]</a>
+<a class="viewcode-back" href="../../../code.html#PackLab.scattering.data.ScatteringDataset.get_mu">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_mu</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">densities</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">,</span> <span class="n">H</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">,</span> <span class="n">wavenumber</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">,</span> <span class="n">theta_points</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">150</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">:</span>
@@ -1166,7 +1164,7 @@
 
 
 <div class="viewcode-block" id="ScatteringDataset.interpolate_last_axis_linear">
-<a class="viewcode-back" href="../../../code.html#PackLab.scattering.ScatteringDataset.interpolate_last_axis_linear">[docs]</a>
+<a class="viewcode-back" href="../../../code.html#PackLab.scattering.data.ScatteringDataset.interpolate_last_axis_linear">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">interpolate_last_axis_linear</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">H</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
@@ -1220,7 +1218,7 @@
 
 
 <div class="viewcode-block" id="ScatteringDataset.get_interpolated_H">
-<a class="viewcode-back" href="../../../code.html#PackLab.scattering.ScatteringDataset.get_interpolated_H">[docs]</a>
+<a class="viewcode-back" href="../../../code.html#PackLab.scattering.data.ScatteringDataset.get_interpolated_H">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_interpolated_H</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">wavenumber</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Interpolate H(wavenumber) onto the scattering wavevector magnitude wavenumber = 2k sin(φ/2).</span>
@@ -1272,7 +1270,7 @@
 
 
 <div class="viewcode-block" id="ScatteringDataset.compute_phase_function">
-<a class="viewcode-back" href="../../../code.html#PackLab.scattering.ScatteringDataset.compute_phase_function">[docs]</a>
+<a class="viewcode-back" href="../../../code.html#PackLab.scattering.data.ScatteringDataset.compute_phase_function">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">compute_phase_function</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">densities</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">,</span> <span class="n">H</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">,</span> <span class="n">wavenumber</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">,</span> <span class="n">theta_points</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">150</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">NDArray</span><span class="p">,</span> <span class="n">NDArray</span><span class="p">,</span> <span class="n">NDArray</span><span class="p">]:</span>

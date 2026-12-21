@@ -13,7 +13,7 @@ and the median of several repetitions when comparing results between systems.
 
 from time import perf_counter
 
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 import numpy as np
 
 from PackLab import analytical, ureg
@@ -59,12 +59,11 @@ for point_count in point_counts:
 # Display the workload and timing result
 # ---------------------------------------
 
-figure, axis = plt.subplots(figsize=(6, 4))
-_ = axis.loglog(point_counts, elapsed_seconds, "o-", color="#1677b8")
-_ = axis.set(
-    xlabel="requested real-space distance points",
-    ylabel="wall-clock time (s)",
-    title="Percus--Yevick evaluation scaling",
-)
-axis.grid(alpha=0.25, which="both")
-figure.tight_layout()
+figure = go.Figure()
+figure.add_scatter(x=point_counts, y=elapsed_seconds, mode="lines+markers", name=None)
+figure.update_yaxes(type="log")
+figure.update_xaxes(type="log")
+figure.update_layout(xaxis_title="requested real-space distance points")
+figure.update_layout(yaxis_title="wall-clock time (s)")
+figure.update_layout(title="Percus--Yevick evaluation scaling")
+figure.show()

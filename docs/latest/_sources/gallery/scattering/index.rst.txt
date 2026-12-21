@@ -114,6 +114,23 @@ simulation of an RSA configuration.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare one RSA deposit and one later Metropolis state in the same periodic box. The particle count and radii stay fixed. The Percus–Yevick reference uses the measured density. A short trajectory illustrates the calculation. Independent chains, box-size checks and a radial resolution study are needed to distinguish preparation effects from finite sampling. The correction neglects recurrent scattering and near-field coupling.">
+
+.. only:: html
+
+  .. image:: /gallery/scattering/images/thumb/sphx_glr_06_preparation_history_thumb.png
+    :alt:
+
+  :doc:`/gallery/scattering/06_preparation_history`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Does preparation history change predicted scattering?</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -129,4 +146,5 @@ simulation of an RSA configuration.
    /gallery/scattering/03_wavelength_sweep
    /gallery/scattering/04_refractive_index
    /gallery/scattering/05_independent_mixture
+   /gallery/scattering/06_preparation_history
 

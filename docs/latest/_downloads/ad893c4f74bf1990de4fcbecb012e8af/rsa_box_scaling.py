@@ -14,7 +14,7 @@ hard-sphere model.
 
 from time import perf_counter
 
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 import numpy as np
 
 from PackLab import monte_carlo, samplers, ureg
@@ -64,12 +64,9 @@ for index, box_length in enumerate(box_lengths):
 # Display generation time against the realised workload
 # ------------------------------------------------------
 
-figure, axis = plt.subplots(figsize=(6, 4))
-_ = axis.plot(sphere_counts, elapsed_seconds, "o-", color="#d97706")
-_ = axis.set(
-    xlabel="accepted sphere count",
-    ylabel="wall-clock time (s)",
-    title="Periodic RSA generation scaling",
-)
-axis.grid(alpha=0.25)
-figure.tight_layout()
+figure = go.Figure()
+figure.add_scatter(x=sphere_counts, y=elapsed_seconds, mode="lines+markers", name=None)
+figure.update_layout(xaxis_title="accepted sphere count")
+figure.update_layout(yaxis_title="wall-clock time (s)")
+figure.update_layout(title="Periodic RSA generation scaling")
+figure.show()

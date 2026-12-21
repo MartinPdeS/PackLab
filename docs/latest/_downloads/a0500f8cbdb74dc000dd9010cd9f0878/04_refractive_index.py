@@ -7,7 +7,7 @@ The resulting cross sections describe isolated spheres, without structural
 correlations between particles.
 """
 
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 import numpy as np
 from PackLab import scattering, ureg
 
@@ -25,12 +25,9 @@ for index in indices:
     cross_sections.append(dataset.Csca.to("nanometer**2").magnitude[0])
 
 # %%
-figure, axis = plt.subplots()
-axis.plot(indices, cross_sections, "o-")
-axis.set(
-    xlabel="sphere refractive index",
-    ylabel="scattering cross section (nm²)",
-    title="Optical contrast in a medium of index 1.33",
-)
-axis.grid(alpha=0.2)
-figure.tight_layout()
+figure = go.Figure()
+figure.add_scatter(x=indices, y=cross_sections, mode="lines+markers", name=None)
+figure.update_layout(xaxis_title="sphere refractive index")
+figure.update_layout(yaxis_title="scattering cross section (nm²)")
+figure.update_layout(title="Optical contrast in a medium of index 1.33")
+figure.show()

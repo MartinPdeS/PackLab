@@ -28,11 +28,9 @@ options = monte_carlo.RSAOptions(
 
 result = monte_carlo.RSASimulator(domain, radius_sampler, options).run()
 
-print(
-    f"Accepted {result.statistics.sphere_count} spheres at "
-    f"phi={result.achieved_volume_fraction:.3f}."
-)
+print(f"Accepted {result.statistics.sphere_count} spheres at phi={result.achieved_volume_fraction:.3f}.")
 
 # %%
 figure = result.plot_centers(show=False)
-_ = figure.suptitle("Periodic RSA configuration")
+figure.update_layout(title="Periodic RSA configuration")
+figure.show()

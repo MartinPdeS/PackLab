@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>API reference &#8212; PackLab 0.13.2 documentation</title>
+    <title>API reference &#8212; PackLab 0.14.0 documentation</title>
   
   
   
@@ -36,8 +36,8 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=02978338" />
-    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=d37d3476" />
-    <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=0a4cfd6e" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=47ef99a5" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=050412cf" />
     <link rel="stylesheet" type="text/css" href="_static/layout.css?v=ff7c2d1f" />
   
   <!-- So that users can add custom icons -->
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=5af5502e"></script>
+    <script src="_static/documentation_options.js?v=361a893e"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PackLab/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.13.2';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.14.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -69,7 +69,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.13.2" />
+  <meta name="docsearch:version" content="0.14.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -507,6 +507,7 @@
 <li class="toctree-l2"><a class="reference internal" href="monte_carlo.html">Monte-Carlo packings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="scattering.html">Scattering calculations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="outputs.html">Understanding results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="matched_systems.html">From a mixture to a measured structure</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="theory.html">Theoretical background</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="rsa_mathematics.html">RSA Monte Carlo: mathematics and assumptions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="metropolis_mathematics.html">Metropolis Monte Carlo: mathematics and assumptions</a></li>
@@ -538,6 +539,32 @@
   
   <ul class="nav flex-column compact-api-links">
     
+    <li class="nav-item"><a class="nav-link" href="#PackLab.mixture.Mixture">Mixture</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PackLab.monte_carlo.ensemble.Estimate">Estimate</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PackLab.monte_carlo.ensemble.EnsembleResult">EnsembleResult</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PackLab.monte_carlo.ensemble.Ensemble">Ensemble</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PackLab.monte_carlo.ensemble.sample_chain">sample_chain</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PackLab.monte_carlo.reciprocal.ReciprocalModes">ReciprocalModes</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PackLab.monte_carlo.reciprocal.compute_structure_factors">compute_structure_factors</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PackLab.monte_carlo.geometry.Geometry">Geometry</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PackLab.monte_carlo.geometry.plot_trajectory">plot_trajectory</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PackLab.scattering.transport.Transport">Transport</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PackLab.scattering.transport.Model">Model</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PackLab.scattering.transport.Comparison">Comparison</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PackLab.scattering.transport.compare">compare</a></li>
+    
     <li class="nav-item"><a class="nav-link" href="#PackLab.samplers.ConstantRadiusSampler">ConstantRadiusSampler</a></li>
     
     <li class="nav-item"><a class="nav-link" href="#PackLab.samplers.DiscreteRadiusSampler">DiscreteRadiusSampler</a></li>
@@ -564,7 +591,7 @@
     
     <li class="nav-item"><a class="nav-link" href="#PackLab.monte_carlo.metropolis.MetropolisStatistics">MetropolisStatistics</a></li>
     
-    <li class="nav-item"><a class="nav-link" href="#PackLab.monte_carlo.results.post_mpl_plot">post_mpl_plot</a></li>
+    <li class="nav-item"><a class="nav-link" href="#PackLab.monte_carlo.results.display_plot">display_plot</a></li>
     
     <li class="nav-item"><a class="nav-link" href="#PackLab.monte_carlo.results.PackingComposition">PackingComposition</a></li>
     
@@ -593,14 +620,6 @@
     <li class="nav-item"><a class="nav-link" href="#PackLab.analytical.solver.PercusYevickResult">PercusYevickResult</a></li>
     
     <li class="nav-item"><a class="nav-link" href="#PackLab.analytical.solver.PercusYevickSolver">PercusYevickSolver</a></li>
-    
-    <li class="nav-item"><a class="nav-link" href="#PackLab.scattering.AngularScatteringResult">AngularScatteringResult</a></li>
-    
-    <li class="nav-item"><a class="nav-link" href="#PackLab.scattering.ScatteringData">ScatteringData</a></li>
-    
-    <li class="nav-item"><a class="nav-link" href="#PackLab.scattering.ScatteringDataset">ScatteringDataset</a></li>
-    
-    <li class="nav-item"><a class="nav-link" href="#PackLab.scattering.compute_scattering_amplitudes">compute_scattering_amplitudes</a></li>
     
     <li class="nav-item"><a class="nav-link" href="#PackLab.scattering.data.ScatteringData">ScatteringData</a></li>
     
@@ -688,6 +707,634 @@ docstrings remain aligned with the released interfaces.</p>
 </ul>
 <p>Only public classes and functions are listed below. Use the module-source link
 next to each object when implementation details are useful.</p>
+<section id="module-PackLab.mixture">
+<span id="mixture-and-statistical-workflows"></span><h2>Mixture and statistical workflows<a class="headerlink" href="#module-PackLab.mixture" title="Link to this heading">#</a></h2>
+<p>Shared physical inputs for discrete hard-sphere mixtures.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="PackLab.mixture.Mixture">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Mixture</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">radii</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">number_fractions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">volume_fraction</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/mixture.html#Mixture"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.mixture.Mixture" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Discrete radii (length) and number fractions on one species axis.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>radii</strong> (<em>length quantity</em><em>, </em><em>shape</em><em> (</em><em>species</em><em>,</em><em>)</em>)</p></td>
+<td><p>Strictly positive sphere radii.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>number_fractions</strong> (<em>array-like</em><em>, </em><em>shape</em><em> (</em><em>species</em><em>,</em><em>)</em>)</p></td>
+<td><p>Positive number probabilities summing to one.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>volume_fraction</strong> (<em>float</em>)</p></td>
+<td><p>Target for RSA and prescribed volume fraction for PY, between zero and one.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.mixture.Mixture.radii">
+<span class="sig-name descname"><span class="pre">radii</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#PackLab.mixture.Mixture.radii" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.mixture.Mixture.number_fractions">
+<span class="sig-name descname"><span class="pre">number_fractions</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#PackLab.mixture.Mixture.number_fractions" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.mixture.Mixture.volume_fraction">
+<span class="sig-name descname"><span class="pre">volume_fraction</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#PackLab.mixture.Mixture.volume_fraction" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PackLab.mixture.Mixture.from_packing">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_packing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">packing</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/mixture.html#Mixture.from_packing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.mixture.Mixture.from_packing" title="Link to this definition">#</a></dt>
+<dd><p>Recover occupied discrete species, rejecting unresolved polydispersity.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PackLab.mixture.Mixture.percus_yevick">
+<span class="sig-name descname"><span class="pre">percus_yevick</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">grid</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/mixture.html#Mixture.percus_yevick"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.mixture.Mixture.percus_yevick" title="Link to this definition">#</a></dt>
+<dd><p>Construct a PY reference using the requested grid controls.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PackLab.mixture.Mixture.rsa">
+<span class="sig-name descname"><span class="pre">rsa</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">box_size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">periodic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maximum_attempts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000000</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">controls</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/mixture.html#Mixture.rsa"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.mixture.Mixture.rsa" title="Link to this definition">#</a></dt>
+<dd><p>Construct RSA in a cubic box with length box_size and proposal fractions.</p>
+</dd></dl>
+
+</dd></dl>
+
+<p id="module-PackLab.monte_carlo.ensemble">Independent replicas and blocked chain statistics.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.ensemble.Estimate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Estimate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">samples</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seeds</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">centers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">effective_sample_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">autocorrelation_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/ensemble.html#Estimate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.ensemble.Estimate" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Dimensionless observations with independent realizations or blocks first.</p>
+<p>Covariance is evaluated on demand over flattened observable axes. Intervals
+are pointwise Student intervals assuming independent, approximately normal means.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>samples</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>seeds</strong> (<em>tuple</em>)</p></li>
+<li><p><strong>centers</strong> (<em>Any</em>)</p></li>
+<li><p><strong>block_size</strong> (<em>int</em>)</p></li>
+<li><p><strong>effective_sample_size</strong> (<em>Any</em>)</p></li>
+<li><p><strong>autocorrelation_time</strong> (<em>Any</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.ensemble.Estimate.samples">
+<span class="sig-name descname"><span class="pre">samples</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#PackLab.monte_carlo.ensemble.Estimate.samples" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.ensemble.Estimate.seeds">
+<span class="sig-name descname"><span class="pre">seeds</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span></span><a class="headerlink" href="#PackLab.monte_carlo.ensemble.Estimate.seeds" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.ensemble.Estimate.centers">
+<span class="sig-name descname"><span class="pre">centers</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#PackLab.monte_carlo.ensemble.Estimate.centers" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.ensemble.Estimate.block_size">
+<span class="sig-name descname"><span class="pre">block_size</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#PackLab.monte_carlo.ensemble.Estimate.block_size" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.ensemble.Estimate.effective_sample_size">
+<span class="sig-name descname"><span class="pre">effective_sample_size</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#PackLab.monte_carlo.ensemble.Estimate.effective_sample_size" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.ensemble.Estimate.autocorrelation_time">
+<span class="sig-name descname"><span class="pre">autocorrelation_time</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#PackLab.monte_carlo.ensemble.Estimate.autocorrelation_time" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.ensemble.Estimate.mean">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">mean</span></span><a class="headerlink" href="#PackLab.monte_carlo.ensemble.Estimate.mean" title="Link to this definition">#</a></dt>
+<dd><p>Return the sample average on the original observable axes.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.ensemble.Estimate.standard_deviation">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">standard_deviation</span></span><a class="headerlink" href="#PackLab.monte_carlo.ensemble.Estimate.standard_deviation" title="Link to this definition">#</a></dt>
+<dd><p>Return the sample spread across replicas or blocks.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.ensemble.Estimate.standard_error">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">standard_error</span></span><a class="headerlink" href="#PackLab.monte_carlo.ensemble.Estimate.standard_error" title="Link to this definition">#</a></dt>
+<dd><p>Return the estimated standard deviation of the mean.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.ensemble.Estimate.covariance">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">covariance</span></span><a class="headerlink" href="#PackLab.monte_carlo.ensemble.Estimate.covariance" title="Link to this definition">#</a></dt>
+<dd><p>Return sample covariance across flattened output components.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.ensemble.Estimate.running_mean">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">running_mean</span></span><a class="headerlink" href="#PackLab.monte_carlo.ensemble.Estimate.running_mean" title="Link to this definition">#</a></dt>
+<dd><p>Return cumulative means for a convergence check.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.ensemble.Estimate.confidence_interval">
+<span class="sig-name descname"><span class="pre">confidence_interval</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">confidence_level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.95</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/ensemble.html#Estimate.confidence_interval"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.ensemble.Estimate.confidence_interval" title="Link to this definition">#</a></dt>
+<dd><p>Return the pointwise lower and upper confidence limits.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.ensemble.Estimate.plot">
+<span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">confidence_level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.95</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pair</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0,</span> <span class="pre">0)</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/ensemble.html#Estimate.plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.ensemble.Estimate.plot" title="Link to this definition">#</a></dt>
+<dd><p>Display a partial pair correlation with its pointwise interval.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.ensemble.EnsembleResult">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">EnsembleResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">packings</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seeds</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/ensemble.html#EnsembleResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.ensemble.EnsembleResult" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Ordered independent configurations and reproducible native seeds.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>packings</strong> (<em>tuple</em>)</p></li>
+<li><p><strong>seeds</strong> (<em>tuple</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.ensemble.EnsembleResult.packings">
+<span class="sig-name descname"><span class="pre">packings</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span></span><a class="headerlink" href="#PackLab.monte_carlo.ensemble.EnsembleResult.packings" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.ensemble.EnsembleResult.seeds">
+<span class="sig-name descname"><span class="pre">seeds</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span></span><a class="headerlink" href="#PackLab.monte_carlo.ensemble.EnsembleResult.seeds" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.ensemble.EnsembleResult.estimate">
+<span class="sig-name descname"><span class="pre">estimate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">observable</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/ensemble.html#EnsembleResult.estimate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.ensemble.EnsembleResult.estimate" title="Link to this definition">#</a></dt>
+<dd><p>Estimate a finite dimensionless scalar or fixed-shape array per packing.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.ensemble.EnsembleResult.compute_pair_correlations">
+<span class="sig-name descname"><span class="pre">compute_pair_correlations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_bins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">64</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maximum_pairs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000000</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/ensemble.html#EnsembleResult.compute_pair_correlations"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.ensemble.EnsembleResult.compute_pair_correlations" title="Link to this definition">#</a></dt>
+<dd><p>Estimate partial g on a common radial grid with per-replica pair seeds.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.ensemble.Ensemble">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Ensemble</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">simulator</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">number_of_realizations</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">workers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/ensemble.html#Ensemble"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.ensemble.Ensemble" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Run independent RSA realizations or Metropolis chains from a shared start.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>simulator</strong> (<a class="reference internal" href="#PackLab.monte_carlo.simulator.RSASimulator" title="PackLab.monte_carlo.simulator.RSASimulator"><em>RSASimulator</em></a><em> or </em><a class="reference internal" href="#PackLab.monte_carlo.metropolis.MetropolisSimulator" title="PackLab.monte_carlo.metropolis.MetropolisSimulator"><em>MetropolisSimulator</em></a>)</p></td>
+<td><p>Template. Metropolis replicas start at its current state and run the
+configured sweeps. Assess equilibration independently.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>number_of_realizations</strong> (<em>int</em>)</p></td>
+<td><p>At least two. All final configurations are retained.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>seed</strong> (<em>int</em>)</p></td>
+<td><p>Root entropy for deterministic child streams.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>workers</strong> (<em>int</em>)</p></td>
+<td><p>Concurrent native simulations. Do not mutate the template during run.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.ensemble.Ensemble.simulator">
+<span class="sig-name descname"><span class="pre">simulator</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#PackLab.monte_carlo.ensemble.Ensemble.simulator" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.ensemble.Ensemble.number_of_realizations">
+<span class="sig-name descname"><span class="pre">number_of_realizations</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#PackLab.monte_carlo.ensemble.Ensemble.number_of_realizations" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.ensemble.Ensemble.seed">
+<span class="sig-name descname"><span class="pre">seed</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#PackLab.monte_carlo.ensemble.Ensemble.seed" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.ensemble.Ensemble.workers">
+<span class="sig-name descname"><span class="pre">workers</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#PackLab.monte_carlo.ensemble.Ensemble.workers" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.ensemble.Ensemble.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/ensemble.html#Ensemble.run"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.ensemble.Ensemble.run" title="Link to this definition">#</a></dt>
+<dd><p>Return replicas in seed order regardless of thread scheduling.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.ensemble.sample_chain">
+<span class="sig-name descname"><span class="pre">sample_chain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">simulator</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observable</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">samples</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block_size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">burn_in</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adapt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/ensemble.html#sample_chain"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.ensemble.sample_chain" title="Link to this definition">#</a></dt>
+<dd><p>Estimate dimensionless arrays from a chain with nonoverlapping blocks.</p>
+<p>samples is the number of post-burn-in observations, interval and burn_in
+are sweeps. Choose block_size well above the correlation time. Adaptation
+targets 35% acceptance during burn-in only and leaves the final scale fixed.
+The integrated autocorrelation time is measured in retained observations
+using the initial positive lags and the half-sum convention. Constant
+components have indeterminate effective sample size (NaN).</p>
+</dd></dl>
+
+<p id="module-PackLab.monte_carlo.reciprocal">Periodic density modes and two-phase spectral density.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.reciprocal.ReciprocalModes">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ReciprocalModes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">vectors</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amplitudes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavenumber</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">S</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">multiplicity</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spectral_density</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">classes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">counts</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/reciprocal.html#ReciprocalModes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.reciprocal.ReciprocalModes" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Partial structure on nonzero periodic modes and equal-length shells.</p>
+<p>S has shape (species, species, shells). Amplitudes are normalized by
+sqrt(species count). Spectral density has volume units for disjoint spheres.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vectors</strong> (<em>Any</em>)</p></li>
+<li><p><strong>amplitudes</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>wavenumber</strong> (<em>Any</em>)</p></li>
+<li><p><strong>S</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>multiplicity</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>spectral_density</strong> (<em>Any</em>)</p></li>
+<li><p><strong>classes</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>counts</strong> (<em>ndarray</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.reciprocal.ReciprocalModes.vectors">
+<span class="sig-name descname"><span class="pre">vectors</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#PackLab.monte_carlo.reciprocal.ReciprocalModes.vectors" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.reciprocal.ReciprocalModes.amplitudes">
+<span class="sig-name descname"><span class="pre">amplitudes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#PackLab.monte_carlo.reciprocal.ReciprocalModes.amplitudes" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.reciprocal.ReciprocalModes.wavenumber">
+<span class="sig-name descname"><span class="pre">wavenumber</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#PackLab.monte_carlo.reciprocal.ReciprocalModes.wavenumber" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.reciprocal.ReciprocalModes.S">
+<span class="sig-name descname"><span class="pre">S</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#PackLab.monte_carlo.reciprocal.ReciprocalModes.S" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.reciprocal.ReciprocalModes.multiplicity">
+<span class="sig-name descname"><span class="pre">multiplicity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#PackLab.monte_carlo.reciprocal.ReciprocalModes.multiplicity" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.reciprocal.ReciprocalModes.spectral_density">
+<span class="sig-name descname"><span class="pre">spectral_density</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#PackLab.monte_carlo.reciprocal.ReciprocalModes.spectral_density" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.reciprocal.ReciprocalModes.classes">
+<span class="sig-name descname"><span class="pre">classes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#PackLab.monte_carlo.reciprocal.ReciprocalModes.classes" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.reciprocal.ReciprocalModes.counts">
+<span class="sig-name descname"><span class="pre">counts</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#PackLab.monte_carlo.reciprocal.ReciprocalModes.counts" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.reciprocal.ReciprocalModes.structure_factors">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">structure_factors</span></span><a class="headerlink" href="#PackLab.monte_carlo.reciprocal.ReciprocalModes.structure_factors" title="Link to this definition">#</a></dt>
+<dd><p>Return the real shell-averaged partial structure factors.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.reciprocal.ReciprocalModes.H">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">H</span></span><a class="headerlink" href="#PackLab.monte_carlo.reciprocal.ReciprocalModes.H" title="Link to this definition">#</a></dt>
+<dd><p>Return S minus the identity, with the shell axis last.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.reciprocal.ReciprocalModes.plot">
+<span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/reciprocal.html#ReciprocalModes.plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.reciprocal.ReciprocalModes.plot" title="Link to this definition">#</a></dt>
+<dd><p>Display directional number structure factors in inverse micrometres.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.reciprocal.compute_structure_factors">
+<span class="sig-name descname"><span class="pre">compute_structure_factors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">packing</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'direct'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">modes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mesh_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">64</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">radial</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/reciprocal.html#compute_structure_factors"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.reciprocal.compute_structure_factors" title="Link to this definition">#</a></dt>
+<dd><p>Compute partial S from positions or from the radial histogram.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>packing</strong> (<a class="reference internal" href="#PackLab.monte_carlo.results.PackingResult" title="PackLab.monte_carlo.results.PackingResult"><em>PackingResult</em></a>)</p></td>
+<td><p>Periodic packing for direct and FFT methods.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>method</strong> (<em>{'direct'</em><em>, </em><em>'fft'</em><em>, </em><em>'radial'}</em>)</p></td>
+<td><p>FFT uses cloud-in-cell interpolation with window deconvolution.
+Check convergence with mesh_size because aliasing remains.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>modes</strong> (<em>integer array</em><em>, </em><em>shape</em><em> (</em><em>m</em><em>, </em><em>3</em><em>)</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Reciprocal lattice indices. Default is a ball of radius max_index.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>max_index</strong> (<em>int</em>)</p></td>
+<td><p>Positive cutoff in lattice indices.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>mesh_size</strong> (<em>int</em>)</p></td>
+<td><p>FFT cells along each axis. Stay well below Nyquist.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>**radial</strong></p></td>
+<td><p>Controls for empirical_structure. Arbitrary physical grids require radial.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Nonzero shells do not determine the forward scattering limit.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#PackLab.monte_carlo.reciprocal.ReciprocalModes" title="PackLab.monte_carlo.reciprocal.ReciprocalModes">ReciprocalModes</a> or <a class="reference internal" href="#PackLab.monte_carlo.structure.EmpiricalStructure" title="PackLab.monte_carlo.structure.EmpiricalStructure">EmpiricalStructure</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-PackLab.monte_carlo.geometry">Spatial observables for periodic hard-sphere snapshots.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.geometry.Geometry">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Geometry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">packing</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/geometry.html#Geometry"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.geometry.Geometry" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Periodic geometry with minimum-image distances in a rectangular box.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>packing</strong> (<a class="reference internal" href="#PackLab.monte_carlo.results.PackingResult" title="PackLab.monte_carlo.results.PackingResult"><em>PackingResult</em></a>) – Nonempty periodic snapshot of disjoint spheres.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.geometry.Geometry.nearest_neighbors">
+<span class="sig-name descname"><span class="pre">nearest_neighbors</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/geometry.html#Geometry.nearest_neighbors"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.geometry.Geometry.nearest_neighbors" title="Link to this definition">#</a></dt>
+<dd><p>Return nearest other center distances (length) for each sphere.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.geometry.Geometry.contacts">
+<span class="sig-name descname"><span class="pre">contacts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">gap</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/geometry.html#Geometry.contacts"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.geometry.Geometry.contacts" title="Link to this definition">#</a></dt>
+<dd><p>Return unique index pairs whose surface gap is at most gap (length).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.geometry.Geometry.coordination">
+<span class="sig-name descname"><span class="pre">coordination</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">gap</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/geometry.html#Geometry.coordination"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.geometry.Geometry.coordination" title="Link to this definition">#</a></dt>
+<dd><p>Return the number of distinct contacting neighbors per particle.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.geometry.Geometry.bond_order">
+<span class="sig-name descname"><span class="pre">bond_order</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">gap</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">degree</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/geometry.html#Geometry.bond_order"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.geometry.Geometry.bond_order" title="Link to this definition">#</a></dt>
+<dd><p>Return local Steinhardt Q4 or Q6. Isolated particles yield NaN.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.geometry.Geometry.windows">
+<span class="sig-name descname"><span class="pre">windows</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/geometry.html#Geometry.windows"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.geometry.Geometry.windows" title="Link to this definition">#</a></dt>
+<dd><p>Sample spherical windows, returning centers, counts and exact occupied fractions.</p>
+<p>Both the radius and largest sphere must fit together inside half the
+shortest box edge. Windows may overlap and are not independent packings.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.geometry.Geometry.number_variance">
+<span class="sig-name descname"><span class="pre">number_variance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">windows</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/geometry.html#Geometry.number_variance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.geometry.Geometry.number_variance" title="Link to this definition">#</a></dt>
+<dd><p>Return sample variance of particle-center counts across random windows.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.geometry.Geometry.pore_radii">
+<span class="sig-name descname"><span class="pre">pore_radii</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/geometry.html#Geometry.pore_radii"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.geometry.Geometry.pore_radii" title="Link to this definition">#</a></dt>
+<dd><p>Return nearest surface distances for uniform probes landing in void space.</p>
+<p>samples counts attempted probes. The result is a void-weighted distribution.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.geometry.Geometry.voronoi">
+<span class="sig-name descname"><span class="pre">voronoi</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/geometry.html#Geometry.voronoi"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.geometry.Geometry.voronoi" title="Link to this definition">#</a></dt>
+<dd><p>Return ordinary periodic center-cell volumes or a Plotly mesh.</p>
+<p>Uses 27 tiled copies. Intended for small systems. Full cells extend
+across box faces and are unweighted even for unequal sphere radii.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.geometry.Geometry.plot_section">
+<span class="sig-name descname"><span class="pre">plot_section</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/geometry.html#Geometry.plot_section"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.geometry.Geometry.plot_section" title="Link to this definition">#</a></dt>
+<dd><p>Display exact sphere sections in the periodic xy plane at length z.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.geometry.Geometry.plot_windows">
+<span class="sig-name descname"><span class="pre">plot_windows</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">windows</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/geometry.html#Geometry.plot_windows"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.geometry.Geometry.plot_windows" title="Link to this definition">#</a></dt>
+<dd><p>Display local occupied fractions at sampled window centers.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.geometry.plot_trajectory">
+<span class="sig-name descname"><span class="pre">plot_trajectory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">snapshots</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/geometry.html#plot_trajectory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.geometry.plot_trajectory" title="Link to this definition">#</a></dt>
+<dd><p>Animate saved particle centers (µm), preserving the physical aspect ratio.</p>
+</dd></dl>
+
+<p id="module-PackLab.scattering.transport">Far-field transport under the structure-factor approximation.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="PackLab.scattering.transport.Transport">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Transport</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">polar_angles</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phase_function</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scattering_coefficient</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anisotropy_factor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reduced_scattering_coefficient</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transport_mean_free_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/transport.html#Transport"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.transport.Transport" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Full-angle transport moments and azimuth-averaged phase per steradian.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>polar_angles</strong> (<em>Any</em>)</p></li>
+<li><p><strong>phase_function</strong> (<em>Any</em>)</p></li>
+<li><p><strong>scattering_coefficient</strong> (<em>Any</em>)</p></li>
+<li><p><strong>anisotropy_factor</strong> (<em>float</em>)</p></li>
+<li><p><strong>reduced_scattering_coefficient</strong> (<em>Any</em>)</p></li>
+<li><p><strong>transport_mean_free_path</strong> (<em>Any</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.scattering.transport.Transport.polar_angles">
+<span class="sig-name descname"><span class="pre">polar_angles</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#PackLab.scattering.transport.Transport.polar_angles" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.scattering.transport.Transport.phase_function">
+<span class="sig-name descname"><span class="pre">phase_function</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#PackLab.scattering.transport.Transport.phase_function" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.scattering.transport.Transport.scattering_coefficient">
+<span class="sig-name descname"><span class="pre">scattering_coefficient</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#PackLab.scattering.transport.Transport.scattering_coefficient" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.scattering.transport.Transport.anisotropy_factor">
+<span class="sig-name descname"><span class="pre">anisotropy_factor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#PackLab.scattering.transport.Transport.anisotropy_factor" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.scattering.transport.Transport.reduced_scattering_coefficient">
+<span class="sig-name descname"><span class="pre">reduced_scattering_coefficient</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#PackLab.scattering.transport.Transport.reduced_scattering_coefficient" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.scattering.transport.Transport.transport_mean_free_path">
+<span class="sig-name descname"><span class="pre">transport_mean_free_path</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#PackLab.scattering.transport.Transport.transport_mean_free_path" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PackLab.scattering.transport.Model">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">structure</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">particle_index</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">medium_index</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/transport.html#Model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.transport.Model" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Sphere amplitudes weighted by the specified partial structure.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>structure</strong> (<a class="reference internal" href="#PackLab.monte_carlo.structure.EmpiricalStructure" title="PackLab.monte_carlo.structure.EmpiricalStructure"><em>EmpiricalStructure</em></a><em> or </em><a class="reference internal" href="#PackLab.analytical.solver.PercusYevickResult" title="PackLab.analytical.solver.PercusYevickResult"><em>PercusYevickResult</em></a>)</p></td>
+<td><p>Must cover zero to twice the medium wavenumber.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>wavelength</strong> (<em>quantity</em>)</p></td>
+<td><p>Vacuum wavelength.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>particle_index</strong> (<em>float</em>)</p></td>
+<td><p>Common particle index and real background refractive index.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>medium_index</strong> (<em>float</em>)</p></td>
+<td><p>Common particle index and real background refractive index.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.scattering.transport.Model.structure">
+<span class="sig-name descname"><span class="pre">structure</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#PackLab.scattering.transport.Model.structure" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.scattering.transport.Model.wavelength">
+<span class="sig-name descname"><span class="pre">wavelength</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#PackLab.scattering.transport.Model.wavelength" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.scattering.transport.Model.particle_index">
+<span class="sig-name descname"><span class="pre">particle_index</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#PackLab.scattering.transport.Model.particle_index" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PackLab.scattering.transport.Model.medium_index">
+<span class="sig-name descname"><span class="pre">medium_index</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#PackLab.scattering.transport.Model.medium_index" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PackLab.scattering.transport.Model.from_packing">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_packing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">packing</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">particle_index</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">medium_index</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_bins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">256</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maximum_pairs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000000</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/transport.html#Model.from_packing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.transport.Model.from_packing" title="Link to this definition">#</a></dt>
+<dd><p>Use a truncated radial transform including zero momentum transfer.</p>
+<p>Finite-size ringing can produce negative intensities. Increase the
+box and pair count and check convergence before interpreting moments.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PackLab.scattering.transport.Model.compute">
+<span class="sig-name descname"><span class="pre">compute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_correlations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">polar_samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">361</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">azimuth_samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">64</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/transport.html#Model.compute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.transport.Model.compute" title="Link to this definition">#</a></dt>
+<dd><p>Integrate the full differential coefficient and its cosine moment.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Coefficients in inverse metres and transport length in metres.
+Recurrent scattering and near-field coupling are omitted.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#PackLab.scattering.transport.Transport" title="PackLab.scattering.transport.Transport">Transport</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PackLab.scattering.transport.Comparison">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Comparison</span></span><a class="reference internal" href="_modules/PackLab/scattering/transport.html#Comparison"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.transport.Comparison" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></p>
+<p>Named transport results for matched optical inputs.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="PackLab.scattering.transport.Comparison.plot_phase_functions">
+<span class="sig-name descname"><span class="pre">plot_phase_functions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/transport.html#Comparison.plot_phase_functions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.transport.Comparison.plot_phase_functions" title="Link to this definition">#</a></dt>
+<dd><p>Overlay normalized phase functions on a physical angle grid.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="PackLab.scattering.transport.compare">
+<span class="sig-name descname"><span class="pre">compare</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">structures</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">optical_properties</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">sampling</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/transport.html#compare"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.transport.compare" title="Link to this definition">#</a></dt>
+<dd><p>Compare a mapping of named structures and an independent first baseline.</p>
+<p>The independent curve uses the first structure’s composition. Provide
+matching radii and densities for a controlled comparison.</p>
+</dd></dl>
+
+</section>
 <section id="module-PackLab.samplers">
 <span id="radius-samplers"></span><h2>Radius samplers<a class="headerlink" href="#module-PackLab.samplers" title="Link to this heading">#</a></h2>
 <p>Radius sampler classes for RSA simulations with optional radius binning.</p>
@@ -745,7 +1392,7 @@ next to each object when implementation details are useful.</p>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="PackLab.samplers.DiscreteRadiusSampler.from_number_fractions">
-<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_number_fractions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">radii</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">number_fractions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#PackLab.samplers.DiscreteRadiusSampler" title="PackLab.samplers.DiscreteRadiusSampler"><span class="pre">PackLab.samplers.DiscreteRadiusSampler</span></a></span></span><a class="headerlink" href="#PackLab.samplers.DiscreteRadiusSampler.from_number_fractions" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_number_fractions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">radii</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">number_fractions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">preserve_species</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#PackLab.samplers.DiscreteRadiusSampler" title="PackLab.samplers.DiscreteRadiusSampler"><span class="pre">PackLab.samplers.DiscreteRadiusSampler</span></a></span></span><a class="headerlink" href="#PackLab.samplers.DiscreteRadiusSampler.from_number_fractions" title="Link to this definition">#</a></dt>
 <dd><p>Create a sampler from the number fraction of each proposed radius class.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -762,6 +1409,9 @@ next to each object when implementation details are useful.</p>
 <tr class="row-odd"><td><p><strong>number_fractions</strong> (<em>array-like</em><em>, </em><em>shape</em><em> (</em><em>n</em><em>,</em><em>)</em>)</p></td>
 <td><p>Nonnegative probabilities by particle count, summing to one within 1e-7.
 RSA rejection can change the fractions in the accepted packing.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>preserve_species</strong> (<em>bool</em><em>, </em><em>default=False</em>)</p></td>
+<td><p>Assign one class per distinct input radius in input order. Otherwise use uniform bins.</p></td>
 </tr>
 </tbody>
 </table>
@@ -865,7 +1515,7 @@ constructors accept Pint quantities and <code class="docutils literal notranslat
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PackLab.samplers.RadiusSampler.plot_histogram">
-<span class="sig-name descname"><span class="pre">plot_histogram</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#PackLab.samplers.RadiusSampler" title="PackLab.samplers.RadiusSampler"><span class="pre">PackLab.samplers.RadiusSampler</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'nanometer'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">object</span></span></span><a class="headerlink" href="#PackLab.samplers.RadiusSampler.plot_histogram" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">plot_histogram</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#PackLab.samplers.RadiusSampler" title="PackLab.samplers.RadiusSampler"><span class="pre">PackLab.samplers.RadiusSampler</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">figure</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'nanometer'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">object</span></span></span><a class="headerlink" href="#PackLab.samplers.RadiusSampler.plot_histogram" title="Link to this definition">#</a></dt>
 <dd><p>Plot the binned radius distribution as a probability-mass histogram.</p>
 <p>The bars show the representative radius classes and normalized number
 fractions returned by <a class="reference internal" href="#PackLab.samplers.RadiusSampler.to_bins" title="PackLab.samplers.RadiusSampler.to_bins"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_bins()</span></code></a>. Continuous samplers therefore require
@@ -879,24 +1529,24 @@ fractions returned by <a class="reference internal" href="#PackLab.samplers.Radi
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><strong>ax</strong> (<em>matplotlib.axes.Axes</em><em>, </em><em>optional</em>)</p></td>
-<td><p>Axes receiving the bars. The current axes are used when omitted.</p></td>
+<tr class="row-even"><td><p><strong>figure</strong> (<em>plotly.graph_objects.Figure</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Destination figure. A new figure is created when omitted.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>unit</strong> (<em>str</em><em> or </em><em>pint.Unit</em><em>, </em><em>default=&quot;nanometer&quot;</em>)</p></td>
 <td><p>Unit used on the radius axis.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>**kwargs</strong></p></td>
-<td><p>Additional keyword arguments forwarded to <code class="xref py py-meth docutils literal notranslate"><span class="pre">matplotlib.axes.Axes.bar()</span></code>.</p></td>
+<td><p>Additional keyword arguments forwarded to <code class="xref py py-meth docutils literal notranslate"><span class="pre">plotly.graph_objects.Figure.add_bar()</span></code>.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The axes containing the histogram.</p>
+<dd class="field-even"><p>The figure containing the histogram.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>matplotlib.axes.Axes</p>
+<dd class="field-odd"><p>plotly.graph_objects.Figure</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1273,6 +1923,12 @@ toward this limit.</p></td>
 <p class="rubric">Notes</p>
 <p>Call <a class="reference internal" href="#PackLab.monte_carlo.simulator.RSASimulator.run" title="PackLab.monte_carlo.simulator.RSASimulator.run"><code class="xref py py-meth docutils literal notranslate"><span class="pre">run()</span></code></a> to generate a <code class="xref py py-class docutils literal notranslate"><span class="pre">PackingResult</span></code>.</p>
 <dl class="py method">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.simulator.RSASimulator.from_mixture">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_mixture</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mixture</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">object</span></span></span><a class="headerlink" href="#PackLab.monte_carlo.simulator.RSASimulator.from_mixture" title="Link to this definition">#</a></dt>
+<dd><p>Build an RSA simulation using the mixture as the proposal law.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="PackLab.monte_carlo.simulator.RSASimulator.reset">
 <span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#PackLab.monte_carlo.simulator.RSASimulator" title="PackLab.monte_carlo.simulator.RSASimulator"><span class="pre">PackLab.monte_carlo.simulator.RSASimulator</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#PackLab.monte_carlo.simulator.RSASimulator.reset" title="Link to this definition">#</a></dt>
 <dd><p>Reset the simulation to its initial state.</p>
@@ -1401,6 +2057,12 @@ equilibrium workflow and is not a continuation of RSA deposition.</p>
 </dl>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.metropolis.MetropolisSimulator.options">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">options</span></span><a class="headerlink" href="#PackLab.monte_carlo.metropolis.MetropolisSimulator.options" title="Link to this definition">#</a></dt>
+<dd><p>Current proposal and sweep controls.</p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="PackLab.monte_carlo.metropolis.MetropolisSimulator.reset">
 <span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#PackLab.monte_carlo.metropolis.MetropolisSimulator" title="PackLab.monte_carlo.metropolis.MetropolisSimulator"><span class="pre">PackLab.monte_carlo.metropolis.MetropolisSimulator</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#PackLab.monte_carlo.metropolis.MetropolisSimulator.reset" title="Link to this definition">#</a></dt>
@@ -1476,8 +2138,8 @@ not RSA insertion attempts.</p>
 <section id="module-PackLab.monte_carlo.results">
 <span id="results-and-visualisation"></span><h3>Results and visualisation<a class="headerlink" href="#module-PackLab.monte_carlo.results" title="Link to this heading">#</a></h3>
 <dl class="py function">
-<dt class="sig sig-object py" id="PackLab.monte_carlo.results.post_mpl_plot">
-<span class="sig-name descname"><span class="pre">post_mpl_plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">plot_function</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/results.html#post_mpl_plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.results.post_mpl_plot" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object py" id="PackLab.monte_carlo.results.display_plot">
+<span class="sig-name descname"><span class="pre">display_plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">plot_function</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/results.html#display_plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.results.display_plot" title="Link to this definition">#</a></dt>
 <dd><p>Return a plotting wrapper with the former <code class="docutils literal notranslate"><span class="pre">show</span></code> convenience option.</p>
 </dd></dl>
 
@@ -1806,10 +2468,10 @@ Capped pairs are sampled uniformly without replacement.</p>
 <dd class="field-odd"><p><strong>maximum_points</strong> (<em>int</em>) – Maximum number of points to plot (subsampling if necessary).</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The matplotlib Figure object containing the 3D scatter plot.</p>
+<dd class="field-even"><p>The Plotly Figure object containing the 3D scatter plot.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>plt.Figure</p>
+<dd class="field-odd"><p>go.Figure</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1846,18 +2508,49 @@ Capped pairs are sampled uniformly without replacement.</p>
 </dl>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.results.PackingResult.geometry">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">geometry</span></span><a class="headerlink" href="#PackLab.monte_carlo.results.PackingResult.geometry" title="Link to this definition">#</a></dt>
+<dd><p>Return periodic spatial observables for this snapshot.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PackLab.monte_carlo.results.PackingResult.compute_structure_factors">
+<span class="sig-name descname"><span class="pre">compute_structure_factors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/results.html#PackingResult.compute_structure_factors"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.results.PackingResult.compute_structure_factors" title="Link to this definition">#</a></dt>
+<dd><p>Compute direct, FFT or radial structure factors on this snapshot.</p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="PackLab.monte_carlo.results.PackingResult.plot_packing">
-<span class="sig-name descname"><span class="pre">plot_packing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/results.html#PackingResult.plot_packing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.results.PackingResult.plot_packing" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">plot_packing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">periodic_images</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color_by</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'radius'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">contact_gap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/results.html#PackingResult.plot_packing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.results.PackingResult.plot_packing" title="Link to this definition">#</a></dt>
 <dd><p>Show all spheres and the simulation box in an interactive 3D view.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>show</strong> (<em>bool</em><em>, </em><em>default=True</em>) – Open the Plotly figure after constructing it.</p>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>show</strong> (<em>bool</em><em>, </em><em>default=True</em>)</p></td>
+<td><p>Open the Plotly figure after constructing it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>periodic_images</strong> (<em>bool</em><em>, </em><em>default=False</em>)</p></td>
+<td><p>Include image spheres intersecting the periodic box.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>color_by</strong> (<em>{&quot;radius&quot;</em><em>, </em><em>&quot;species&quot;</em><em>, </em><em>&quot;coordination&quot;}</em>)</p></td>
+<td><p>Choose the value shown on the color scale.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>contact_gap</strong> (<em>length</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Draw contacts within this surface separation. Required for coordination.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>A figure in micrometres, with sphere radii represented geometrically.
-Spheres are shown whole at their stored centres; periodic images are
-not drawn, so particles at a periodic boundary can extend outside the box.</p>
+<dd class="field-even"><p>A figure in micrometres, with sphere radii represented geometrically.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>plotly.graph_objects.Figure</p>
@@ -1871,8 +2564,7 @@ require substantial browser memory and take time to render.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="PackLab.monte_carlo.results.PackingResult.plot_pair_correlation">
 <span class="sig-name descname"><span class="pre">plot_pair_correlation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_bins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">80</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maximum_pairs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">300000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/monte_carlo/results.html#PackingResult.plot_pair_correlation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.monte_carlo.results.PackingResult.plot_pair_correlation" title="Link to this definition">#</a></dt>
-<dd><p>Plot the partial pair correlation functions g_ij(r) obtained from the RSA
-configuration, overlaying all (i, j) curves on a single axis.</p>
+<dd><p>Plot each distinct partial pair correlation g_ij(r) on a common axis.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
@@ -1900,7 +2592,7 @@ Zero examines all pairs.</p></td>
 <dd class="field-even"><p>Figure containing the overlaid plot of all g_ij(r) curves.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>matplotlib.figure.Figure</p>
+<dd class="field-odd"><p>go.Figure</p>
 </dd>
 </dl>
 </dd></dl>
@@ -3079,649 +3771,24 @@ Pass an explicit wavenumber grid when a calculation requires a specific range.</
 </dl>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="PackLab.analytical.solver.PercusYevickSolver.from_mixture">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_mixture</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mixture</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">object</span></span></span><a class="headerlink" href="#PackLab.analytical.solver.PercusYevickSolver.from_mixture" title="Link to this definition">#</a></dt>
+<dd><p>Build a reference for a discrete Mixture.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PackLab.analytical.solver.PercusYevickSolver.from_packing">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_packing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">packing</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">object</span></span></span><a class="headerlink" href="#PackLab.analytical.solver.PercusYevickSolver.from_packing" title="Link to this definition">#</a></dt>
+<dd><p>Use occupied species and measured geometric volume fraction.</p>
+</dd></dl>
+
 </dd></dl>
 
 </section>
 </section>
 <section id="module-PackLab.scattering">
 <span id="scattering-tools"></span><h2>Scattering tools<a class="headerlink" href="#module-PackLab.scattering" title="Link to this heading">#</a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="PackLab.scattering.AngularScatteringResult">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">AngularScatteringResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">polar_angles</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">azimuth_angles</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">differential_scattering_coefficient</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/data.html#AngularScatteringResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.AngularScatteringResult" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Differential scattering resolved by physical polar and azimuth angles.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Variables<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>polar_angles</strong> (<em>Angle</em><em>, </em><em>shape</em><em> (</em><em>n_polar</em><em>,</em><em>)</em>) – Scattering angles measured from the forward direction.</p></li>
-<li><p><strong>azimuth_angles</strong> (<em>Angle</em><em>, </em><em>shape</em><em> (</em><em>n_azimuth</em><em>,</em><em>)</em>) – Angles around the incident axis.</p></li>
-<li><p><strong>differential_scattering_coefficient</strong> (<em>pint.Quantity</em><em>, </em><em>shape</em><em> (</em><em>n_polar</em><em>, </em><em>n_azimuth</em><em>)</em>) – Scattering coefficient per unit solid angle, in inverse meters per steradian.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Parameters<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><strong>polar_angles</strong> (<em>Angle</em>)</p></li>
-<li><p><strong>azimuth_angles</strong> (<em>Angle</em>)</p></li>
-<li><p><strong>differential_scattering_coefficient</strong> (<em>Any</em>)</p></li>
-</ul>
-</dd>
-</dl>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="PackLab.scattering.AngularScatteringResult.polar_angles">
-<span class="sig-name descname"><span class="pre">polar_angles</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Angle</span></span><a class="headerlink" href="#PackLab.scattering.AngularScatteringResult.polar_angles" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="PackLab.scattering.AngularScatteringResult.azimuth_angles">
-<span class="sig-name descname"><span class="pre">azimuth_angles</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Angle</span></span><a class="headerlink" href="#PackLab.scattering.AngularScatteringResult.azimuth_angles" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="PackLab.scattering.AngularScatteringResult.differential_scattering_coefficient">
-<span class="sig-name descname"><span class="pre">differential_scattering_coefficient</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#PackLab.scattering.AngularScatteringResult.differential_scattering_coefficient" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="PackLab.scattering.AngularScatteringResult.azimuth_average">
-<span class="sig-name descname"><span class="pre">azimuth_average</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/data.html#AngularScatteringResult.azimuth_average"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.AngularScatteringResult.azimuth_average" title="Link to this definition">#</a></dt>
-<dd><p>Average the differential scattering coefficient at each polar angle.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Mean over the sampled azimuth interval, in inverse length per steradian.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>pint.Quantity, shape (n_polar,)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="PackLab.scattering.AngularScatteringResult.integrate_solid_angle">
-<span class="sig-name descname"><span class="pre">integrate_solid_angle</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/data.html#AngularScatteringResult.integrate_solid_angle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.AngularScatteringResult.integrate_solid_angle" title="Link to this definition">#</a></dt>
-<dd><p>Integrate the differential scattering coefficient over the sampled solid angle.</p>
-<p>The polar integral uses the solid-angle weight <code class="docutils literal notranslate"><span class="pre">sin(polar_angle)</span></code>.
-A partial polar grid gives the coefficient for that angular interval.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Integrated scattering coefficient in inverse meters.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>pint.Quantity</p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="PackLab.scattering.ScatteringData">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ScatteringData</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">S1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">S2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Csca</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diameter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/data.html#ScatteringData"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.ScatteringData" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Far-field scattering data for a single particle diameter.</p>
-<p>The quantity-bearing fields intentionally use <code class="docutils literal notranslate"><span class="pre">Any</span></code> because TypedUnit/Pint
-quantities are generic at runtime and may wrap scalar or array values.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>S1</strong> (<em>Any</em>)</p></li>
-<li><p><strong>S2</strong> (<em>Any</em>)</p></li>
-<li><p><strong>k</strong> (<em>Any</em>)</p></li>
-<li><p><strong>Csca</strong> (<em>Any</em>)</p></li>
-<li><p><strong>phi</strong> (<em>Any</em>)</p></li>
-<li><p><strong>diameter</strong> (<em>Length</em><em> | </em><em>None</em>)</p></li>
-</ul>
-</dd>
-</dl>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="PackLab.scattering.ScatteringData.S1">
-<span class="sig-name descname"><span class="pre">S1</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#PackLab.scattering.ScatteringData.S1" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="PackLab.scattering.ScatteringData.S2">
-<span class="sig-name descname"><span class="pre">S2</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#PackLab.scattering.ScatteringData.S2" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="PackLab.scattering.ScatteringData.k">
-<span class="sig-name descname"><span class="pre">k</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#PackLab.scattering.ScatteringData.k" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="PackLab.scattering.ScatteringData.Csca">
-<span class="sig-name descname"><span class="pre">Csca</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#PackLab.scattering.ScatteringData.Csca" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="PackLab.scattering.ScatteringData.phi">
-<span class="sig-name descname"><span class="pre">phi</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#PackLab.scattering.ScatteringData.phi" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="PackLab.scattering.ScatteringData.diameter">
-<span class="sig-name descname"><span class="pre">diameter</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Length</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#PackLab.scattering.ScatteringData.diameter" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="PackLab.scattering.ScatteringData.plot">
-<span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">tight_layout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/data.html#ScatteringData.plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.ScatteringData.plot" title="Link to this definition">#</a></dt>
-<dd><p>Plot the magnitudes of the two scattering amplitudes.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>tight_layout</strong> (<em>bool</em>)</p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="PackLab.scattering.ScatteringDataset">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ScatteringDataset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">iterable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/data.html#ScatteringDataset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.ScatteringDataset" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></p>
-<p>Container for multi size scattering data and mixture level post processing.</p>
-<p>This class stores <a class="reference internal" href="#PackLab.scattering.ScatteringData" title="PackLab.scattering.ScatteringData"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScatteringData</span></code></a> instances, one for each diameter. It also
-provides mixture formulas for a number density distribution over diameters and an
-inter particle correlation term H(wavenumber).</p>
-<dl class="field-list simple">
-<dt class="field-odd">Variables<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>e_phi</strong> (<a class="reference internal" href="#PackLab.scattering.ScatteringDataset.e_theta" title="PackLab.scattering.ScatteringDataset.e_theta"><em>e_theta</em></a><em>,</em>) – Unit basis vectors for the polarization basis used in <cite>get_F_matrix</cite>.
-This code treats the scattering amplitude as a 2 component vector in a
-(theta, phi) polarization basis.</p></li>
-<li><p><strong>k</strong> – Optical wavenumber in the surrounding medium (1/length).</p></li>
-<li><p><strong>phi</strong> – Polar scattering angle grid in radians. Expected range is [0, pi].</p></li>
-<li><p><strong>S2</strong> (<a class="reference internal" href="#PackLab.scattering.ScatteringData.S1" title="PackLab.scattering.ScatteringData.S1"><em>S1</em></a><em>,</em>) – Arrays assembled by <cite>process()</cite> from each per diameter element.</p></li>
-<li><p><strong>Csca</strong> – Per diameter scattering cross section assembled by <cite>process()</cite>.</p></li>
-</ul>
-</dd>
-</dl>
-<p class="rubric">Notes</p>
-<p>Derived arrays are refreshed automatically by the mixture methods. Calling
-<a class="reference internal" href="#PackLab.scattering.ScatteringDataset.process" title="PackLab.scattering.ScatteringDataset.process"><code class="xref py py-meth docutils literal notranslate"><span class="pre">process()</span></code></a> explicitly remains useful when inspecting those arrays.</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="PackLab.scattering.ScatteringDataset.e_theta">
-<span class="sig-name descname"><span class="pre">e_theta</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">array([1.,</span> <span class="pre">0.])</span></span><a class="headerlink" href="#PackLab.scattering.ScatteringDataset.e_theta" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="PackLab.scattering.ScatteringDataset.e_phi">
-<span class="sig-name descname"><span class="pre">e_phi</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">array([0.,</span> <span class="pre">1.])</span></span><a class="headerlink" href="#PackLab.scattering.ScatteringDataset.e_phi" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
-
-<dl class="py property">
-<dt class="sig sig-object py" id="PackLab.scattering.ScatteringDataset.polar_angles">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">polar_angles</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Angle</span></span><a class="headerlink" href="#PackLab.scattering.ScatteringDataset.polar_angles" title="Link to this definition">#</a></dt>
-<dd><p>Return the unit-bearing angles measured from the forward direction.</p>
-</dd></dl>
-
-<dl class="py property">
-<dt class="sig sig-object py" id="PackLab.scattering.ScatteringDataset.required_wavenumber_range">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">required_wavenumber_range</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#PackLab.scattering.ScatteringDataset.required_wavenumber_range" title="Link to this definition">#</a></dt>
-<dd><p>Return the minimum and maximum momentum transfers on the polar grid.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Inclusive reciprocal-space bounds in inverse meters.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>pint.Quantity, shape (2,)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="PackLab.scattering.ScatteringDataset.scattering_coefficient">
-<span class="sig-name descname"><span class="pre">scattering_coefficient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">structure</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_correlations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">azimuth_samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">150</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/data.html#ScatteringDataset.scattering_coefficient"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.ScatteringDataset.scattering_coefficient" title="Link to this definition">#</a></dt>
-<dd><p>Compute the total scattering coefficient for a structure result.</p>
-<dl class="field-list">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Parameter</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><strong>structure</strong> (<a class="reference internal" href="#PackLab.analytical.solver.PercusYevickResult" title="PackLab.analytical.solver.PercusYevickResult"><em>PercusYevickResult</em></a><em> or </em><a class="reference internal" href="#PackLab.monte_carlo.structure.EmpiricalStructure" title="PackLab.monte_carlo.structure.EmpiricalStructure"><em>EmpiricalStructure</em></a>)</p></td>
-<td><p>Species radii, number densities, and reciprocal correlations.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>include_correlations</strong> (<em>bool</em><em>, </em><em>default=True</em>)</p></td>
-<td><p>Include the correlation correction. The corrected coefficient
-requires a polar grid spanning 0 to pi radians.</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>azimuth_samples</strong> (<em>int</em><em>, </em><em>default=150</em>)</p></td>
-<td><p>Number of azimuth samples used for the correction.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Total scattering coefficient in inverse meters.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>pint.Quantity</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="PackLab.scattering.ScatteringDataset.angular_scattering">
-<span class="sig-name descname"><span class="pre">angular_scattering</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">structure</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_correlations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">azimuth_samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">150</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/data.html#ScatteringDataset.angular_scattering"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.ScatteringDataset.angular_scattering" title="Link to this definition">#</a></dt>
-<dd><p>Evaluate angle-resolved scattering for a structure result.</p>
-<dl class="field-list">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Parameter</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><strong>structure</strong> (<a class="reference internal" href="#PackLab.analytical.solver.PercusYevickResult" title="PackLab.analytical.solver.PercusYevickResult"><em>PercusYevickResult</em></a><em> or </em><a class="reference internal" href="#PackLab.monte_carlo.structure.EmpiricalStructure" title="PackLab.monte_carlo.structure.EmpiricalStructure"><em>EmpiricalStructure</em></a>)</p></td>
-<td><p>Species radii, number densities, and reciprocal correlations.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>include_correlations</strong> (<em>bool</em><em>, </em><em>default=True</em>)</p></td>
-<td><p>Include the reciprocal-space correction. Independent scattering
-uses the same species densities and optical amplitudes.</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>azimuth_samples</strong> (<em>int</em><em>, </em><em>default=150</em>)</p></td>
-<td><p>Number of samples around the incident axis.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Physical angle grids and the differential scattering coefficient.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#PackLab.scattering.AngularScatteringResult" title="PackLab.scattering.AngularScatteringResult">AngularScatteringResult</a></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="PackLab.scattering.ScatteringDataset.process">
-<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/data.html#ScatteringDataset.process"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.ScatteringDataset.process" title="Link to this definition">#</a></dt>
-<dd><p>Stack per diameter fields into dense arrays.</p>
-<p>After calling this method, the object provides:</p>
-<ul class="simple">
-<li><p><cite>self.S1</cite>: ndarray, shape (N, Pphi)</p></li>
-<li><p><cite>self.S2</cite>: ndarray, shape (N, Pphi)</p></li>
-<li><p><cite>self.Csca</cite>: Pint Quantity, shape (N,), units meter**2</p></li>
-</ul>
-<p>where N is the number of diameters (len(self)) and Pphi is the number of
-angular samples in each per diameter result.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="PackLab.scattering.ScatteringDataset.get_alpha_beta_factor">
-<span class="sig-name descname"><span class="pre">get_alpha_beta_factor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">densities</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/data.html#ScatteringDataset.get_alpha_beta_factor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.ScatteringDataset.get_alpha_beta_factor" title="Link to this definition">#</a></dt>
-<dd><p>Build number density factors for mixture sums.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>densities</strong> (<em>NDArray</em><em>, </em><em>shape</em><em> (</em><em>N</em><em>,</em><em>)</em>) – Species number densities n_alpha. Units should be 1/length**3.
-N must match the number of size classes stored in this object.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><ul class="simple">
-<li><p><strong>n_alpha</strong> (<em>NDArray, shape (N,)</em>) – Same array as input (returned for convenience).</p></li>
-<li><p><strong>sqrt_alpha_beta</strong> (<em>NDArray, shape (N, N)</em>) – Matrix with entries sqrt(n_alpha * n_beta). This is commonly used in
-symmetric mixture formulations to weight cross correlations.</p></li>
-</ul>
-</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>tuple[<em>ndarray</em>[tuple[int, …], <em>dtype</em>[<em>_ScalarType_co</em>]], <em>ndarray</em>[tuple[int, …], <em>dtype</em>[<em>_ScalarType_co</em>]]]</p>
-</dd>
-</dl>
-<p class="rubric">Notes</p>
-<p>This uses the outer product and then takes a square root:</p>
-<p>sqrt_alpha_beta[a, b] = sqrt(n_alpha[a] * n_alpha[b])</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="PackLab.scattering.ScatteringDataset.get_F_matrix">
-<span class="sig-name descname"><span class="pre">get_F_matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">theta_points</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/data.html#ScatteringDataset.get_F_matrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.ScatteringDataset.get_F_matrix" title="Link to this definition">#</a></dt>
-<dd><p>Construct the vector scattering amplitude tensor F for each size, angle, and azimuth.</p>
-<p>This builds a 2 component vector amplitude in the (e_theta, e_phi) basis using
-the convention in your code:</p>
-<p>F(θ_azimuth, φ_polar) = (i / k) * [ e_theta * S2(φ) * cos(θ) - e_phi * S1(φ) * sin(θ) ]</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>theta_points</strong> (<em>int</em>) – Number of azimuthal sampling points in [0, 2*pi]. This is a rotation
-around the incident axis.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><ul>
-<li><p><strong>F</strong> (<em>NDArray, complex, shape (2, N, Pphi, Ptheta)</em>) – Vector amplitude tensor.</p>
-<p>Index meaning:
-* first axis (size 2): polarization component (theta, phi)
-* second axis: size class index (N)
-* third axis: polar scattering angle samples (Pphi), from <cite>self.phi</cite>
-* fourth axis: azimuthal angle samples (Ptheta), generated internally</p>
-</li>
-<li><p><strong>theta</strong> (<em>NDArray, shape (Ptheta,)</em>) – Azimuthal angle grid in radians spanning [0, 2*pi].</p></li>
-</ul>
-</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>tuple</p>
-</dd>
-</dl>
-<p class="rubric">Notes</p>
-<p>The name <cite>theta</cite> here refers to an azimuthal angle. The polar scattering angle
-is stored in <cite>self.phi</cite>.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="PackLab.scattering.ScatteringDataset.get_mu_independant">
-<span class="sig-name descname"><span class="pre">get_mu_independant</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">densities</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/data.html#ScatteringDataset.get_mu_independant"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.ScatteringDataset.get_mu_independant" title="Link to this definition">#</a></dt>
-<dd><p>Compute the independent scattering contribution to the attenuation coefficient.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>densities</strong> (<em>NDArray</em><em>, </em><em>shape</em><em> (</em><em>N</em><em>,</em><em>)</em>) – Species number densities n_alpha. Units should be 1/length**3.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Scalar attenuation coefficient contribution with units 1/length.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mu_independant_scattering</p>
-</dd>
-</dl>
-<p class="rubric">Notes</p>
-<p>This implements a standard independent scattering approximation term:</p>
-<p>mu_s,ind = sum_alpha n_alpha * Csca_alpha</p>
-<p>The supplied density vector is validated against the number of species.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="PackLab.scattering.ScatteringDataset.get_mu_dependant">
-<span class="sig-name descname"><span class="pre">get_mu_dependant</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">densities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">H</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavenumber</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta_points</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">150</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/data.html#ScatteringDataset.get_mu_dependant"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.ScatteringDataset.get_mu_dependant" title="Link to this definition">#</a></dt>
-<dd><p>Compute the dependent scattering contribution using inter particle correlations
-H(wavenumber).</p>
-<dl class="field-list">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Parameter</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><strong>densities</strong> (<em>NDArray</em><em>, </em><em>shape</em><em> (</em><em>N</em><em>,</em><em>)</em>)</p></td>
-<td><p>Species number densities n_alpha. Units should be 1/length**3.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>H</strong> (<em>NDArray</em><em>, </em><em>shape</em><em> (</em><em>N</em><em>, </em><em>N</em><em>, </em><em>Pp</em><em>)</em>)</p></td>
-<td><p>Mixture total correlation function in reciprocal space, evaluated on the
-<cite>wavenumber</cite> grid. This should correspond to the same ordering as size classes.</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>wavenumber</strong> (<em>NDArray</em><em>, </em><em>shape</em><em> (</em><em>Pp</em><em>,</em><em>)</em>)</p></td>
-<td><p>Reciprocal space radial grid (1/length). Must cover the range needed to
-evaluate H at wavenumber = 2k sin(φ/2) for φ in [0, pi].</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>theta_points</strong> (<em>int</em>)</p></td>
-<td><p>Number of azimuthal samples for the integral over the rotation angle.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Scalar attenuation coefficient contribution. Units depend on the exact
-normalization conventions of F and H used in the integrand, but it is
-intended to be in 1/length.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mu_dependant_scattering</p>
-</dd>
-</dl>
-<p class="rubric">Notes</p>
-<p>The core integrand is:</p>
-<dl class="simple">
-<dt>term[p_index, theta_index] = sum_{a,b} sqrt(n_a n_b)</dt><dd><p>F_a(wavenumber,theta) F*_b(wavenumber,theta) H_ab(wavenumber)</p>
-</dd>
-</dl>
-<p>Then integrated over the available polar angles (self.phi) and full
-azimuth (theta). A partial polar grid gives the correction over that
-angular interval.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="PackLab.scattering.ScatteringDataset.get_mu">
-<span class="sig-name descname"><span class="pre">get_mu</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">densities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">H</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavenumber</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta_points</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">150</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/data.html#ScatteringDataset.get_mu"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.ScatteringDataset.get_mu" title="Link to this definition">#</a></dt>
-<dd><p>Compute total scattering attenuation coefficient mu_s.</p>
-<p>The polar-angle grid must span 0 to pi radians because the independent
-and correlated contributions both represent full-solid-angle integrals.</p>
-<dl class="field-list">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Parameter</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><strong>densities</strong> (<em>NDArray</em><em>, </em><em>shape</em><em> (</em><em>N</em><em>,</em><em>)</em>)</p></td>
-<td><p>Species number densities.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>H</strong> (<em>NDArray</em><em>, </em><em>shape</em><em> (</em><em>N</em><em>, </em><em>N</em><em>, </em><em>Pp</em><em>)</em>)</p></td>
-<td><p>Correlation function in wavenumber space.</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>wavenumber</strong> (<em>NDArray</em><em>, </em><em>shape</em><em> (</em><em>Pp</em><em>,</em><em>)</em>)</p></td>
-<td><p>wavenumber space grid (1/length).</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>theta_points</strong> (<em>int</em>)</p></td>
-<td><p>Azimuthal sampling count.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><p>Total scattering attenuation coefficient (intended units 1/length), computed as:</p>
-<p>mu = mu_independant + mu_dependant</p>
-</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mu</p>
-</dd>
-<dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>ValueError</strong> – If the polar-angle grid does not span 0 to pi radians.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="PackLab.scattering.ScatteringDataset.interpolate_last_axis_linear">
-<span class="sig-name descname"><span class="pre">interpolate_last_axis_linear</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">H</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavenumber</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">evaluation_wavenumber</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/data.html#ScatteringDataset.interpolate_last_axis_linear"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.ScatteringDataset.interpolate_last_axis_linear" title="Link to this definition">#</a></dt>
-<dd><p>Linear interpolation of H(…, wavenumber) onto evaluation_wavenumber, along the last axis.</p>
-<dl class="field-list">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Parameter</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><strong>H</strong> (<em>ndarray</em><em>, </em><em>shape</em><em> (</em><em>...</em><em>, </em><em>Pp</em><em>)</em>)</p></td>
-<td><p>Values sampled on grid wavenumber along the last axis.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>wavenumber</strong> (<em>ndarray</em><em>, </em><em>shape</em><em> (</em><em>Pp</em><em>,</em><em>)</em>)</p></td>
-<td><p>Strictly increasing sample points.</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>evaluation_wavenumber</strong> (<em>ndarray</em><em>, </em><em>shape</em><em> (</em><em>Pq</em><em>,</em><em>)</em>)</p></td>
-<td><p>Query points.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Interpolated values.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>ndarray, shape (…, Pq)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="PackLab.scattering.ScatteringDataset.get_interpolated_H">
-<span class="sig-name descname"><span class="pre">get_interpolated_H</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">H</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavenumber</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/data.html#ScatteringDataset.get_interpolated_H"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.ScatteringDataset.get_interpolated_H" title="Link to this definition">#</a></dt>
-<dd><p>Interpolate H(wavenumber) onto the scattering wavevector magnitude wavenumber = 2k sin(φ/2).</p>
-<dl class="field-list">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Parameter</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><strong>H</strong> (<em>array like</em><em>, </em><em>shape</em><em> (</em><em>N</em><em>, </em><em>N</em><em>, </em><em>Pp</em><em>)</em>)</p></td>
-<td><p>Correlation tensor sampled on the input wavenumber grid.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>wavenumber</strong> (<em>array like</em><em>, </em><em>shape</em><em> (</em><em>Pp</em><em>,</em><em>)</em>)</p></td>
-<td><p>Radial reciprocal space grid (1/length).</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><p><strong>interpolated_H</strong> – H evaluated at the scattering wavenumber for φ in [0, pi], where:</p>
-<p>wavenumber(φ) = 2 k sin(φ/2)</p>
-</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>NDArray, shape (N, N, Pphi)</p>
-</dd>
-</dl>
-<p class="rubric">Notes</p>
-<p>This method assumes:
-* <cite>self.phi</cite> spans [0, pi] and is the polar scattering angle
-* <cite>wavenumber</cite> is provided in increasing order</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="PackLab.scattering.ScatteringDataset.compute_phase_function">
-<span class="sig-name descname"><span class="pre">compute_phase_function</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">densities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">H</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavenumber</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta_points</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">150</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/data.html#ScatteringDataset.compute_phase_function"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.ScatteringDataset.compute_phase_function" title="Link to this definition">#</a></dt>
-<dd><p>Compute the mixture phase function including dependent scattering corrections.</p>
-<dl class="field-list">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Parameter</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><strong>densities</strong> (<em>NDArray</em><em>, </em><em>shape</em><em> (</em><em>N</em><em>,</em><em>)</em>)</p></td>
-<td><p>Species number densities n_alpha.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>H</strong> (<em>NDArray</em><em>, </em><em>shape</em><em> (</em><em>N</em><em>, </em><em>N</em><em>, </em><em>Pp</em><em>)</em>)</p></td>
-<td><p>Correlation tensor in reciprocal space on the wavenumber grid.</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>wavenumber</strong> (<em>NDArray</em><em>, </em><em>shape</em><em> (</em><em>Pp</em><em>,</em><em>)</em>)</p></td>
-<td><p>wavenumber space grid (1/length).</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>theta_points</strong> (<em>int</em>)</p></td>
-<td><p>Number of azimuthal samples.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><ul class="simple">
-<li><p><strong>phi</strong> (<em>ndarray, shape (Pphi,)</em>) – Polar angle grid in radians.</p></li>
-<li><p><strong>theta</strong> (<em>ndarray, shape (Ptheta,)</em>) – Azimuthal angle grid in radians.</p></li>
-<li><p><strong>phase_function</strong> (<em>NDArray, shape (Pphi, Ptheta)</em>) – Phase function indexed first by polar angle, then by azimuth.</p></li>
-</ul>
-</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>tuple[<em>ndarray</em>[tuple[int, …], <em>dtype</em>[<em>_ScalarType_co</em>]], <em>ndarray</em>[tuple[int, …], <em>dtype</em>[<em>_ScalarType_co</em>]], <em>ndarray</em>[tuple[int, …], <em>dtype</em>[<em>_ScalarType_co</em>]]]</p>
-</dd>
-</dl>
-<p class="rubric">Notes</p>
-<p>The phase function is assembled as:</p>
-<ul class="simple">
-<li><p>Independent term: sum of <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">|F|^2</span></code> over species.</p></li>
-<li><p>Dependent term: weighted cross terms involving <code class="docutils literal notranslate"><span class="pre">F</span></code>, its conjugate,
-and the correlation tensor <code class="docutils literal notranslate"><span class="pre">H</span></code>.</p></li>
-</ul>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="PackLab.scattering.compute_scattering_amplitudes">
-<span class="sig-name descname"><span class="pre">compute_scattering_amplitudes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">material</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">medium</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">polarization</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;Quantity(0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">'degree')&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">debug_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">polar_angles</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/model.html#compute_scattering_amplitudes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.compute_scattering_amplitudes" title="Link to this definition">#</a></dt>
-<dd><p>Compute far field amplitude scattering functions S1 and S2 for a set of sphere diameters.</p>
-<p>This helper constructs a <cite>Gaussian</cite> source and a <cite>Sphere</cite> scatterer for each
-diameter, calls <cite>Setup.get_s1s2(…)</cite>, and stores the resulting objects in a
-<cite>ScatteringDataset</cite> container.</p>
-<dl class="field-list">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Parameter</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><strong>wavelength</strong> (<em>Length</em>)</p></td>
-<td><p>Vacuum wavelength.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>diameters</strong> (<em>Length</em><em>, </em><em>shape</em><em> (</em><em>n_species</em><em>,</em><em>)</em>)</p></td>
-<td><p>Particle diameters, in species order.</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>material</strong> (<em>RefractiveIndex</em>)</p></td>
-<td><p>Refractive indices of the particles and surrounding medium.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>medium</strong> (<em>RefractiveIndex</em>)</p></td>
-<td><p>Refractive indices of the particles and surrounding medium.</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>phi</strong> (<em>Angle</em><em>, </em><em>optional</em>)</p></td>
-<td><p>Legacy grid measured from the transverse plane. PackLab adds pi/2
-to obtain the physical polar angles. Pass only one angle argument.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>plot</strong> (<em>bool</em><em>, </em><em>default=False</em>)</p></td>
-<td><p>Plot the scattering amplitudes for each diameter.</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>polarization</strong> (<em>Angle</em><em>, </em><em>default=0 degrees</em>)</p></td>
-<td><p>Linear polarization angle.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>debug_mode</strong> (<em>bool</em><em>, </em><em>default=False</em>)</p></td>
-<td><p>Print the cross section and optical inputs for each diameter.</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>polar_angles</strong> (<em>Angle</em><em>, </em><em>shape</em><em> (</em><em>n_angles</em><em>,</em><em>)</em><em>, </em><em>optional</em>)</p></td>
-<td><p>Strictly increasing scattering angles measured from the forward direction,
-between 0 and pi radians. With neither angle argument, use a uniform
-361-point grid over the full range.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Per-species amplitudes and cross sections on the physical polar-angle grid.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#PackLab.scattering.ScatteringDataset" title="PackLab.scattering.ScatteringDataset">ScatteringDataset</a></p>
-</dd>
-</dl>
-</dd></dl>
-
 <section id="module-PackLab.scattering.data">
 <span id="data-containers"></span><h3>Data containers<a class="headerlink" href="#module-PackLab.scattering.data" title="Link to this heading">#</a></h3>
 <dl class="py class">
@@ -3870,7 +3937,7 @@ This code treats the scattering amplitude as a 2 component vector in a
 (theta, phi) polarization basis.</p></li>
 <li><p><strong>k</strong> – Optical wavenumber in the surrounding medium (1/length).</p></li>
 <li><p><strong>phi</strong> – Polar scattering angle grid in radians. Expected range is [0, pi].</p></li>
-<li><p><strong>S2</strong> (<a class="reference internal" href="#PackLab.scattering.ScatteringData.S1" title="PackLab.scattering.ScatteringData.S1"><em>S1</em></a><em>,</em>) – Arrays assembled by <cite>process()</cite> from each per diameter element.</p></li>
+<li><p><strong>S2</strong> (<a class="reference internal" href="#PackLab.scattering.data.ScatteringData.S1" title="PackLab.scattering.data.ScatteringData.S1"><em>S1</em></a><em>,</em>) – Arrays assembled by <cite>process()</cite> from each per diameter element.</p></li>
 <li><p><strong>Csca</strong> – Per diameter scattering cross section assembled by <cite>process()</cite>.</p></li>
 </ul>
 </dd>
@@ -4309,9 +4376,9 @@ and the correlation tensor <code class="docutils literal notranslate"><span clas
 <dt class="sig sig-object py" id="PackLab.scattering.model.compute_scattering_amplitudes">
 <span class="sig-name descname"><span class="pre">compute_scattering_amplitudes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">material</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">medium</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">polarization</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;Quantity(0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">'degree')&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">debug_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">polar_angles</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PackLab/scattering/model.html#compute_scattering_amplitudes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PackLab.scattering.model.compute_scattering_amplitudes" title="Link to this definition">#</a></dt>
 <dd><p>Compute far field amplitude scattering functions S1 and S2 for a set of sphere diameters.</p>
-<p>This helper constructs a <cite>Gaussian</cite> source and a <cite>Sphere</cite> scatterer for each
-diameter, calls <cite>Setup.get_s1s2(…)</cite>, and stores the resulting objects in a
-<cite>ScatteringDataset</cite> container.</p>
+<p>Compute amplitudes and cross sections with PyMieSim. The Simulation
+interface uses a plane wave for intrinsic cross sections. The earlier
+Setup interface uses the Gaussian source supported by that API.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
@@ -4359,7 +4426,7 @@ between 0 and pi radians. With neither angle argument, use a uniform
 <dd class="field-even"><p>Per-species amplitudes and cross sections on the physical polar-angle grid.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#PackLab.scattering.ScatteringDataset" title="PackLab.scattering.ScatteringDataset">ScatteringDataset</a></p>
+<dd class="field-odd"><p><a class="reference internal" href="#PackLab.scattering.data.ScatteringDataset" title="PackLab.scattering.data.ScatteringDataset">ScatteringDataset</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -4404,7 +4471,7 @@ between 0 and pi radians. With neither angle argument, use a uniform
 </div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Matplotlib figure containing the 3D plot.</p>
+<dd class="field-even"><p>Plotly figure containing the 3D plot.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>figure</p>
@@ -4457,7 +4524,7 @@ between 0 and pi radians. With neither angle argument, use a uniform
 </div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Matplotlib figure containing the 2D plot.</p>
+<dd class="field-even"><p>Plotly figure containing the 2D plot.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>figure</p>
@@ -4497,6 +4564,102 @@ plots because it reduces the 2D angular dependence into a 1D curve versus phi.</
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-PackLab.mixture">Mixture and statistical workflows</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.mixture.Mixture"><code class="docutils literal notranslate"><span class="pre">Mixture</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.mixture.Mixture.radii"><code class="docutils literal notranslate"><span class="pre">Mixture.radii</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.mixture.Mixture.number_fractions"><code class="docutils literal notranslate"><span class="pre">Mixture.number_fractions</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.mixture.Mixture.volume_fraction"><code class="docutils literal notranslate"><span class="pre">Mixture.volume_fraction</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.mixture.Mixture.from_packing"><code class="docutils literal notranslate"><span class="pre">Mixture.from_packing()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.mixture.Mixture.percus_yevick"><code class="docutils literal notranslate"><span class="pre">Mixture.percus_yevick()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.mixture.Mixture.rsa"><code class="docutils literal notranslate"><span class="pre">Mixture.rsa()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.ensemble.Estimate"><code class="docutils literal notranslate"><span class="pre">Estimate</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.ensemble.Estimate.samples"><code class="docutils literal notranslate"><span class="pre">Estimate.samples</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.ensemble.Estimate.seeds"><code class="docutils literal notranslate"><span class="pre">Estimate.seeds</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.ensemble.Estimate.centers"><code class="docutils literal notranslate"><span class="pre">Estimate.centers</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.ensemble.Estimate.block_size"><code class="docutils literal notranslate"><span class="pre">Estimate.block_size</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.ensemble.Estimate.effective_sample_size"><code class="docutils literal notranslate"><span class="pre">Estimate.effective_sample_size</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.ensemble.Estimate.autocorrelation_time"><code class="docutils literal notranslate"><span class="pre">Estimate.autocorrelation_time</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.ensemble.Estimate.mean"><code class="docutils literal notranslate"><span class="pre">Estimate.mean</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.ensemble.Estimate.standard_deviation"><code class="docutils literal notranslate"><span class="pre">Estimate.standard_deviation</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.ensemble.Estimate.standard_error"><code class="docutils literal notranslate"><span class="pre">Estimate.standard_error</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.ensemble.Estimate.covariance"><code class="docutils literal notranslate"><span class="pre">Estimate.covariance</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.ensemble.Estimate.running_mean"><code class="docutils literal notranslate"><span class="pre">Estimate.running_mean</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.ensemble.Estimate.confidence_interval"><code class="docutils literal notranslate"><span class="pre">Estimate.confidence_interval()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.ensemble.Estimate.plot"><code class="docutils literal notranslate"><span class="pre">Estimate.plot()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.ensemble.EnsembleResult"><code class="docutils literal notranslate"><span class="pre">EnsembleResult</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.ensemble.EnsembleResult.packings"><code class="docutils literal notranslate"><span class="pre">EnsembleResult.packings</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.ensemble.EnsembleResult.seeds"><code class="docutils literal notranslate"><span class="pre">EnsembleResult.seeds</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.ensemble.EnsembleResult.estimate"><code class="docutils literal notranslate"><span class="pre">EnsembleResult.estimate()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.ensemble.EnsembleResult.compute_pair_correlations"><code class="docutils literal notranslate"><span class="pre">EnsembleResult.compute_pair_correlations()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.ensemble.Ensemble"><code class="docutils literal notranslate"><span class="pre">Ensemble</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.ensemble.Ensemble.simulator"><code class="docutils literal notranslate"><span class="pre">Ensemble.simulator</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.ensemble.Ensemble.number_of_realizations"><code class="docutils literal notranslate"><span class="pre">Ensemble.number_of_realizations</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.ensemble.Ensemble.seed"><code class="docutils literal notranslate"><span class="pre">Ensemble.seed</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.ensemble.Ensemble.workers"><code class="docutils literal notranslate"><span class="pre">Ensemble.workers</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.ensemble.Ensemble.run"><code class="docutils literal notranslate"><span class="pre">Ensemble.run()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.ensemble.sample_chain"><code class="docutils literal notranslate"><span class="pre">sample_chain()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.reciprocal.ReciprocalModes"><code class="docutils literal notranslate"><span class="pre">ReciprocalModes</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.reciprocal.ReciprocalModes.vectors"><code class="docutils literal notranslate"><span class="pre">ReciprocalModes.vectors</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.reciprocal.ReciprocalModes.amplitudes"><code class="docutils literal notranslate"><span class="pre">ReciprocalModes.amplitudes</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.reciprocal.ReciprocalModes.wavenumber"><code class="docutils literal notranslate"><span class="pre">ReciprocalModes.wavenumber</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.reciprocal.ReciprocalModes.S"><code class="docutils literal notranslate"><span class="pre">ReciprocalModes.S</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.reciprocal.ReciprocalModes.multiplicity"><code class="docutils literal notranslate"><span class="pre">ReciprocalModes.multiplicity</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.reciprocal.ReciprocalModes.spectral_density"><code class="docutils literal notranslate"><span class="pre">ReciprocalModes.spectral_density</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.reciprocal.ReciprocalModes.classes"><code class="docutils literal notranslate"><span class="pre">ReciprocalModes.classes</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.reciprocal.ReciprocalModes.counts"><code class="docutils literal notranslate"><span class="pre">ReciprocalModes.counts</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.reciprocal.ReciprocalModes.structure_factors"><code class="docutils literal notranslate"><span class="pre">ReciprocalModes.structure_factors</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.reciprocal.ReciprocalModes.H"><code class="docutils literal notranslate"><span class="pre">ReciprocalModes.H</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.reciprocal.ReciprocalModes.plot"><code class="docutils literal notranslate"><span class="pre">ReciprocalModes.plot()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.reciprocal.compute_structure_factors"><code class="docutils literal notranslate"><span class="pre">compute_structure_factors()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.geometry.Geometry"><code class="docutils literal notranslate"><span class="pre">Geometry</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.geometry.Geometry.nearest_neighbors"><code class="docutils literal notranslate"><span class="pre">Geometry.nearest_neighbors()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.geometry.Geometry.contacts"><code class="docutils literal notranslate"><span class="pre">Geometry.contacts()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.geometry.Geometry.coordination"><code class="docutils literal notranslate"><span class="pre">Geometry.coordination()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.geometry.Geometry.bond_order"><code class="docutils literal notranslate"><span class="pre">Geometry.bond_order()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.geometry.Geometry.windows"><code class="docutils literal notranslate"><span class="pre">Geometry.windows()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.geometry.Geometry.number_variance"><code class="docutils literal notranslate"><span class="pre">Geometry.number_variance()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.geometry.Geometry.pore_radii"><code class="docutils literal notranslate"><span class="pre">Geometry.pore_radii()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.geometry.Geometry.voronoi"><code class="docutils literal notranslate"><span class="pre">Geometry.voronoi()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.geometry.Geometry.plot_section"><code class="docutils literal notranslate"><span class="pre">Geometry.plot_section()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.geometry.Geometry.plot_windows"><code class="docutils literal notranslate"><span class="pre">Geometry.plot_windows()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.geometry.plot_trajectory"><code class="docutils literal notranslate"><span class="pre">plot_trajectory()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.transport.Transport"><code class="docutils literal notranslate"><span class="pre">Transport</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.transport.Transport.polar_angles"><code class="docutils literal notranslate"><span class="pre">Transport.polar_angles</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.transport.Transport.phase_function"><code class="docutils literal notranslate"><span class="pre">Transport.phase_function</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.transport.Transport.scattering_coefficient"><code class="docutils literal notranslate"><span class="pre">Transport.scattering_coefficient</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.transport.Transport.anisotropy_factor"><code class="docutils literal notranslate"><span class="pre">Transport.anisotropy_factor</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.transport.Transport.reduced_scattering_coefficient"><code class="docutils literal notranslate"><span class="pre">Transport.reduced_scattering_coefficient</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.transport.Transport.transport_mean_free_path"><code class="docutils literal notranslate"><span class="pre">Transport.transport_mean_free_path</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.transport.Model"><code class="docutils literal notranslate"><span class="pre">Model</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.transport.Model.structure"><code class="docutils literal notranslate"><span class="pre">Model.structure</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.transport.Model.wavelength"><code class="docutils literal notranslate"><span class="pre">Model.wavelength</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.transport.Model.particle_index"><code class="docutils literal notranslate"><span class="pre">Model.particle_index</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.transport.Model.medium_index"><code class="docutils literal notranslate"><span class="pre">Model.medium_index</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.transport.Model.from_packing"><code class="docutils literal notranslate"><span class="pre">Model.from_packing()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.transport.Model.compute"><code class="docutils literal notranslate"><span class="pre">Model.compute()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.transport.Comparison"><code class="docutils literal notranslate"><span class="pre">Comparison</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.transport.Comparison.plot_phase_functions"><code class="docutils literal notranslate"><span class="pre">Comparison.plot_phase_functions()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.transport.compare"><code class="docutils literal notranslate"><span class="pre">compare()</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-PackLab.samplers">Radius samplers</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.samplers.ConstantRadiusSampler"><code class="docutils literal notranslate"><span class="pre">ConstantRadiusSampler</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.samplers.DiscreteRadiusSampler"><code class="docutils literal notranslate"><span class="pre">DiscreteRadiusSampler</span></code></a><ul class="nav section-nav flex-column">
@@ -4553,6 +4716,7 @@ plots because it reduces the 2D angular dependence into a 1D curve versus phi.</
 </ul>
 </li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.simulator.RSASimulator"><code class="docutils literal notranslate"><span class="pre">RSASimulator</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.simulator.RSASimulator.from_mixture"><code class="docutils literal notranslate"><span class="pre">RSASimulator.from_mixture()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.simulator.RSASimulator.reset"><code class="docutils literal notranslate"><span class="pre">RSASimulator.reset()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.simulator.RSASimulator.run"><code class="docutils literal notranslate"><span class="pre">RSASimulator.run()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.simulator.RSASimulator.sphere_configuration"><code class="docutils literal notranslate"><span class="pre">RSASimulator.sphere_configuration</span></code></a></li>
@@ -4571,6 +4735,7 @@ plots because it reduces the 2D angular dependence into a 1D curve versus phi.</
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.metropolis.MetropolisSimulator.cumulative_displacements"><code class="docutils literal notranslate"><span class="pre">MetropolisSimulator.cumulative_displacements</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.metropolis.MetropolisSimulator.domain"><code class="docutils literal notranslate"><span class="pre">MetropolisSimulator.domain</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.metropolis.MetropolisSimulator.from_packing"><code class="docutils literal notranslate"><span class="pre">MetropolisSimulator.from_packing()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.metropolis.MetropolisSimulator.options"><code class="docutils literal notranslate"><span class="pre">MetropolisSimulator.options</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.metropolis.MetropolisSimulator.reset"><code class="docutils literal notranslate"><span class="pre">MetropolisSimulator.reset()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.metropolis.MetropolisSimulator.run"><code class="docutils literal notranslate"><span class="pre">MetropolisSimulator.run()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.metropolis.MetropolisSimulator.run_sweeps"><code class="docutils literal notranslate"><span class="pre">MetropolisSimulator.run_sweeps()</span></code></a></li>
@@ -4590,7 +4755,7 @@ plots because it reduces the 2D angular dependence into a 1D curve versus phi.</
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#module-PackLab.monte_carlo.results">Results and visualisation</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.results.post_mpl_plot"><code class="docutils literal notranslate"><span class="pre">post_mpl_plot()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.results.display_plot"><code class="docutils literal notranslate"><span class="pre">display_plot()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.results.PackingComposition"><code class="docutils literal notranslate"><span class="pre">PackingComposition</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.results.PackingComposition.class_indices"><code class="docutils literal notranslate"><span class="pre">PackingComposition.class_indices</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.results.PackingComposition.mean_radii"><code class="docutils literal notranslate"><span class="pre">PackingComposition.mean_radii</span></code></a></li>
@@ -4622,6 +4787,8 @@ plots because it reduces the 2D angular dependence into a 1D curve versus phi.</
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.results.PackingResult.pair_correlation_values"><code class="docutils literal notranslate"><span class="pre">PackingResult.pair_correlation_values</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.results.PackingResult.plot_centers"><code class="docutils literal notranslate"><span class="pre">PackingResult.plot_centers()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.results.PackingResult.plot_radius_distribution"><code class="docutils literal notranslate"><span class="pre">PackingResult.plot_radius_distribution()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.results.PackingResult.geometry"><code class="docutils literal notranslate"><span class="pre">PackingResult.geometry</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.results.PackingResult.compute_structure_factors"><code class="docutils literal notranslate"><span class="pre">PackingResult.compute_structure_factors()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.results.PackingResult.plot_packing"><code class="docutils literal notranslate"><span class="pre">PackingResult.plot_packing()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.monte_carlo.results.PackingResult.plot_pair_correlation"><code class="docutils literal notranslate"><span class="pre">PackingResult.plot_pair_correlation()</span></code></a></li>
 </ul>
@@ -4766,6 +4933,8 @@ plots because it reduces the 2D angular dependence into a 1D curve versus phi.</
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.analytical.solver.PercusYevickSolver.compute"><code class="docutils literal notranslate"><span class="pre">PercusYevickSolver.compute()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.analytical.solver.PercusYevickSolver.compute_structure_factors"><code class="docutils literal notranslate"><span class="pre">PercusYevickSolver.compute_structure_factors()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.analytical.solver.PercusYevickSolver.from_composition"><code class="docutils literal notranslate"><span class="pre">PercusYevickSolver.from_composition()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.analytical.solver.PercusYevickSolver.from_mixture"><code class="docutils literal notranslate"><span class="pre">PercusYevickSolver.from_mixture()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.analytical.solver.PercusYevickSolver.from_packing"><code class="docutils literal notranslate"><span class="pre">PercusYevickSolver.from_packing()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -4773,43 +4942,6 @@ plots because it reduces the 2D angular dependence into a 1D curve versus phi.</
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-PackLab.scattering">Scattering tools</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.AngularScatteringResult"><code class="docutils literal notranslate"><span class="pre">AngularScatteringResult</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.AngularScatteringResult.polar_angles"><code class="docutils literal notranslate"><span class="pre">AngularScatteringResult.polar_angles</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.AngularScatteringResult.azimuth_angles"><code class="docutils literal notranslate"><span class="pre">AngularScatteringResult.azimuth_angles</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.AngularScatteringResult.differential_scattering_coefficient"><code class="docutils literal notranslate"><span class="pre">AngularScatteringResult.differential_scattering_coefficient</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.AngularScatteringResult.azimuth_average"><code class="docutils literal notranslate"><span class="pre">AngularScatteringResult.azimuth_average()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.AngularScatteringResult.integrate_solid_angle"><code class="docutils literal notranslate"><span class="pre">AngularScatteringResult.integrate_solid_angle()</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.ScatteringData"><code class="docutils literal notranslate"><span class="pre">ScatteringData</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.ScatteringData.S1"><code class="docutils literal notranslate"><span class="pre">ScatteringData.S1</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.ScatteringData.S2"><code class="docutils literal notranslate"><span class="pre">ScatteringData.S2</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.ScatteringData.k"><code class="docutils literal notranslate"><span class="pre">ScatteringData.k</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.ScatteringData.Csca"><code class="docutils literal notranslate"><span class="pre">ScatteringData.Csca</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.ScatteringData.phi"><code class="docutils literal notranslate"><span class="pre">ScatteringData.phi</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.ScatteringData.diameter"><code class="docutils literal notranslate"><span class="pre">ScatteringData.diameter</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.ScatteringData.plot"><code class="docutils literal notranslate"><span class="pre">ScatteringData.plot()</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.ScatteringDataset"><code class="docutils literal notranslate"><span class="pre">ScatteringDataset</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.ScatteringDataset.e_theta"><code class="docutils literal notranslate"><span class="pre">ScatteringDataset.e_theta</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.ScatteringDataset.e_phi"><code class="docutils literal notranslate"><span class="pre">ScatteringDataset.e_phi</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.ScatteringDataset.polar_angles"><code class="docutils literal notranslate"><span class="pre">ScatteringDataset.polar_angles</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.ScatteringDataset.required_wavenumber_range"><code class="docutils literal notranslate"><span class="pre">ScatteringDataset.required_wavenumber_range</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.ScatteringDataset.scattering_coefficient"><code class="docutils literal notranslate"><span class="pre">ScatteringDataset.scattering_coefficient()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.ScatteringDataset.angular_scattering"><code class="docutils literal notranslate"><span class="pre">ScatteringDataset.angular_scattering()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.ScatteringDataset.process"><code class="docutils literal notranslate"><span class="pre">ScatteringDataset.process()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.ScatteringDataset.get_alpha_beta_factor"><code class="docutils literal notranslate"><span class="pre">ScatteringDataset.get_alpha_beta_factor()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.ScatteringDataset.get_F_matrix"><code class="docutils literal notranslate"><span class="pre">ScatteringDataset.get_F_matrix()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.ScatteringDataset.get_mu_independant"><code class="docutils literal notranslate"><span class="pre">ScatteringDataset.get_mu_independant()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.ScatteringDataset.get_mu_dependant"><code class="docutils literal notranslate"><span class="pre">ScatteringDataset.get_mu_dependant()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.ScatteringDataset.get_mu"><code class="docutils literal notranslate"><span class="pre">ScatteringDataset.get_mu()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.ScatteringDataset.interpolate_last_axis_linear"><code class="docutils literal notranslate"><span class="pre">ScatteringDataset.interpolate_last_axis_linear()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.ScatteringDataset.get_interpolated_H"><code class="docutils literal notranslate"><span class="pre">ScatteringDataset.get_interpolated_H()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.ScatteringDataset.compute_phase_function"><code class="docutils literal notranslate"><span class="pre">ScatteringDataset.compute_phase_function()</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.compute_scattering_amplitudes"><code class="docutils literal notranslate"><span class="pre">compute_scattering_amplitudes()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#module-PackLab.scattering.data">Data containers</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.data.ScatteringData"><code class="docutils literal notranslate"><span class="pre">ScatteringData</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#PackLab.scattering.data.ScatteringData.S1"><code class="docutils literal notranslate"><span class="pre">ScatteringData.S1</span></code></a></li>

@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Binary-mixture Percus–Yevick pair correlations &#8212; PackLab 0.14.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=02978338" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=47ef99a5" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=050412cf" />
+    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=ff7c2d1f" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=361a893e"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../_static/plotly.min.js?v=ab5aad05"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'gallery/analytical/02_binary_mixture_pair_correlations';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PackLab/documentation_page/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.14.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/martinpdes_ui.js?v=30bbec54"></script>
+    <link rel="icon" href="../../_static/packlab-favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Binary-mixture composition at fixed volume fraction" href="03_binary_composition.html" />
+    <link rel="prev" title="Monodisperse Percus–Yevick fluid at several densities" href="01_monodisperse_volume_fraction.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.14.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  
+    
+    <body data-default-mode="auto"
+          data-mpd-layout="docs"
+          >
+  
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+    
+    <div class="mpd-masthead d-print-none">
+      <div class="mpd-masthead-inner bd-page-width">
+        <span class="mpd-byline">
+          <span class="mpd-mark" aria-hidden="true"></span>
+          <span>Martin Poinsinet de Sivry-Houle</span>
+        </span>
+        
+          <a class="mpd-projects-link" href="https://github.com/MartinPdeS?tab=repositories">
+            Projects <span aria-hidden="true">↗</span>
+          </a>
+        
+      </div>
+    </div>
+  
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo-light.svg" class="logo__image only-light" alt="PackLab — Hard-sphere simulations"/>
+    <img src="../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PackLab — Hard-sphere simulations"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting_started.html">
+    Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guide.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../resources.html">
+    Resources
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MartinPdeS/PackLab" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PackLab/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://anaconda.org/MartinPdeS/PackLab" title="Anaconda" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">Anaconda</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+  
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting_started.html">
+    Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guide.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../resources.html">
+    Resources
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MartinPdeS/PackLab" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PackLab/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://anaconda.org/MartinPdeS/PackLab" title="Anaconda" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">Anaconda</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+
+  
+
+
+
+<nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
+  <p class="bd-links__title">
+    
+    <a href="../index.html">Examples</a>
+    
+  </p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Analytical models</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01_monodisperse_volume_fraction.html">Monodisperse Percus–Yevick fluid at several densities</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Binary-mixture Percus–Yevick pair correlations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_binary_composition.html">Binary-mixture composition at fixed volume fraction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="analytical_poly_disperse.html">Percus Yevick mixture solver workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scattering.html">Scattering Example: Percus Yevick Structure Factor and Phase Function</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../benchmarks/index.html">Benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../benchmarks/analytical_distance_scaling.html">Analytical evaluation scaling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../benchmarks/analytical_grid_scaling.html">Analytical wavenumber-grid cost</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../benchmarks/analytical_species_scaling.html">Percus–Yevick mixture-size scaling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../benchmarks/metropolis_particle_scaling.html">Metropolis cost as the box grows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../benchmarks/metropolis_sweep_scaling.html">Metropolis sampling cost per sweep</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../benchmarks/rsa_box_scaling.html">RSA generation scaling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../benchmarks/rsa_density_scaling.html">RSA cost at different target fractions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../monte_carlo/index.html">Monte-Carlo hard-sphere workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../monte_carlo/01_minimal_rsa.html">Minimal random sequential adsorption</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../monte_carlo/02_periodic_boundaries.html">Periodic-boundary RSA packing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../monte_carlo/03_radius_samplers.html">Comparing radius samplers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../monte_carlo/04_metropolis_equilibration.html">Equilibrating an RSA configuration with Metropolis moves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../monte_carlo/monte_carlo_poly_disperse.html">A full workflow example with PackLab</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../scattering/index.html">Scattering</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../scattering/01_single_particle_amplitudes.html">Single-particle scattering amplitudes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scattering/02_structure_factor_phase_function.html">Mixture phase function with a structure factor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scattering/03_wavelength_sweep.html">Single-sphere wavelength sweep</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scattering/04_refractive_index.html">Effect of optical contrast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scattering/05_independent_mixture.html">Independent scattering from a size mixture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scattering/06_preparation_history.html">Does preparation history change predicted scattering?</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../validation/index.html">Validation and comparison</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../validation/metropolis_vs_analytical.html">Metropolis hard-sphere samples versus Percus–Yevick</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/percus_yevick_grid_convergence.html">Convergence of the Percus–Yevick reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/percus_yevick_regime_convergence.html">Grid refinement across mixture regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/percus_yevick_vs_tsang_2001.html">PackLab Percus–Yevick versus the Tsang et al. reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/percus_yevick_vs_tsang_2001_monodisperse.html">PackLab monodisperse Percus–Yevick versus Tsang et al.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/periodic_modes.html">Check the reciprocal grid and particle mesh</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/rsa_density_ensemble.html">RSA ensembles across packing fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/rsa_ensemble_vs_analytical.html">RSA ensemble versus a Percus–Yevick reference</a></li>
+</ul>
+</details></li>
+</ul></div>
+  
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Examples</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Analytical models</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Binary-mixture Percus–Yevick pair correlations</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  
+  
+  
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-gallery-analytical-02-binary-mixture-pair-correlations-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="binary-mixture-percus-yevick-pair-correlations">
+<span id="sphx-glr-gallery-analytical-02-binary-mixture-pair-correlations-py"></span><h1>Binary-mixture Percus–Yevick pair correlations<a class="headerlink" href="#binary-mixture-percus-yevick-pair-correlations" title="Link to this heading">#</a></h1>
+<p>Evaluate the three distinct partial pair correlations of a binary hard-sphere
+mixture.  The hard-core cutoffs occur at the corresponding contact distances
+<span class="math notranslate nohighlight">\(2a_1\)</span>, <span class="math notranslate nohighlight">\(a_1+a_2\)</span>, and <span class="math notranslate nohighlight">\(2a_2\)</span>.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">plotly</span><span class="nn">.</span><span class="nn">graph_objects</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">go</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">PackLab</span><span class="w"> </span><span class="kn">import</span> <span class="n">analytical</span><span class="p">,</span> <span class="n">ureg</span><span class="w">
+</span></pre></div></div>
+<section id="define-and-solve-a-binary-equilibrium-reference">
+<h2>Define and solve a binary equilibrium reference<a class="headerlink" href="#define-and-solve-a-binary-equilibrium-reference" title="Link to this heading">#</a></h2>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">radii</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="mi">75</span><span class="p">,</span> <span class="mi">140</span><span class="p">]</span><span class="p">)</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="w">
+</span><a class="sphx-glr-backref-module-PackLab-analytical sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PackLab.analytical.solver.PercusYevickSolver" title="PackLab.analytical.PercusYevickSolver"><span class="n">solver</span></a> <span class="o">=</span> <span class="n">analytical</span><span class="o">.</span><span class="n">PercusYevickSolver</span><span class="o">.</span><span class="n">from_composition</span><span class="p">(</span><span class="w">
+</span>    <span class="n">radii</span><span class="o">=</span><span class="n">radii</span><span class="p">,</span><span class="w">
+</span>    <span class="n">volume_fraction</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span><span class="w">
+</span>    <span class="n">number_fractions</span><span class="o">=</span><span class="p">[</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">distances</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">300</span><span class="p">)</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">micrometer</span><span class="w">
+</span><a class="sphx-glr-backref-module-PackLab-analytical sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PackLab.analytical.solver.PercusYevickResult" title="PackLab.analytical.PercusYevickResult"><span class="n">result</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PackLab-analytical sphx-glr-backref-type-py-method reference internal" href="../../code.html#PackLab.analytical.solver.PercusYevickSolver.compute" title="PackLab.analytical.PercusYevickSolver.compute"><span class="n">solver</span><span class="o">.</span><span class="n">compute</span></a><span class="p">(</span><span class="n">distances</span><span class="o">=</span><span class="n">distances</span><span class="p">)</span><span class="w">
+</span><span class="n">pair_correlations</span> <span class="o">=</span> <a class="sphx-glr-backref-module-PackLab-analytical sphx-glr-backref-type-py-property reference internal" href="../../code.html#PackLab.analytical.solver.PercusYevickResult.pair_correlations" title="PackLab.analytical.PercusYevickResult.pair_correlations"><span class="n">result</span><span class="o">.</span><span class="n">pair_correlations</span></a><span class="w">
+</span></pre></div></div>
+</section>
+<section id="compare-like-and-unlike-species-correlations">
+<h2>Compare like- and unlike-species correlations<a class="headerlink" href="#compare-like-and-unlike-species-correlations" title="Link to this heading">#</a></h2>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">figure</span> <span class="o">=</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="p">(</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="sa">r</span><span class="s2">&quot;</span><span class="s2">$g_</span><span class="si">{11}</span><span class="s2">$</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="sa">r</span><span class="s2">&quot;</span><span class="s2">$g_</span><span class="si">{12}</span><span class="s2">$</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="sa">r</span><span class="s2">&quot;</span><span class="s2">$g_</span><span class="si">{22}</span><span class="s2">$</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">figure</span><span class="o">.</span><span class="n">add_scatter</span><span class="p">(</span><span class="w">
+</span>        <span class="n">x</span><span class="o">=</span><span class="n">distances</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">micrometer</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">pair_correlations</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">lines</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">label</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">figure</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span><span class="n">xaxis_title</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">separation $r$ ($</span><span class="se">\\</span><span class="s2">mu$m)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">figure</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span><span class="n">yaxis_title</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">partial pair correlation $g_</span><span class="si">{ij}</span><span class="s2">(r)$</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">figure</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Binary Percus--Yevick hard-sphere mixture</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">figure</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div style="height:525px; width:100%;">                            <div id="d54cf45e-a6b9-462a-afa7-a08f99f8ec53" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("d54cf45e-a6b9-462a-afa7-a08f99f8ec53")) {                    Plotly.newPlot(                        "d54cf45e-a6b9-462a-afa7-a08f99f8ec53",                        [{"mode":"lines","name":"$g_{11}$","x":{"dtype":"f8","bdata":"AAAAAAAAAACEMs8qaox0P4QyzypqjIQ\u002fxss2QJ\u002fSjj+EMs8qaoyUPyX\u002fgrWEr5k\u002fxss2QJ\u002fSnj80THXl3PqhP4QyzypqjKQ\u002f1BgpcPcdpz8l\u002f4K1hK+pP3bl3PoRQaw\u002fxss2QJ\u002fSrj8LWchCFrKwPzRMdeXc+rE\u002fXD8iiKNDsz+EMs8qaoy0P6wlfM0w1bU\u002f1BgpcPcdtz\u002f9C9YSvma4PyX\u002fgrWEr7k\u002fTfIvWEv4uj925dz6EUG8P57YiZ3Yib0\u002fxss2QJ\u002fSvj9333Hxsg3APwtZyEIWssA\u002fn9IelHlWwT80THXl3PrBP8jFyzZAn8I\u002fXD8iiKNDwz\u002fwuHjZBujDP4QyzypqjMQ\u002fGKwlfM0wxT+sJXzNMNXFP0Cf0h6UecY\u002f1BgpcPcdxz9pkn\u002fBWsLHP\u002f0L1hK+Zsg\u002fkYUsZCELyT8l\u002f4K1hK\u002fJP7l42QboU8o\u002fTfIvWEv4yj\u002fha4aprpzLP3bl3PoRQcw\u002fCl8zTHXlzD+e2Imd2InNPzJS4O47Ls4\u002fxss2QJ\u002fSzj9aRY2RAnfPP3ffcfGyDdA\u002fQRwdmuRf0D8LWchCFrLQP9WVc+tHBNE\u002fn9IelHlW0T9pD8o8q6jRPzRMdeXc+tE\u002f\u002foggjg5N0j\u002fIxcs2QJ\u002fSP5ICd99x8dI\u002fXD8iiKND0z8mfM0w1ZXTP\u002fC4eNkG6NM\u002fuvUjgjg61D+EMs8qaozUP05vetOb3tQ\u002fGKwlfM0w1T\u002fi6NAk\u002f4LVP6wlfM0w1dU\u002fdmIndmIn1j9An9IelHnWPwrcfcfFy9Y\u002f1BgpcPcd1z+fVdQYKXDXP2mSf8Fawtc\u002fM88qaowU2D\u002f9C9YSvmbYP8dIgbvvuNg\u002fkYUsZCEL2T9bwtcMU13ZPyX\u002fgrWEr9k\u002f7zsuXrYB2j+5eNkG6FPaP4O1hK8Zpto\u002fTfIvWEv42j8XL9sAfUrbP+FrhqmunNs\u002fq6gxUuDu2z925dz6EUHcP0AiiKNDk9w\u002fCl8zTHXl3D\u002fUm970pjfdP57YiZ3Yid0\u002faBU1Rgrc3T8yUuDuOy7eP\u002fyOi5dtgN4\u002fxss2QJ\u002fS3j+QCOLo0CTfP1pFjZECd98\u002fJII4OjTJ3z9333Hxsg3gP9x9x8XLNuA\u002fQRwdmuRf4D+munJu\u002fYjgPwtZyEIWsuA\u002fcPcdFy\u002fb4D\u002fVlXPrRwThPzo0yb9gLeE\u002fn9IelHlW4T8EcXRokn\u002fhP2kPyjyrqOE\u002fzq0fEcTR4T80THXl3PrhP5nqyrn1I+I\u002f\u002foggjg5N4j9jJ3ZiJ3biP8jFyzZAn+I\u002fLWQhC1nI4j+SAnffcfHiP\u002fegzLOKGuM\u002fXD8iiKND4z\u002fB3XdcvGzjPyZ8zTDVleM\u002fixojBe6+4z\u002fwuHjZBujjP1VXzq0fEeQ\u002fuvUjgjg65D8flHlWUWPkP4QyzypqjOQ\u002f6dAk\u002f4K15D9Ob3rTm97kP7MN0Ke0B+U\u002fGKwlfM0w5T99SntQ5lnlP+Lo0CT\u002fguU\u002fR4cm+Res5T+sJXzNMNXlPxHE0aFJ\u002fuU\u002fdmIndmIn5j\u002fbAH1Ke1DmP0Cf0h6UeeY\u002fpT0o86yi5j8K3H3HxcvmP29605ve9OY\u002f1BgpcPcd5z86t35EEEfnP59V1BgpcOc\u002fBPQp7UGZ5z9pkn\u002fBWsLnP84w1ZVz6+c\u002fM88qaowU6D+YbYA+pT3oP\u002f0L1hK+Zug\u002fYqor59aP6D\u002fHSIG777joPyzn1o8I4ug\u002fkYUsZCEL6T\u002f2I4I4OjTpP1vC1wxTXek\u002fwGAt4WuG6T8l\u002f4K1hK\u002fpP4qd2Imd2Ok\u002f7zsuXrYB6j9U2oMyzyrqP7l42QboU+o\u002fHhcv2wB96j+DtYSvGabqP+hT2oMyz+o\u002fTfIvWEv46j+ykIUsZCHrPxcv2wB9Sus\u002ffM0w1ZVz6z\u002fha4aprpzrP0YK3H3Hxes\u002fq6gxUuDu6z8QR4cm+RfsP3bl3PoRQew\u002f24Myzypq7D9AIoijQ5PsP6XA3XdcvOw\u002fCl8zTHXl7D9v\u002fYggjg7tP9Sb3vSmN+0\u002fOTo0yb9g7T+e2Imd2IntPwN333Hxsu0\u002faBU1Rgrc7T\u002fNs4oaIwXuPzJS4O47Lu4\u002fl\u002fA1w1RX7j\u002f8jouXbYDuP2Et4WuGqe4\u002fxss2QJ\u002fS7j8raowUuPvuP5AI4ujQJO8\u002f9aY3velN7z9aRY2RAnfvP7\u002fj4mUboO8\u002fJII4OjTJ7z+JII4OTfLvP3ffcfGyDfA\u002fqq6cWz8i8D\u002fcfcfFyzbwPw9N8i9YS\u002fA\u002fQRwdmuRf8D9060cEcXTwP6a6cm79iPA\u002f2Ymd2Imd8D8LWchCFrLwPz4o86yixvA\u002fcPcdFy\u002fb8D+jxkiBu+\u002fwP9WVc+tHBPE\u002fCGWeVdQY8T86NMm\u002fYC3xP20D9CntQfE\u002fn9IelHlW8T\u002fSoUn+BWvxPwRxdGiSf\u002fE\u002fN0Cf0h6U8T9pD8o8q6jxP5ze9KY3vfE\u002fzq0fEcTR8T8BfUp7UObxPzRMdeXc+vE\u002fZhugT2kP8j+Z6sq59SPyP8u59SOCOPI\u002f\u002foggjg5N8j8wWEv4mmHyP2MndmIndvI\u002flfagzLOK8j\u002fIxcs2QJ\u002fyP\u002fqU9qDMs\u002fI\u002fLWQhC1nI8j9fM0x15dzyP5ICd99x8fI\u002fxNGhSf4F8z\u002f3oMyzihrzPylw9x0XL\u002fM\u002fXD8iiKND8z+ODk3yL1jzP8Hdd1y8bPM\u002f86yixkiB8z8mfM0w1ZXzP1hL+JphqvM\u002fixojBe6+8z+96U1vetPzP\u002fC4eNkG6PM\u002fIoijQ5P88z9VV86tHxH0P4cm+ResJfQ\u002fuvUjgjg69D\u002fsxE7sxE70Px+UeVZRY\u002fQ\u002fUWOkwN139D+EMs8qaoz0P7cB+pT2oPQ\u002f6dAk\u002f4K19D8coE9pD8r0P05vetOb3vQ\u002fgT6lPSjz9D+zDdCntAf1P+bc+hFBHPU\u002fGKwlfM0w9T9Le1DmWUX1P31Ke1DmWfU\u002fsBmmunJu9T\u002fi6NAk\u002f4L1PxW4+46Ll\u002fU\u002fR4cm+Res9T96VlFjpMD1P6wlfM0w1fU\u002f3\u002fSmN73p9T8RxNGhSf71P0ST\u002fAvWEvY\u002fdmIndmIn9j+pMVLg7jv2P9sAfUp7UPY\u002fDtCntAdl9j9An9IelHn2P3Nu\u002fYggjvY\u002fpT0o86yi9j\u002fYDFNdObf2PwrcfcfFy\u002fY\u002fPauoMVLg9j9vetOb3vT2P6JJ\u002fgVrCfc\u002f1BgpcPcd9z8H6FPagzL3Pzq3fkQQR\u002fc\u002fbIaprpxb9z+fVdQYKXD3P9Ek\u002f4K1hPc\u002fBPQp7UGZ9z82w1RXzq33P2mSf8Fawvc\u002fm2GqK+fW9z\u002fOMNWVc+v3PwAAAAAAAPg\u002f"},"y":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcBup8IrZ8T+0NxeNZ+b7P1XN+PluT\u002fs\u002flkZaiEQq+T+QlbYkGw35PxTi3dkLlvg\u002fNPTODO5H9z\u002fDjvAcJuj2PxRYX+okdvY\u002fk6HhWll79T8jVCZzFxb1P8WcGNfmsfQ\u002fcKqxEsbr8z9BBReT2Y\u002fzP9K1IfnJPPM\u002fTEq7Gbqe8j8sRSS9PVHyP0TPcvlNEPI\u002fpqNVF2OT8T+R+2xSIFbxPxqgtSU+J\u002fE\u002fkvdjbenG8D9W7SgFPprwP+jYLWDRfPA\u002fa9No07Q18D+UQDYLUhnwP1PkK4CCDPA\u002fi0Ibqee37z+0uQ1Xcp7vP64QhEEjpO8\u002fM5g\u002fxXFr7z9mu89CAWjvP\u002f3xQ0KbeO8\u002f6rmgaERI7z\u002f6sfIyDULvP9cwVbXcUO8\u002fuO9gWmUm7z\u002fCbsd3GiDvP\u002f8KGvN5L+8\u002fyzFrmRIM7z+NQgPz9AfvPxrbJW\u002foGe8\u002fHAuNy6P+7j9EEZP3j\u002f7uPyqUufC\u002fFO8\u002fmk9saX8C7z9Kkeb47wfvP4RM4tmpI+8\u002fMdVUUhQb7z+zbYFFJifvPzldAx5gSe8\u002fam\u002fdEt9K7z9hQ5\u002fVV17vP9dRGU62h+8\u002f43X4cXiT7z\u002fq7Nnxya7vP32xSHlH3+8\u002f0nvh1RHv7z\u002fCMH6tZgLwPzecdoo4FPA\u002fHALVGHYW8D801F+qWBvwPzGW0E6FJ\u002fA\u002fnNCzvrsl8D\u002f3xBdTRSbwPwMbBDlYLvA\u002fGuFFwecp8D8VdmKQfifwP6dT\u002f3LJLPA\u002ff41dBtom8D+EkqCLpyLwP1vqhFM\u002fJvA\u002faLZcOL4f8D\u002fbL8c8rhrwPxNM0pZqHfA\u002fKmmQZwoX8D9n7xMpzBHwP9N+5ClJFPA\u002fx+FgrYMO8D9dSriSjAnwP74koMMtDPA\u002fcIrfDkcH8D\u002fjzQho1gLwP5DmV7\u002fKBfA\u002fV8BNKtUB8D\u002fVA9gm8fvvP\u002fPTTPM+AfA\u002fZihAuj\u002f87z\u002fCjO1ydfXvP9t\u002f8z1g\u002fO8\u002f3H3QEXP37z\u002fRETeSVPHvPyjjBwln+O8\u002fE6HwSo307z+gw+dV9u7vPyqTlfsV9u8\u002flQrYYCvz7z9EZoFdC+7vPyLQfpct9e8\u002fZBzbfBvz7z+7nLSnau7vP6L24o2K9e8\u002fQz62Rj707z9wbRra9O\u002fvPyFr+gsL9+8\u002fTF0qRW727z92IZezffLvP+GI30B6+e8\u002fukDYeW357z8jn5ezu\u002fXvPw6k8AiC\u002fO8\u002fkkX3Ctn87z9g0IyyPfnvP8T4hMOi\u002f+8\u002fqe\u002fAthIA8D9wx0vgcPzvP8ofDPIlAfA\u002ff2wT6WcB8D\u002fDwN2+5\u002f7vP6ldbUYUAvA\u002fBEat\u002f00C8D8Ou9nVPQDwP73SF4SSAvA\u002fcH3YnMMC8D9\u002fl5z6mwDwPyRbGjasAvA\u002fXeGmYdkC8D\u002fHhHbGogDwPzIFV8B4AvA\u002f0xDY\u002f6gC8D9E83g4bQDwP5aYGrsTAvA\u002fCKOmP04C8D\u002fe2fWGFgDwP8j010+XAfA\u002fK5idCOIB8D9mK1mla\u002f\u002fvP1\u002fWyZQYAfA\u002f1SeUY3cB8D\u002f\u002fB6yWt\u002f7vP+LSQ9ClAPA\u002f9zbkWBoB8D9R6g1HJP7vPwdxHH1GAPA\u002fz6jyf9AA8D\u002fQyoRGuf3vPyddmqf5\u002f+8\u002f8\u002f696ZoA8D+GwmKldv3vP7NK6haQ\u002f+8\u002fK+zJTXgA8D9jf8jhWP3vPyt16A5M\u002f+8\u002f7RT7aWYA8D+SmR4UW\u002f3vPxSJ8Fgo\u002f+8\u002f1W8CoGIA8D\u002fmkjzMd\u002f3vPwCqcFEf\u002f+8\u002fNStmH2oA8D8xd2k3qf3vP6SDbu0q\u002f+8\u002fbppo3nkA8D+IgksJ6f3vPzTdoaRE\u002f+8\u002f4\u002fhClI4A8D8\u002f3RqCMP7vP2ow+Y9l\u002f+8\u002f7jxz16QA8D+tMHHNeP7vP1OZx+2G\u002f+8\u002fq2A9c7kA8D9mhHHRu\u002f7vP8\u002fTzwyj\u002f+8\u002fcyqs48kA8D9zl0gf9f7vP8SPuCC2\u002f+8\u002f7+4aqtQA8D\u002fViwhpIv\u002fvPzgsSIS+\u002f+8\u002fUaOmVtkA8D9pVuNqQ\u002f\u002fvP7g\u002fH3+8\u002f+8\u002f6\u002fFYXNgA8D+4WZp7Wf\u002fvPx4Gm8Ox\u002f+8\u002fL2NpydIA8D8uNSj0Zv\u002fvP9Pj8dGg\u002f+8\u002fCHGJ+MkA8D9ntTCVbv\u002fvP+5ui2OM\u002f+8\u002fAqzlSr8A8D\u002fIFsQFc\u002f\u002fvP0+NSfZ2\u002f+8\u002f8QzH9LMA8D\u002fa4mt7dv\u002fvP40o4INi\u002f+8\u002fwur94KgA8D\u002fqgB2Qev\u002fvP8x6OmZQ\u002f+8\u002fvFvXqZ4A8D+h2zxAgP\u002fvP\u002fi39F9B\u002f+8\u002foPy0oZUA8D8ra34CiP\u002fvPym4Brk1\u002f+8\u002fkSDu4o0A8D\u002f0pijpkf\u002fvP\u002fG1RGAt\u002f+8\u002fj8A8YIcA8D8ba4LBnf\u002fvPzNX5wgo\u002f+8\u002fFF1x8oEA8D+Opessq\u002f\u002fvP0C5VUEl\u002f+8\u002f9+TEYn0A8D9nR3uzuf\u002fvP03K94Mk\u002f+8\u002ffk+DcnkA8D9cqQ\u002fSyP\u002fvP9QqREQl\u002f+8\u002f32Q14XUA8D+Q1hAG2P\u002fvP72mGfom\u002f+8\u002f2rsrcnIA8D9K9kTY5v\u002fvP7fuTSwp\u002f+8\u002fjc6d8W4A8D\u002fFr5Hm9P\u002fvP4Caw3kr\u002f+8\u002fRQbJOGsA8D9TjJL1AADwP5mdT58t\u002f+8\u002fotEzMGcA8D8SQ7\u002ffBgDwPx\u002fdO3kv\u002f+8\u002fTOWwz2IA8D\u002fA6H8tDADwP6ONegAx\u002f+8\u002fGG5cHF4A8D+EZ+bmEADwP74dlEQy\u002f+8\u002fHyIzJVkA8D\u002fIo7AcFQDwPxtv02Mz\u002f+8\u002fjKsM\u002f1MA8D\u002fyDzrkGADwP2pJQIM0\u002f+8\u002fCVm5wE4A8D\u002fVmMdTHADwP8o7sMc1\u002f+8\u002fELPUf0kA8D8j2Kp\u002fHwDwPxZRu1A3\u002f+8\u002fPpKcTkQA8D8K1HR4IgDwP0pL1zU5\u002f+8\u002f7SzYOj8A8D8AdC9KJQDwP7FfY4U7\u002f+8\u002flI6kTToA8D8aimb8JwDwP112I0U+\u002f+8\u002fceHfizUA8D872raSKgDwP1hYl3NB\u002f+8\u002f+evr9jAA8D\u002fqhJ8NLQDwPwpWsQlF\u002f+8\u002f"},"type":"scatter"},{"mode":"lines","name":"$g_{12}$","x":{"dtype":"f8","bdata":"AAAAAAAAAACEMs8qaox0P4QyzypqjIQ\u002fxss2QJ\u002fSjj+EMs8qaoyUPyX\u002fgrWEr5k\u002fxss2QJ\u002fSnj80THXl3PqhP4QyzypqjKQ\u002f1BgpcPcdpz8l\u002f4K1hK+pP3bl3PoRQaw\u002fxss2QJ\u002fSrj8LWchCFrKwPzRMdeXc+rE\u002fXD8iiKNDsz+EMs8qaoy0P6wlfM0w1bU\u002f1BgpcPcdtz\u002f9C9YSvma4PyX\u002fgrWEr7k\u002fTfIvWEv4uj925dz6EUG8P57YiZ3Yib0\u002fxss2QJ\u002fSvj9333Hxsg3APwtZyEIWssA\u002fn9IelHlWwT80THXl3PrBP8jFyzZAn8I\u002fXD8iiKNDwz\u002fwuHjZBujDP4QyzypqjMQ\u002fGKwlfM0wxT+sJXzNMNXFP0Cf0h6UecY\u002f1BgpcPcdxz9pkn\u002fBWsLHP\u002f0L1hK+Zsg\u002fkYUsZCELyT8l\u002f4K1hK\u002fJP7l42QboU8o\u002fTfIvWEv4yj\u002fha4aprpzLP3bl3PoRQcw\u002fCl8zTHXlzD+e2Imd2InNPzJS4O47Ls4\u002fxss2QJ\u002fSzj9aRY2RAnfPP3ffcfGyDdA\u002fQRwdmuRf0D8LWchCFrLQP9WVc+tHBNE\u002fn9IelHlW0T9pD8o8q6jRPzRMdeXc+tE\u002f\u002foggjg5N0j\u002fIxcs2QJ\u002fSP5ICd99x8dI\u002fXD8iiKND0z8mfM0w1ZXTP\u002fC4eNkG6NM\u002fuvUjgjg61D+EMs8qaozUP05vetOb3tQ\u002fGKwlfM0w1T\u002fi6NAk\u002f4LVP6wlfM0w1dU\u002fdmIndmIn1j9An9IelHnWPwrcfcfFy9Y\u002f1BgpcPcd1z+fVdQYKXDXP2mSf8Fawtc\u002fM88qaowU2D\u002f9C9YSvmbYP8dIgbvvuNg\u002fkYUsZCEL2T9bwtcMU13ZPyX\u002fgrWEr9k\u002f7zsuXrYB2j+5eNkG6FPaP4O1hK8Zpto\u002fTfIvWEv42j8XL9sAfUrbP+FrhqmunNs\u002fq6gxUuDu2z925dz6EUHcP0AiiKNDk9w\u002fCl8zTHXl3D\u002fUm970pjfdP57YiZ3Yid0\u002faBU1Rgrc3T8yUuDuOy7eP\u002fyOi5dtgN4\u002fxss2QJ\u002fS3j+QCOLo0CTfP1pFjZECd98\u002fJII4OjTJ3z9333Hxsg3gP9x9x8XLNuA\u002fQRwdmuRf4D+munJu\u002fYjgPwtZyEIWsuA\u002fcPcdFy\u002fb4D\u002fVlXPrRwThPzo0yb9gLeE\u002fn9IelHlW4T8EcXRokn\u002fhP2kPyjyrqOE\u002fzq0fEcTR4T80THXl3PrhP5nqyrn1I+I\u002f\u002foggjg5N4j9jJ3ZiJ3biP8jFyzZAn+I\u002fLWQhC1nI4j+SAnffcfHiP\u002fegzLOKGuM\u002fXD8iiKND4z\u002fB3XdcvGzjPyZ8zTDVleM\u002fixojBe6+4z\u002fwuHjZBujjP1VXzq0fEeQ\u002fuvUjgjg65D8flHlWUWPkP4QyzypqjOQ\u002f6dAk\u002f4K15D9Ob3rTm97kP7MN0Ke0B+U\u002fGKwlfM0w5T99SntQ5lnlP+Lo0CT\u002fguU\u002fR4cm+Res5T+sJXzNMNXlPxHE0aFJ\u002fuU\u002fdmIndmIn5j\u002fbAH1Ke1DmP0Cf0h6UeeY\u002fpT0o86yi5j8K3H3HxcvmP29605ve9OY\u002f1BgpcPcd5z86t35EEEfnP59V1BgpcOc\u002fBPQp7UGZ5z9pkn\u002fBWsLnP84w1ZVz6+c\u002fM88qaowU6D+YbYA+pT3oP\u002f0L1hK+Zug\u002fYqor59aP6D\u002fHSIG777joPyzn1o8I4ug\u002fkYUsZCEL6T\u002f2I4I4OjTpP1vC1wxTXek\u002fwGAt4WuG6T8l\u002f4K1hK\u002fpP4qd2Imd2Ok\u002f7zsuXrYB6j9U2oMyzyrqP7l42QboU+o\u002fHhcv2wB96j+DtYSvGabqP+hT2oMyz+o\u002fTfIvWEv46j+ykIUsZCHrPxcv2wB9Sus\u002ffM0w1ZVz6z\u002fha4aprpzrP0YK3H3Hxes\u002fq6gxUuDu6z8QR4cm+RfsP3bl3PoRQew\u002f24Myzypq7D9AIoijQ5PsP6XA3XdcvOw\u002fCl8zTHXl7D9v\u002fYggjg7tP9Sb3vSmN+0\u002fOTo0yb9g7T+e2Imd2IntPwN333Hxsu0\u002faBU1Rgrc7T\u002fNs4oaIwXuPzJS4O47Lu4\u002fl\u002fA1w1RX7j\u002f8jouXbYDuP2Et4WuGqe4\u002fxss2QJ\u002fS7j8raowUuPvuP5AI4ujQJO8\u002f9aY3velN7z9aRY2RAnfvP7\u002fj4mUboO8\u002fJII4OjTJ7z+JII4OTfLvP3ffcfGyDfA\u002fqq6cWz8i8D\u002fcfcfFyzbwPw9N8i9YS\u002fA\u002fQRwdmuRf8D9060cEcXTwP6a6cm79iPA\u002f2Ymd2Imd8D8LWchCFrLwPz4o86yixvA\u002fcPcdFy\u002fb8D+jxkiBu+\u002fwP9WVc+tHBPE\u002fCGWeVdQY8T86NMm\u002fYC3xP20D9CntQfE\u002fn9IelHlW8T\u002fSoUn+BWvxPwRxdGiSf\u002fE\u002fN0Cf0h6U8T9pD8o8q6jxP5ze9KY3vfE\u002fzq0fEcTR8T8BfUp7UObxPzRMdeXc+vE\u002fZhugT2kP8j+Z6sq59SPyP8u59SOCOPI\u002f\u002foggjg5N8j8wWEv4mmHyP2MndmIndvI\u002flfagzLOK8j\u002fIxcs2QJ\u002fyP\u002fqU9qDMs\u002fI\u002fLWQhC1nI8j9fM0x15dzyP5ICd99x8fI\u002fxNGhSf4F8z\u002f3oMyzihrzPylw9x0XL\u002fM\u002fXD8iiKND8z+ODk3yL1jzP8Hdd1y8bPM\u002f86yixkiB8z8mfM0w1ZXzP1hL+JphqvM\u002fixojBe6+8z+96U1vetPzP\u002fC4eNkG6PM\u002fIoijQ5P88z9VV86tHxH0P4cm+ResJfQ\u002fuvUjgjg69D\u002fsxE7sxE70Px+UeVZRY\u002fQ\u002fUWOkwN139D+EMs8qaoz0P7cB+pT2oPQ\u002f6dAk\u002f4K19D8coE9pD8r0P05vetOb3vQ\u002fgT6lPSjz9D+zDdCntAf1P+bc+hFBHPU\u002fGKwlfM0w9T9Le1DmWUX1P31Ke1DmWfU\u002fsBmmunJu9T\u002fi6NAk\u002f4L1PxW4+46Ll\u002fU\u002fR4cm+Res9T96VlFjpMD1P6wlfM0w1fU\u002f3\u002fSmN73p9T8RxNGhSf71P0ST\u002fAvWEvY\u002fdmIndmIn9j+pMVLg7jv2P9sAfUp7UPY\u002fDtCntAdl9j9An9IelHn2P3Nu\u002fYggjvY\u002fpT0o86yi9j\u002fYDFNdObf2PwrcfcfFy\u002fY\u002fPauoMVLg9j9vetOb3vT2P6JJ\u002fgVrCfc\u002f1BgpcPcd9z8H6FPagzL3Pzq3fkQQR\u002fc\u002fbIaprpxb9z+fVdQYKXD3P9Ek\u002f4K1hPc\u002fBPQp7UGZ9z82w1RXzq33P2mSf8Fawvc\u002fm2GqK+fW9z\u002fOMNWVc+v3PwAAAAAAAPg\u002f"},"y":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABYx7XrcN30P2QlYrn5b\u002f0\u002fK5txvNIq\u002fT+09UG9K8n6P2\u002fYht5pWvo\u002fuqmD\u002fnTk+T+ousG0n3L4P33FaPBG1Pc\u002fY31isbBX9z\u002fqdnK2EkP2PzzaBhsQq\u002fU\u002f5lNvB1469T\u002fR6HxVp2H0P0+DeCVv3PM\u002fcMGuGi5+8z8cR0W3utPyP3JVqvshZfI\u002f43lnOKAb8j+ax7yK2JfxP\u002feMZwq6QPE\u002fcA5u3GUM8T+cvoZ8KKrwP2n2ofwVavA\u002fRr8SUHFK8D9dgOj91QXwP\u002fhBMIuPt+8\u002fpASRpLuf7z8JaKxpa0vvP16v5zfDIO8\u002f5t6OOwgu7z\u002f243w8vQjvP7Mdd5NZ+u4\u002fvrc3BWIS7z\u002ftoWuyjfPuP4BasRp64u4\u002ffp\u002fNZT\u002f27j8xJzQUw9vuP1ioPi1Wy+4\u002fu+yOBzDe7j9LWZ7a9cnuPxOEXer0vO4\u002f0T0R2LPR7j+IUOKhZcXuP5oCoF8Tvu4\u002f8RNwN\u002f\u002fW7j8YnVpA8tPuPzVwrbEQ1O4\u002fvP5hwOzy7j9R9GsVGvruP\u002f8w9knwAu8\u002fUwGiLgMp7z+yhiiNBzvvPypc5vZpTe8\u002fVCTD6Yd77z+9IFiNqpjvP4lxL1ECte8\u002f3ArMxP3q7z9WCQr9bwXwP9MhVLfID\u002fA\u002fOriQIwUi8D\u002fNUja4ByrwPye5vdfpLPA\u002flHOyaM038D9NoqZoMzrwP8mpZw7dN\u002fA\u002fa8taAI898D8TXMZ9RjzwP2OWy12ZNvA\u002fyP\u002fuNec48D9CBKpBhzXwP7fru80KLvA\u002fQ\u002fWjZWcu8D+IGkLcLyrwPz96EbMSIvA\u002fcolGdZgh8D\u002f\u002fMY6xdB3wP7tRD4mQFfA\u002f2cybDAYV8D+FUfi2kRHwP+aFogdxCvA\u002fay8zOE8K8D8Wvc143AfwP5lsMUPBAfA\u002fXWv6cjoC8D8\u002fvJft2ADwP7puciGI9+8\u002f7kwq55b57z8hjIc\u002foPjvPztt0a4Z8O8\u002f724Kn9by7z8usbBgKfPvPyvWNMvX6+8\u002fhkLopvDu7z\u002fF8oEfOPDvP2q5vlHc6e8\u002fiSvQJCjt7z+l3WKLNO\u002fvP1ybATKt6e8\u002f6c4WrBrt7z9zgos60O\u002fvP3qg2ykK6+8\u002fVMxT\u002fpDu7z\u002f4Wust2vHvP0wfJNHD7e8\u002fEdRzRFnx7z9+Q4lAHPXvP1z6YTac8e8\u002fQ\u002f48zyr17z\u002fZ5JUFQvnvP4rpEMYw9u8\u002fbpeZ85L57z9O4SuJyP3vPxo3HNbs+u8\u002fn9pjz+r97z+v\u002fRAe\u002fQDwPyMQgkoT\u002f+8\u002f1C9+J70A8D8H5suWmQLwP+wYP0MPAfA\u002fMmB+0O4B8D9ZaypdmAPwP2R8lIv0AfA\u002fT8FbK4QC8D+TD8RB\u002fgPwP98aYX1HAvA\u002fdTnFp5IC8D+Qfr\u002fz5gPwP61Fq4MoAvA\u002fVzbuAz4C8D\u002f5RUCgeAPwP80qqQ+\u002fAfA\u002fxqbF460B8D\u002fC0S+I2gLwP06cACwxAfA\u002fjkWWXwYB8D99A+uHLgLwP1\u002fw9fidAPA\u002fZUF2b2MA8D+7MqhsjQHwP+SJvOQaAPA\u002fHlME\u002fq3\u002f7z9v60DcBQHwPxLBNL1m\u002f+8\u002fp3jCxdL+7z8P7e+DnQDwP5rwwmTV\u002fu8\u002fv5O6mzf+7z86EgsIVADwP\u002fSsP4d+\u002fu8\u002fvVjROdf97z8cZ8smJgDwP1Fk0rNa\u002fu8\u002ftBZ4aan97z8VhACjDwDwP9kuq0Bh\u002fu8\u002fSCo1RqX97z9TP2cVDADwPy3VVmiJ\u002fu8\u002frYd17sH97z+wK6kaFwDwP1rB\u002fmXK\u002fu8\u002fKtlgc\u002fb97z+gXho+LADwP16RHEAb\u002f+8\u002fQ2ycpjn+7z8zOHDoRgDwP8+Y279y\u002f+8\u002fCORPNIL+7z9rIdyBYgDwP91O9OTH\u002f+8\u002fFyBhSsf+7z8miQXgegDwPyJ3CnkJAPA\u002fXBUDyQH\u002f7z\u002fc2sHljADwPw3UeU8nAPA\u002flUZnSy3\u002f7z86TpvolgDwP2hcF048APA\u002fGDrPZEj\u002f7z8S4kSvmADwP3pBTaxIAPA\u002fsoAUN1T\u002f7z9y3dUpkwDwP8Mwy6lNAPA\u002f53JRrlP\u002f7z8N8OAHiADwP7SsECBNAPA\u002faN6soEr\u002f7z9jPm5JeQDwP+4\u002fxxZJAPA\u002fx0XKAT3\u002f7z9Pf9nfaADwP\u002f6pI21DAPA\u002fbriwSC7\u002f7z8VCzFrWADwP7+yJaI9APA\u002fC\u002fxkFiH\u002f7z9df4sYSQDwP7vZl704APA\u002flowAHBf\u002f7z9VFFieOwDwP7aoklQ1APA\u002fuvWeMRH\u002f7z9JYXpNMADwP0Na0J4zAPA\u002fzS2vhg\u002f\u002f7z9W4hQrJwDwP+pQBJEzAPA\u002fjOj91RH\u002f7z8oQqAJIADwP\u002fIpivQ0APA\u002f+TyikRf\u002f7z962gidGgDwP8+PmXk3APA\u002fxlqeAyD\u002f7z\u002fQrT+JFgDwP6VMPMQ6APA\u002fMajvZCr\u002f7z8Y7pBsEwDwP+JkpXU+APA\u002fV0Ge7jX\u002f7z8y\u002f5HnEADwPwLOqTNCAPA\u002fIKb750H\u002f7z9BzAKkDgDwPw\u002fFaq9FAPA\u002fQ8GAs03\u002f7z8Oa\u002fpaDADwP\u002fISJqtIAPA\u002f\u002fTpy2Vj\u002f7z9rS53ZCQDwP5rzKv5KAPA\u002f0BkHDmP\u002f7z8M0T0DBwDwP8\u002fH+JVMAPA\u002fT8+WMWz\u002f7z\u002fkDXXQAwDwP\u002fNnY3RNAPA\u002funwZS3T\u002f7z+FDppLAADwPxuDWqtNAPA\u002fo5+Ofnv\u002f7z+l7QgX+f\u002fvP0C\u002fWVdNAPA\u002foRV1AYL\u002f7z85Lm5b8f\u002fvP5uCnZlMAPA\u002fXGt8D4j\u002f7z9iaPCh6f\u002fvPxhlDpNLAPA\u002fbNYi4Y3\u002f7z9yjyoi4v\u002fvP4NxgmBKAPA\u002fYmk9pZP\u002f7z\u002fsqF8I2\u002f\u002fvP1i6kBhJAPA\u002f"},"type":"scatter"},{"mode":"lines","name":"$g_{22}$","x":{"dtype":"f8","bdata":"AAAAAAAAAACEMs8qaox0P4QyzypqjIQ\u002fxss2QJ\u002fSjj+EMs8qaoyUPyX\u002fgrWEr5k\u002fxss2QJ\u002fSnj80THXl3PqhP4QyzypqjKQ\u002f1BgpcPcdpz8l\u002f4K1hK+pP3bl3PoRQaw\u002fxss2QJ\u002fSrj8LWchCFrKwPzRMdeXc+rE\u002fXD8iiKNDsz+EMs8qaoy0P6wlfM0w1bU\u002f1BgpcPcdtz\u002f9C9YSvma4PyX\u002fgrWEr7k\u002fTfIvWEv4uj925dz6EUG8P57YiZ3Yib0\u002fxss2QJ\u002fSvj9333Hxsg3APwtZyEIWssA\u002fn9IelHlWwT80THXl3PrBP8jFyzZAn8I\u002fXD8iiKNDwz\u002fwuHjZBujDP4QyzypqjMQ\u002fGKwlfM0wxT+sJXzNMNXFP0Cf0h6UecY\u002f1BgpcPcdxz9pkn\u002fBWsLHP\u002f0L1hK+Zsg\u002fkYUsZCELyT8l\u002f4K1hK\u002fJP7l42QboU8o\u002fTfIvWEv4yj\u002fha4aprpzLP3bl3PoRQcw\u002fCl8zTHXlzD+e2Imd2InNPzJS4O47Ls4\u002fxss2QJ\u002fSzj9aRY2RAnfPP3ffcfGyDdA\u002fQRwdmuRf0D8LWchCFrLQP9WVc+tHBNE\u002fn9IelHlW0T9pD8o8q6jRPzRMdeXc+tE\u002f\u002foggjg5N0j\u002fIxcs2QJ\u002fSP5ICd99x8dI\u002fXD8iiKND0z8mfM0w1ZXTP\u002fC4eNkG6NM\u002fuvUjgjg61D+EMs8qaozUP05vetOb3tQ\u002fGKwlfM0w1T\u002fi6NAk\u002f4LVP6wlfM0w1dU\u002fdmIndmIn1j9An9IelHnWPwrcfcfFy9Y\u002f1BgpcPcd1z+fVdQYKXDXP2mSf8Fawtc\u002fM88qaowU2D\u002f9C9YSvmbYP8dIgbvvuNg\u002fkYUsZCEL2T9bwtcMU13ZPyX\u002fgrWEr9k\u002f7zsuXrYB2j+5eNkG6FPaP4O1hK8Zpto\u002fTfIvWEv42j8XL9sAfUrbP+FrhqmunNs\u002fq6gxUuDu2z925dz6EUHcP0AiiKNDk9w\u002fCl8zTHXl3D\u002fUm970pjfdP57YiZ3Yid0\u002faBU1Rgrc3T8yUuDuOy7eP\u002fyOi5dtgN4\u002fxss2QJ\u002fS3j+QCOLo0CTfP1pFjZECd98\u002fJII4OjTJ3z9333Hxsg3gP9x9x8XLNuA\u002fQRwdmuRf4D+munJu\u002fYjgPwtZyEIWsuA\u002fcPcdFy\u002fb4D\u002fVlXPrRwThPzo0yb9gLeE\u002fn9IelHlW4T8EcXRokn\u002fhP2kPyjyrqOE\u002fzq0fEcTR4T80THXl3PrhP5nqyrn1I+I\u002f\u002foggjg5N4j9jJ3ZiJ3biP8jFyzZAn+I\u002fLWQhC1nI4j+SAnffcfHiP\u002fegzLOKGuM\u002fXD8iiKND4z\u002fB3XdcvGzjPyZ8zTDVleM\u002fixojBe6+4z\u002fwuHjZBujjP1VXzq0fEeQ\u002fuvUjgjg65D8flHlWUWPkP4QyzypqjOQ\u002f6dAk\u002f4K15D9Ob3rTm97kP7MN0Ke0B+U\u002fGKwlfM0w5T99SntQ5lnlP+Lo0CT\u002fguU\u002fR4cm+Res5T+sJXzNMNXlPxHE0aFJ\u002fuU\u002fdmIndmIn5j\u002fbAH1Ke1DmP0Cf0h6UeeY\u002fpT0o86yi5j8K3H3HxcvmP29605ve9OY\u002f1BgpcPcd5z86t35EEEfnP59V1BgpcOc\u002fBPQp7UGZ5z9pkn\u002fBWsLnP84w1ZVz6+c\u002fM88qaowU6D+YbYA+pT3oP\u002f0L1hK+Zug\u002fYqor59aP6D\u002fHSIG777joPyzn1o8I4ug\u002fkYUsZCEL6T\u002f2I4I4OjTpP1vC1wxTXek\u002fwGAt4WuG6T8l\u002f4K1hK\u002fpP4qd2Imd2Ok\u002f7zsuXrYB6j9U2oMyzyrqP7l42QboU+o\u002fHhcv2wB96j+DtYSvGabqP+hT2oMyz+o\u002fTfIvWEv46j+ykIUsZCHrPxcv2wB9Sus\u002ffM0w1ZVz6z\u002fha4aprpzrP0YK3H3Hxes\u002fq6gxUuDu6z8QR4cm+RfsP3bl3PoRQew\u002f24Myzypq7D9AIoijQ5PsP6XA3XdcvOw\u002fCl8zTHXl7D9v\u002fYggjg7tP9Sb3vSmN+0\u002fOTo0yb9g7T+e2Imd2IntPwN333Hxsu0\u002faBU1Rgrc7T\u002fNs4oaIwXuPzJS4O47Lu4\u002fl\u002fA1w1RX7j\u002f8jouXbYDuP2Et4WuGqe4\u002fxss2QJ\u002fS7j8raowUuPvuP5AI4ujQJO8\u002f9aY3velN7z9aRY2RAnfvP7\u002fj4mUboO8\u002fJII4OjTJ7z+JII4OTfLvP3ffcfGyDfA\u002fqq6cWz8i8D\u002fcfcfFyzbwPw9N8i9YS\u002fA\u002fQRwdmuRf8D9060cEcXTwP6a6cm79iPA\u002f2Ymd2Imd8D8LWchCFrLwPz4o86yixvA\u002fcPcdFy\u002fb8D+jxkiBu+\u002fwP9WVc+tHBPE\u002fCGWeVdQY8T86NMm\u002fYC3xP20D9CntQfE\u002fn9IelHlW8T\u002fSoUn+BWvxPwRxdGiSf\u002fE\u002fN0Cf0h6U8T9pD8o8q6jxP5ze9KY3vfE\u002fzq0fEcTR8T8BfUp7UObxPzRMdeXc+vE\u002fZhugT2kP8j+Z6sq59SPyP8u59SOCOPI\u002f\u002foggjg5N8j8wWEv4mmHyP2MndmIndvI\u002flfagzLOK8j\u002fIxcs2QJ\u002fyP\u002fqU9qDMs\u002fI\u002fLWQhC1nI8j9fM0x15dzyP5ICd99x8fI\u002fxNGhSf4F8z\u002f3oMyzihrzPylw9x0XL\u002fM\u002fXD8iiKND8z+ODk3yL1jzP8Hdd1y8bPM\u002f86yixkiB8z8mfM0w1ZXzP1hL+JphqvM\u002fixojBe6+8z+96U1vetPzP\u002fC4eNkG6PM\u002fIoijQ5P88z9VV86tHxH0P4cm+ResJfQ\u002fuvUjgjg69D\u002fsxE7sxE70Px+UeVZRY\u002fQ\u002fUWOkwN139D+EMs8qaoz0P7cB+pT2oPQ\u002f6dAk\u002f4K19D8coE9pD8r0P05vetOb3vQ\u002fgT6lPSjz9D+zDdCntAf1P+bc+hFBHPU\u002fGKwlfM0w9T9Le1DmWUX1P31Ke1DmWfU\u002fsBmmunJu9T\u002fi6NAk\u002f4L1PxW4+46Ll\u002fU\u002fR4cm+Res9T96VlFjpMD1P6wlfM0w1fU\u002f3\u002fSmN73p9T8RxNGhSf71P0ST\u002fAvWEvY\u002fdmIndmIn9j+pMVLg7jv2P9sAfUp7UPY\u002fDtCntAdl9j9An9IelHn2P3Nu\u002fYggjvY\u002fpT0o86yi9j\u002fYDFNdObf2PwrcfcfFy\u002fY\u002fPauoMVLg9j9vetOb3vT2P6JJ\u002fgVrCfc\u002f1BgpcPcd9z8H6FPagzL3Pzq3fkQQR\u002fc\u002fbIaprpxb9z+fVdQYKXD3P9Ek\u002f4K1hPc\u002fBPQp7UGZ9z82w1RXzq33P2mSf8Fawvc\u002fm2GqK+fW9z\u002fOMNWVc+v3PwAAAAAAAPg\u002f"},"y":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOr6Kmt3SPk\u002fVxIrYTRKAEBTpesghDwAQNhcnXVikf0\u002fHBGwJmXF\u002fD9orOEDcSr8P4hThhZ6XPo\u002flku3\u002fNh7+T\u002fwII\u002fwD9b4Pzqg32Y4evc\u002fnGzdw5Kx9j8GLrmaFB32PwjmtWPQDPU\u002fGih3GcRk9D+p1rFpZOrzPwJz+C5MFfM\u002fFg9BXEqP8j+QITdsoDHyP8gQlMchjvE\u002fnt0jpjUp8T8bU7KoQOjwPzEzqEWdb\u002fA\u002fc51Tutgp8D\u002f9TqLNYwTwP1ZuGdOiYu8\u002futXQCMYQ7z9ku6K7VfnuP6aKjdaLle4\u002f+rmIrot47j89kGIFmpDuPwRAn+rSZu4\u002fVEdc35Fr7j9YHxTBY4\u002fuP+MsQoFmau4\u002fjXjlGVRp7j8cge7Eb4buP5SlTFGyZO4\u002fn8LX62hi7j9x8fDNdn3uP+bJaLHrYe4\u002fSMJyEjRi7j+ZaWGOCn\u002fuP+Vc++wpbO4\u002fQtjKKA9y7j9CfPWWuJPuP7luJAtui+4\u002f67GB4UKZ7j9YbLXiCMLuP6A3dHawxe4\u002f9VHQQhrd7j8eKj0klQ7vP2ymRD4BH+8\u002fZ6ZLaAZB7z98KDHNLnzvP1rewHK2me8\u002fpGl7Fs3G7z+KS1e+igXwP2GXbOYfFfA\u002f3z5VDIsl8D8hOWJT3DvwP1SkmeLRQPA\u002f+2NgXQxH8D9WqLN+41PwPzhxuhCNUfA\u002fJohuvsZQ8D\u002fZ35WPJlfwPybQsTI7UPA\u002fMAF2QxJL8D+PGKuncU3wP9J0FS0hRPA\u002fwt+VhKo88D+YyXRR+DzwP08CJPnvMvA\u002fbjk3x70q8D\u002fLRZBAaCrwP4AnkavaIPA\u002fH5bssAUZ8D8zFvWKBBnwPy6ql+GzEPA\u002fGhNIc+YJ8D+iwjpOxgrwP11ChakPBPA\u002fJ+42PSP97z8zgn8tgADwP7+8XgXP9u8\u002fShF5vlTu7z9KL4Q1BfTvP9RMENN+7O8\u002fWSmsJuDl7z8l56ajsezvP9Lk414T5+8\u002f5rQXSq\u002fh7z+MK9IpIOnvP6+NdiPu5O8\u002fa3OGLGrg7z\u002fyE4HRNujvPwTFT7Ur5e8\u002fjTiH0Vnh7z\u002fYVj1VYunvP0Y1FXhW5+8\u002fIRmYBx7k7z9wRvT2UOzvPwq6q44m6+8\u002fw8ufaHLo7z9YevmGvPDvPyjOSOJQ8O8\u002ffFIdRgLu7z9grMoYQ\u002fbvP4t03IZk9u8\u002f9q58lEr07z\u002f9bmVMTfzvPxqPxT21\u002fO8\u002fXcoFeoj67z8IrCPEAAHwP1KF0bwrAfA\u002fccelk8j\u002f7z8wXlYNOwPwP0P\u002f34Y\u002fA\u002fA\u002ffdK+qbQB8D9TQj4anATwPxuMBQtzBPA\u002fuRRa8aUC8D84ZcwpJQXwPyzXD+rVBPA\u002fi5x0htMC8D87oZQV+wTwP0So5KGUBPA\u002fx2x7c28C8D\u002fKvZalUwTwP5gs7GHnA\u002fA\u002f9HcNvLIB8D81QWJjZwPwPzDuXloFA\u002fA\u002fu6DRItIA8D++aJnPZwLwP9HlJFocAvA\u002fZ+KpS+7\u002f7z+HZyKyeQHwP15wCWhMAfA\u002fjcEAqHn+7z+EXqweswDwP9ezQOmmAPA\u002fcMtJDmD97z9LOZmzHADwP4\u002fMLNYwAPA\u002fk2tl9qT87z+t+OLtav\u002fvPwMIS1\u002fO\u002f+8\u002fmUc9MT\u002f87z9orv9H7\u002f7vPwQpPACH\u002f+8\u002fjxG12SD87z92n8b5t\u002f7vP9JiBQd9\u002f+8\u002fxALOazv87z+rSQKctv7vP1RG72+i\u002f+8\u002fS2xXKIH87z+PEr2m3f7vP92Z5A\u002fq\u002f+8\u002fXuRNEeX87z\u002fob7kxIP\u002fvP2b3TpkjAPA\u002fpRXDe1r97z\u002f6XoONcf\u002fvP6YyEKZWAPA\u002fI0fU59T97z+4ipJNxf\u002fvP7DJax+IAPA\u002fpv2uiUj+7z+9jVoMCADwPycpH7qyAPA\u002fE\u002fCGo6v+7z8VSB6ZJADwP0EPbbvSAPA\u002fEewYCfj+7z8lr3vgNQDwP\u002fPx7XDmAPA\u002fPOBXrCv\u002f7z+5AnN9OwDwP4NaBhvuAPA\u002ftK0zKEj\u002f7z+clVe5NgDwP\u002fi9KHvrAPA\u002fJC12t1H\u002f7z\u002faGrL5KQDwP0gQJznhAPA\u002fOmwZ903\u002f7z8yrkQhGADwPzz2tUfSAPA\u002fCa5vvEL\u002f7z+vi1EEBADwP8JfK2TBAPA\u002fSRD8LjX\u002f7z8L3f0H4P\u002fvP053S8GwAPA\u002fvtW6PSn\u002f7z+1lL2xu\u002f\u002fvP8hucuGhAPA\u002fQ9tQcSH\u002f7z\u002fqwtoTnf\u002fvP1QoNJqVAPA\u002frJlJCR\u002f\u002f7z\u002fCZ6wIhf\u002fvP7HIVjOMAPA\u002fPmldRCL\u002f7z\u002fSepWFc\u002f\u002fvP2ozqY+FAPA\u002fzLcjsir\u002f7z82zmTqZ\u002f\u002fvP0Djt1KBAPA\u002fgtlPeTf\u002f7z8RuqhBYf\u002fvP9Lk4P1+APA\u002fqHagi0f\u002f7z8FVptuXv\u002fvP2INhQR+APA\u002fZR47yVn\u002f7z+UYxFMXv\u002fvP41BpNl9APA\u002fwRXPGG3\u002f7z8peSHCX\u002f\u002fvP3LPwPl9APA\u002fFwTueYD\u002f7z9p0mjXYf\u002fvP9DWHfN9APA\u002fTZLbFJP\u002f7z+6QinAY\u002f\u002fvP2v+6Wx9APA\u002fOlrXR6T\u002f7z\u002f4rTDqZP\u002fvP0aAVyx8APA\u002fNno1r7P\u002f7z\u002fXq4kCZf\u002fvPwxOKRZ6APA\u002fBOLBJcH\u002f7z8qACLzY\u002f\u002fvPyekNSx3APA\u002fYWVIvcz\u002f7z8cGQvZYf\u002fvPxhWiIdzAPA\u002f6fgosdb\u002f7z9M8bD1Xv\u002fvP0cYf1BvAPA\u002f"},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"#E5ECF6","showlakes":true,"showland":true,"subunitcolor":"white"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"bgcolor":"#E5ECF6","radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","gridwidth":2,"linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white"},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","gridwidth":2,"linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white"},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","gridwidth":2,"linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"bgcolor":"#E5ECF6","caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","zerolinewidth":2}}},"title":{"text":"Binary Percus--Yevick hard-sphere mixture"},"xaxis":{"title":{"text":"separation $r$ ($\\mu$m)"}},"yaxis":{"title":{"text":"partial pair correlation $g_{ij}(r)$"}}},                        {"responsive": true}                    )                };            </script>        </div><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.018 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-analytical-02-binary-mixture-pair-correlations-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/0444606fdc2a34e6650d135db7eedc0b/02_binary_mixture_pair_correlations.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">02_binary_mixture_pair_correlations.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/766d3bd5b9a6e1ea20b7a83cf7215917/02_binary_mixture_pair_correlations.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">02_binary_mixture_pair_correlations.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/7a3b5f297634211fe9a6b11bab261e4d/02_binary_mixture_pair_correlations.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">02_binary_mixture_pair_correlations.zip</span></code></a></p>
+</div>
+</div>
+</section>
+</section>
+
+
+  
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#define-and-solve-a-binary-equilibrium-reference">Define and solve a binary equilibrium reference</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compare-like-and-unlike-species-correlations">Compare like- and unlike-species correlations</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Martin Poinsinet de Sivry-Houle.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

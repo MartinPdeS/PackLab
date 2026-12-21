@@ -13,7 +13,7 @@ is irreversible and history-dependent, whereas Percus--Yevick is an analytical
 equilibrium reference. The curves therefore need not coincide.
 """
 
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 
 from PackLab import analytical, monte_carlo, samplers, ureg
 
@@ -65,28 +65,38 @@ py_result = analytical.PercusYevickSolver(
 # difference is therefore due to the models or finite RSA sampling, rather
 # than plotting two different radial grids.
 
-figure, axes = plt.subplots(2, 2, figsize=(10, 7), sharex=True, sharey=True)
+
 standard_error = estimate.std_g / estimator.statistics.completed_samples**0.5
 
 for i, j in ((0, 0), (0, 1), (1, 0), (1, 1)):
-    axis = axes[i, j]
-    _ = axis.plot(estimate.centers, estimate.mean_g[i, j], color="C0", label="RSA mean")
-    _ = axis.fill_between(
-        estimate.centers,
-        estimate.mean_g[i, j] - standard_error[i, j],
-        estimate.mean_g[i, j] + standard_error[i, j],
-        color="C0",
-        alpha=0.25,
-        label="RSA standard error",
+    figure = go.Figure()
+    figure.add_scatter(
+        x=estimate.centers.to("micrometer").magnitude, y=estimate.mean_g[i, j], mode="lines", name="RSA mean"
     )
-    _ = axis.plot(estimate.centers, py_result.g[i, j], "k--", label="Percus--Yevick")
-    axis.set_title(rf"$g_{{{i}{j}}}(r)$")
-    axis.set_xlabel("separation $r$ [$\\mu$m]")
-    axis.set_ylabel(r"$g_{ij}(r)$")
-    axis.grid(alpha=0.2)
+    figure.add_scatter(
+        x=estimate.centers.to("micrometer").magnitude,
+        y=estimate.mean_g[i, j] - standard_error[i, j],
+        mode="lines",
+        line_width=0,
+        showlegend=False,
+    )
+    figure.add_scatter(
+        x=estimate.centers.to("micrometer").magnitude,
+        y=estimate.mean_g[i, j] + standard_error[i, j],
+        mode="lines",
+        name="RSA standard error",
+        fill="tonexty",
+        line_width=0,
+    )
+    figure.add_scatter(
+        x=estimate.centers.to("micrometer").magnitude,
+        y=py_result.g[i, j],
+        mode="lines",
+        name="Percus--Yevick",
+        line_dash="dash",
+    )
+    figure.update_layout(title=f"$g_{{{i}{j}}}(r)$")
+    figure.update_layout(xaxis_title="separation $r$ [$\\mu$m]")
+    figure.update_layout(yaxis_title="$g_{ij}(r)$")
 
-handles, labels = axes[0, 0].get_legend_handles_labels()
-_ = figure.legend(handles, labels, loc="upper center", ncol=3)
-figure.suptitle("RSA ensemble and matching Percus--Yevick reference", y=0.98)
-figure.tight_layout(rect=(0, 0, 1, 0.91))
-plt.show()
+    figure.show()

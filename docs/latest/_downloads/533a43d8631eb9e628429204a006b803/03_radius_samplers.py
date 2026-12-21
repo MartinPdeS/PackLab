@@ -7,9 +7,6 @@ Radius samplers are explicit physical inputs to an RSA simulation. Their
 number fractions for use by the analytical Percus--Yevick model.
 """
 
-import matplotlib.pyplot as plt
-import numpy as np
-
 from PackLab import samplers
 from PackLab.units import ureg
 
@@ -27,11 +24,7 @@ log_normal = samplers.LogNormalRadiusSampler(
 )
 
 # %%
-figure, axes = plt.subplots(1, 2, figsize=(9, 3.5), sharey=True)
-for axis, sampler, label in zip(axes, (uniform, log_normal), ("Uniform", "Log-normal")):
-    _ = sampler.plot_histogram(ax=axis, color="tab:blue", width=7)
-    axis.set_title(label)
-figure.tight_layout()
-
-assert np.isclose(sum(uniform.to_bins()[1]), 1.0)
-assert np.isclose(sum(log_normal.to_bins()[1]), 1.0)
+for sampler, label in zip((uniform, log_normal), ("Uniform", "Log-normal")):
+    figure = sampler.plot_histogram(width=7)
+    figure.update_layout(title=label)
+    figure.show()

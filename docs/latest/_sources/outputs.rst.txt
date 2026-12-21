@@ -24,8 +24,9 @@ contains summary quantities such as sphere count and geometric packing
 fraction. ``centers`` carries length units and ``g_ij`` has shape
 ``(number_of_classes, number_of_classes, number_of_bins)``.
 
-The packing view returns an interactive Plotly figure. Save it as HTML to retain
-rotation and zoom; the other plotting helpers return Matplotlib figures:
+All plotting helpers return interactive Plotly figures. Save a figure as HTML
+to retain rotation and zoom. Pass a Plotly figure to the sampler with
+``plot_histogram(figure=figure, marker_color="blue")``.
 
 .. code-block:: python
 

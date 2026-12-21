@@ -7,16 +7,14 @@ mixture and corresponding phase function calculation.
 
 """
 
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 import numpy as np
 
 from PackLab import analytical, samplers, scattering
 from PackLab.units import ureg
 
 sampler = samplers.NormalRadiusSampler(
-    mean=100 * ureg.nanometer,
-    standard_deviation=10 * ureg.nanometer,
-    bins=10
+    mean=100 * ureg.nanometer, standard_deviation=10 * ureg.nanometer, bins=10
 )
 
 particle_radii, number_fractions = sampler.to_bins()
@@ -44,56 +42,49 @@ solver = analytical.PercusYevickSolver(
 py_result = solver.compute(distances=distances)
 
 # %%
-fig, ax = plt.subplots(1, 1, figsize=(12, 8))
+figure = go.Figure()
 
 K = len(particle_radii)
 for i in range(K):
     for j in range(K):
-        _ = ax.plot(
-            py_result.distances.to("micrometer"),
-            py_result.g[i, j],
-            linewidth=1.5,
-            label=f"{i}-{j}",
+        figure.add_scatter(
+            x=py_result.distances.to("micrometer").magnitude,
+            y=py_result.g[i, j],
+            mode="lines",
+            name=f"{i}-{j}",
         )
 
 
-ax.set_xlabel("r")
-ax.set_ylabel(r"$g_{ij}(r)$")
-ax.set_title("Partial pair correlation: RSA vs Percus Yevick")
-_ = ax.legend()
-plt.show()
+figure.update_layout(xaxis_title="Separation (µm)")
+figure.update_layout(yaxis_title="$g_{ij}(r)$")
+figure.update_layout(title="Percus–Yevick partial pair correlations")
+figure.show()
 
 
 # %%
 # Calculate and plot the scattering phase function
 # -------------------------------------------------
 
-datas = scattering.compute_scattering_amplitudes(
+dataset = scattering.compute_scattering_amplitudes(
     wavelength=150 * ureg.nanometer,
-    diameters=py_result.radii,
+    diameters=2 * py_result.radii,
     material=1.45,
     medium=1.0,
     phi=np.linspace(-np.pi / 2, np.pi / 2, 400) * ureg.radian,
     polarization=0 * ureg.degree,
 )
 
-datas.process()
+dataset.process()
 
 
-phi, theta, phase_function = datas.compute_phase_function(
-    densities=py_result.densities,
-    H=py_result.H,
-    wavenumber=py_result.wavenumber,
-    theta_points=150
+phi, theta, phase_function = dataset.compute_phase_function(
+    densities=py_result.densities, H=py_result.H, wavenumber=py_result.wavenumber, theta_points=150
 )
 
 
 # %%
-_ = scattering.plottings.plot_phase_function_3d(
-    phi=phi,
-    theta=theta,
-    phase_function=phase_function.to('1 / meter').magnitude,
-    mode="spherical"
+figure = scattering.plottings.plot_phase_function_3d(
+    phi=phi, theta=theta, phase_function=phase_function.to("1 / meter").magnitude, mode="spherical"
 )
 
-plt.show()
+figure.show()

@@ -14,7 +14,7 @@ reference; agreement is not expected to be exact. Finite size, radial bins,
 and the finite ensemble also affect the comparison.
 """
 
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 import numpy as np
 from PackLab import analytical, monte_carlo, samplers, ureg
 
@@ -28,8 +28,9 @@ domain = monte_carlo.PackingDomain(
 sampler = samplers.ConstantRadiusSampler(radius, bins=1)
 
 # %%
-figure, axes = plt.subplots(1, 3, figsize=(12, 3.5), sharey=True)
-for axis, target in zip(axes, (0.05, 0.10, 0.20)):
+
+for target in (0.05, 0.10, 0.20):
+    figure = go.Figure()
     curves, fractions = [], []
     for seed in range(10, 18):
         options = monte_carlo.RSAOptions()
@@ -59,17 +60,17 @@ for axis, target in zip(axes, (0.05, 0.10, 0.20)):
         wavenumber="auto",
     ).compute(centers)
     x = centers.to("micrometer").magnitude
-    axis.plot(x, mean, label="RSA ensemble mean")
-    axis.fill_between(
-        x, mean - standard_error, mean + standard_error, alpha=0.25, label="RSA standard error"
+    figure.add_scatter(x=x, y=mean, mode="lines", name="RSA ensemble mean")
+    figure.add_scatter(x=x, y=mean - standard_error, mode="lines", line_width=0, showlegend=False)
+    figure.add_scatter(
+        x=x, y=mean + standard_error, mode="lines", name="RSA standard error", fill="tonexty", line_width=0
     )
-    axis.plot(x, reference.g[0, 0], "k--", label="Percus--Yevick")
-    axis.set(title=f"mean fraction = {fraction:.3f}", xlabel="separation (µm)")
-    axis.grid(alpha=0.2)
+    figure.add_scatter(x=x, y=reference.g[0, 0], mode="lines", name="Percus--Yevick", line_dash="dash")
+    figure.update_layout(title=f"mean fraction = {fraction:.3f}")
+    figure.update_layout(xaxis_title="separation (µm)")
     print(
         f"target={target:.2f}; measured range={min(fractions):.4f}–{max(fractions):.4f}; "
         f"independent runs={len(curves)}"
     )
-axes[0].set_ylabel("pair correlation g(r)")
-axes[0].legend(fontsize="small")
-figure.tight_layout()
+    figure.update_yaxes(title="Pair correlation g(r)")
+    figure.show()
