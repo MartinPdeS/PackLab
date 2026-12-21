@@ -19,8 +19,15 @@ void set_maximum_displacement(MetropolisOptions& options, const py::object& valu
     options.maximum_displacement = displacement;
 }
 
-py::object run_and_wrap(MetropolisSimulator& simulator) {
-    auto cpp_result = simulator.run();
+py::object run_and_wrap(MetropolisSimulator &simulator, bool independent) {
+    auto cpp_result = [&]() {
+        if (independent) {
+            py::gil_scoped_release release;
+            return simulator.run();
+        }
+
+        return simulator.run();
+    }();
     py::object result_class = py::module_::import("PackLab.monte_carlo.results").attr("PackingResult");
     py::dict metadata;
     metadata["random_seed"] = simulator.get_options()->random_seed;
@@ -120,12 +127,18 @@ Notes
 This sampler holds particle count, radii, and class labels fixed. It is an
 equilibrium workflow and is not a continuation of RSA deposition.
 )doc")
+        .def_property_readonly("options", &MetropolisSimulator::get_options, "Current proposal and sweep controls.")
         .def(
-            py::init<std::shared_ptr<MCDomain>, std::shared_ptr<SphereConfiguration>, std::shared_ptr<MetropolisOptions>>(),
-            py::arg("domain"),
-            py::arg("initial_configuration"),
-            py::arg("options")
+            "_realization",
+            [](const MetropolisSimulator &self, std::uint64_t seed) {
+                auto options = std::make_shared<MetropolisOptions>(*self.get_options());
+                options->random_seed = seed;
+                MetropolisSimulator replica(std::make_shared<MCDomain>(*self.domain), self.sphere_configuration, options);
+                return run_and_wrap(replica, true);
+            },
+            "Run a seeded independent replica without advancing this simulator."
         )
+        .def(py::init<std::shared_ptr<MCDomain>, std::shared_ptr<SphereConfiguration>, std::shared_ptr<MetropolisOptions>>(), py::arg("domain"), py::arg("initial_configuration"), py::arg("options"))
         .def_static(
             "from_packing",
             [](const py::object &packing, std::shared_ptr<MetropolisOptions> options) {
@@ -156,35 +169,29 @@ MetropolisSimulator
 )doc"
         )
         .def("reset", &MetropolisSimulator::reset, "Restore the supplied initial configuration.")
-        .def("run", &run_and_wrap, "Run all configured sweeps and return a PackingResult.")
         .def(
-            "run_sweeps",
-            &run_sweeps_and_wrap,
-            py::arg("number_of_sweeps"),
-            "Run a positive or zero explicit number of sweeps without resetting."
+            "run",
+            [](MetropolisSimulator &self) { return run_and_wrap(self, false); },
+            "Run all configured sweeps and return a PackingResult."
         )
-        .def_readonly(
-            "domain",
-            &MetropolisSimulator::domain,
-            py::return_value_policy::reference_internal,
-            "Fixed simulation domain."
+        .def("run_sweeps", &run_sweeps_and_wrap, py::arg("number_of_sweeps"), "Run a positive or zero explicit number of sweeps without resetting.")
+        .def_readonly("domain", &MetropolisSimulator::domain, py::return_value_policy::reference_internal, "Fixed simulation domain.")
+        .def_readonly("sphere_configuration", &MetropolisSimulator::sphere_configuration, py::return_value_policy::reference_internal, "Current configuration after accepted displacement moves.")
+        .def_property_readonly(
+            "cumulative_displacements",
+            [](const MetropolisSimulator &simulator) {
+                py::array_t<double> values({static_cast<py::ssize_t>(simulator.cumulative_displacements.size()), py::ssize_t(3)});
+                auto output = values.mutable_unchecked<2>();
+                for (py::ssize_t index = 0; index < output.shape(0); ++index) {
+                    const auto &value = simulator.cumulative_displacements[static_cast<std::size_t>(index)];
+                    output(index, 0) = value.x;
+                    output(index, 1) = value.y;
+                    output(index, 2) = value.z;
+                }
+                return py::reinterpret_borrow<py::object>(values) * get_shared_ureg().attr("meter");
+            },
+            "Accepted displacement since reset as a quantity of shape (N, 3), including periodic crossings. Returns a copy."
         )
-        .def_readonly("sphere_configuration", &MetropolisSimulator::sphere_configuration,
-                      py::return_value_policy::reference_internal,
-                      "Current configuration after accepted displacement moves.")
-        .def_property_readonly("cumulative_displacements", [](const MetropolisSimulator& simulator) {
-            py::array_t<double> values({static_cast<py::ssize_t>(simulator.cumulative_displacements.size()), py::ssize_t(3)});
-            auto output = values.mutable_unchecked<2>();
-            for (py::ssize_t index = 0; index < output.shape(0); ++index) {
-                const auto& value = simulator.cumulative_displacements[static_cast<std::size_t>(index)];
-                output(index, 0) = value.x;
-                output(index, 1) = value.y;
-                output(index, 2) = value.z;
-            }
-            return py::reinterpret_borrow<py::object>(values) * get_shared_ureg().attr("meter");
-        }, "Accepted displacement since reset as a quantity of shape (N, 3), including periodic crossings. Returns a copy.")
-        .def_readonly("statistics", &MetropolisSimulator::statistics,
-                      py::return_value_policy::reference_internal,
-                      "Metropolis displacement-move statistics.")
-        .def("__repr__", [](const MetropolisSimulator&) { return "<MetropolisSimulator>"; });
+        .def_readonly("statistics", &MetropolisSimulator::statistics, py::return_value_policy::reference_internal, "Metropolis displacement-move statistics.")
+        .def("__repr__", [](const MetropolisSimulator &) { return "<MetropolisSimulator>"; });
 }

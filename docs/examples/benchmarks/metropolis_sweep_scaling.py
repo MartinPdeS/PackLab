@@ -10,7 +10,7 @@ Report hardware, package version, and thread settings with results.
 """
 
 from time import perf_counter
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 import numpy as np
 from PackLab import monte_carlo, samplers, ureg
 
@@ -21,9 +21,7 @@ rsa = monte_carlo.RSAOptions()
 rsa.random_seed = 42
 rsa.target_packing_fraction = 0.1
 rsa.maximum_attempts = 100000
-initial = monte_carlo.RSASimulator(
-    domain, samplers.ConstantRadiusSampler(0.15 * ureg.micrometer), rsa
-).run()
+initial = monte_carlo.RSASimulator(domain, samplers.ConstantRadiusSampler(0.15 * ureg.micrometer), rsa).run()
 counts = [20, 50, 100, 200]
 timings = []
 for sweeps in counts:
@@ -41,8 +39,9 @@ for sweeps in counts:
     print(f"{sweeps} sweeps, {initial.statistics.sphere_count} spheres: median {timings[-1]:.4f} s")
 
 # %%
-figure, axis = plt.subplots()
-axis.plot(counts, timings, "o-")
-axis.set(xlabel="sweeps", ylabel="median wall time (s)", title="Metropolis sampling cost")
-axis.grid(alpha=0.2)
-figure.tight_layout()
+figure = go.Figure()
+figure.add_scatter(x=counts, y=timings, mode="lines+markers", name=None)
+figure.update_layout(xaxis_title="sweeps")
+figure.update_layout(yaxis_title="median wall time (s)")
+figure.update_layout(title="Metropolis sampling cost")
+figure.show()

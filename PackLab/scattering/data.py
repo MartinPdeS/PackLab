@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from typing import Any
 import numpy as np
+import plotly.graph_objects as go
 from numpy.typing import NDArray
 from TypedUnit import ureg, validate_quantity
 from TypedUnit.units import Angle, Length
@@ -29,20 +30,17 @@ class ScatteringData:
 
     def plot(self, *, tight_layout: bool = True):
         """Plot the magnitudes of the two scattering amplitudes."""
-        import matplotlib.pyplot as plt
 
         phi = self.phi.to("radian").magnitude if hasattr(self.phi, "to") else self.phi
         s1 = np.abs(self.S1.magnitude if hasattr(self.S1, "magnitude") else self.S1)
         s2 = np.abs(self.S2.magnitude if hasattr(self.S2, "magnitude") else self.S2)
 
-        figure, axes = plt.subplots()
-        axes.plot(phi, s1, label="|S1|")
-        axes.plot(phi, s2, label="|S2|")
-        axes.set_xlabel("polar angle (rad)")
-        axes.set_ylabel("amplitude")
-        axes.legend()
+        figure = go.Figure()
+        figure.add_scatter(x=phi, y=s1, name="|S1|")
+        figure.add_scatter(x=phi, y=s2, name="|S2|")
+        figure.update_layout(xaxis_title="Polar angle (rad)", yaxis_title="Amplitude")
         if tight_layout:
-            figure.tight_layout()
+            figure.update_layout(margin=dict(t=20, b=40, l=50, r=20))
         return figure
 
 

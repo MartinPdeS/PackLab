@@ -49,6 +49,8 @@ class RSAOptions:
     enforce_radii_distribution: bool
 
 class RSASimulator:
+    @staticmethod
+    def from_mixture(*, mixture: Any, **options: Any) -> "RSASimulator": ...
     def __init__(
         self, domain: PackingDomain, radius_sampler: RadiusSampler, options: RSAOptions
     ) -> None: ...

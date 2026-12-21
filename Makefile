@@ -10,10 +10,8 @@ TAG_VERSION ?= $(or $(VERSION),$(filter v%,$(MAKECMDGOALS)))
 RELEASE_KIND := $(filter major minor patch,$(MAKECMDGOALS))
 PYTHON_EXECUTABLE = $(shell $(PYTHON) -c "import sys; print(sys.executable)")
 PYBIND11_DIR = $(shell $(PYTHON) -m pybind11 --cmakedir)
-MPLBACKEND ?= Agg
-MPLCONFIGDIR ?= $(abspath $(BUILD_DIR))/matplotlib
 XDG_CACHE_HOME ?= $(abspath $(BUILD_DIR))/cache
-export MPLBACKEND MPLCONFIGDIR XDG_CACHE_HOME
+export XDG_CACHE_HOME
 MANUSCRIPT_FIGURES := \
 	$(MANUSCRIPT_DIR)/figures/create_figure2.py \
 	$(MANUSCRIPT_DIR)/figures/create_figure3.py \
@@ -67,7 +65,7 @@ setup:
 	$(PYTHON) -m pip install -e ".[testing,documentation,dev,scattering]"
 
 workflow-dirs:
-	$(PYTHON) -c "from pathlib import Path; [Path(path).mkdir(parents=True, exist_ok=True) for path in ('$(MPLCONFIGDIR)', '$(XDG_CACHE_HOME)')]"
+	$(PYTHON) -c "from pathlib import Path; Path('$(XDG_CACHE_HOME)').mkdir(parents=True, exist_ok=True)"
 
 ifneq ($(filter tag,$(MAKECMDGOALS)),)
 ifneq ($(strip $(TAG_VERSION)),)

@@ -101,8 +101,7 @@ TradeTide/
 - Handle edge cases gracefully
 
 ### Plotting and Visualization
-- Use matplotlib's built-in styling and return figures from plotting helpers
-- Standard figure sizes: (12, 8) for most plots
+- Use Plotly and return figures from plotting helpers
 - Include proper legends, labels, and titles
 - Support both show and return figure patterns
 - Use consistent color schemes across the project

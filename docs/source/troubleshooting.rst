@@ -17,8 +17,8 @@ library dependencies.
 Plots on a server
 -----------------
 
-Use ``MPLBACKEND=Agg`` for Matplotlib on a headless machine. Save figures to files
-when no interactive display is available.
+Use ``show=False`` with packing plots, then call ``figure.write_html("plot.html")``.
+Static Plotly exports use ``figure.write_image("plot.png")`` with Kaleido and Chrome.
 
 Physical assumptions and resolution
 -----------------------------------

@@ -44,14 +44,10 @@ bins : int
     Number of bins. A value of zero disables binning.
 )doc"
         )
-        .def_property_readonly(
-            "number_of_bins",
-            &RadiusSampler::number_of_bins,
-            "int: Number of bins; zero means that binning is disabled."
-        )
+        .def_property_readonly("number_of_bins", &RadiusSampler::number_of_bins, "int: Number of bins; zero means that binning is disabled.")
         .def(
             "to_bins",
-            [ureg](const RadiusSampler& self) {
+            [ureg](const RadiusSampler &self) {
 
 
                 auto [radii_m, weights] = self.to_bins();
@@ -88,7 +84,7 @@ Normalized probability weights.
         )
         .def(
             "plot_histogram",
-            [ureg](const RadiusSampler& self, py::object ax, py::object unit, py::kwargs kwargs) {
+            [ureg](const RadiusSampler &self, py::object ax, py::object unit, py::kwargs kwargs) {
                 auto [radii_m, weights] = self.to_bins();
 
                 py::array_t<double> radii_array(static_cast<py::ssize_t>(radii_m.size()));
@@ -104,18 +100,17 @@ Normalized probability weights.
 
                 py::object radii = (radii_array * ureg.attr("meter")).attr("to")(unit).attr("magnitude");
                 if (ax.is_none()) {
-                    ax = py::module_::import("matplotlib.pyplot").attr("gca")();
+                    ax = py::module_::import("plotly.graph_objects").attr("Figure")();
                 }
 
-                py::tuple arguments(2);
-                arguments[0] = radii;
-                arguments[1] = weights_array;
-                ax.attr("bar")(*arguments, **kwargs);
-                ax.attr("set_xlabel")(py::str("particle radius (") + py::str(unit) + py::str(")"));
-                ax.attr("set_ylabel")("number fraction");
+                kwargs["x"] = radii;
+                kwargs["y"] = weights_array;
+                ax.attr("add_bar")(**kwargs);
+                ax.attr("update_xaxes")(py::arg("title_text") = py::str("particle radius (") + py::str(unit) + py::str(")"));
+                ax.attr("update_yaxes")(py::arg("title_text") = "number fraction");
                 return ax;
             },
-            py::arg("ax") = py::none(),
+            py::arg("figure") = py::none(),
             py::arg("unit") = "nanometer",
             R"doc(
 Plot the binned radius distribution as a probability-mass histogram.
@@ -126,20 +121,19 @@ fractions returned by :meth:`to_bins`. Continuous samplers therefore require
 
 Parameters
 ----------
-ax : matplotlib.axes.Axes, optional
-    Axes receiving the bars. The current axes are used when omitted.
+figure : plotly.graph_objects.Figure, optional
+    Destination figure. A new figure is created when omitted.
 unit : str or pint.Unit, default="nanometer"
     Unit used on the radius axis.
 **kwargs
-    Additional keyword arguments forwarded to :meth:`matplotlib.axes.Axes.bar`.
+    Additional keyword arguments forwarded to :meth:`plotly.graph_objects.Figure.add_bar`.
 
 Returns
 -------
-matplotlib.axes.Axes
-    The axes containing the histogram.
+plotly.graph_objects.Figure
+    The figure containing the histogram.
 )doc"
-        )
-        ;
+        );
 
     // Constant sampler ------------------------------------------------
     py::class_<Constant, RadiusSampler, std::shared_ptr<Constant>>(module, "ConstantRadiusSampler", R"doc(
@@ -293,7 +287,7 @@ weights : array-like, shape (n,)
         )
         .def_static(
             "from_number_fractions",
-            [](const py::object& radii, const std::vector<double>& number_fractions) {
+            [](const py::object& radii, const std::vector<double>& number_fractions, bool preserve_species) {
                 const auto radii_m = to_vector_units(radii, "meter");
 
                 if (radii_m.size() != number_fractions.size()) {
@@ -306,11 +300,12 @@ weights : array-like, shape (n,)
                     throw py::value_error("number_fractions must sum to one.");
                 }
 
-                return std::make_shared<Discrete>(radii_m, number_fractions);
+                return std::make_shared<Discrete>(radii_m, number_fractions, preserve_species);
             },
             py::kw_only(),
             py::arg("radii"),
             py::arg("number_fractions"),
+            py::arg("preserve_species") = false,
             R"doc(Create a sampler from the number fraction of each proposed radius class.
 
 Parameters
@@ -320,6 +315,8 @@ radii : length quantity, shape (n,)
 number_fractions : array-like, shape (n,)
     Nonnegative probabilities by particle count, summing to one within 1e-7.
     RSA rejection can change the fractions in the accepted packing.
+preserve_species : bool, default=False
+    Assign one class per distinct input radius in input order. Otherwise use uniform bins.
 )doc"
         )
         .def("__repr__", [](const Discrete& self) {

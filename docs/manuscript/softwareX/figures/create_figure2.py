@@ -4,21 +4,14 @@ The figure is generated from a fixed-seed PackLab simulation. Set
 ``INCLUDE_COMPOSITION_PANEL`` to ``False`` for a compact two-panel version.
 """
 
-from io import BytesIO
 from pathlib import Path
 
-import matplotlib.pyplot as plt
-from matplotlib.axes import Axes
+from plotly.subplots import make_subplots
+import plotly.graph_objects as go
 import numpy as np
 
 from PackLab import monte_carlo, samplers, ureg
-from manuscript_style import (
-    LEGEND_FONT_SIZE,
-    MANUSCRIPT_WIDTH,
-    TICK_LABEL_SIZE,
-    add_panel_label,
-    style_axes,
-)
+from manuscript_style import add_band, export, finish
 
 
 OUTPUT_DIRECTORY = Path(__file__).parent
@@ -83,132 +76,13 @@ def estimate_pair_correlation():
     return estimate, estimator.statistics
 
 
-def plot_composition(
-    axes: Axes, class_index: np.ndarray, particle_count: int, packing_fraction: float
-) -> None:
-    """Compare the requested and accepted number fractions for each radius."""
-    locations = np.arange(len(RADII))
-    accepted_counts = np.bincount(class_index, minlength=len(RADII))
-    axes.bar(
-        locations - 0.18,
-        NUMBER_FRACTIONS,
-        width=0.36,
-        color="#b7ddf6",
-        label="requested",
-    )
-    axes.bar(
-        locations + 0.18,
-        accepted_counts / particle_count,
-        width=0.36,
-        color=COLOURS,
-        label="accepted",
-    )
-    axes.set(
-        xticks=locations,
-        xticklabels=[f"{radius:.0f} nm" for radius in RADII.to("nanometer").magnitude],
-        ylim=(0, 0.8),
-        xlabel="sphere radius",
-        ylabel="number fraction",
-        title="Radius composition",
-    )
-    axes.legend(frameon=True, fontsize=LEGEND_FONT_SIZE, loc="upper right")
-    axes.text(
-        0.04,
-        0.92,
-        f"N = {particle_count}\n$\\phi$ = {packing_fraction:.3f}",
-        transform=axes.transAxes,
-        fontsize=11,
-        color="#334e68",
-        va="top",
-    )
-
-
-def plot_pair_correlation(axes: Axes, estimate, radii_um: np.ndarray) -> None:
-    """Plot all ordered partial correlations with estimator uncertainty."""
-    distances_um = estimate.centers.to("micrometer").magnitude
-    mean_g = np.asarray(estimate.mean_g)
-    std_g = np.asarray(estimate.std_g)
-
-    pairs = ((0, 0), (0, 1), (1, 1))
-    labels = (r"$g_{00}$", r"$g_{01}/g_{10}$", r"$g_{11}$")
-    colours = ("#1677b8", "#d97706", "#7c3aed")
-    line_styles = ("-", "-", "-")
-    contact_distances_um = []
-
-    for (i, j), label, colour, line_style in zip(pairs, labels, colours, line_styles, strict=True):
-        axes.plot(
-            distances_um,
-            mean_g[i, j],
-            color=colour,
-            linestyle=line_style,
-            linewidth=2.0,
-            label=rf"{label} ($\pm 1\sigma$)",
-        )
-        axes.fill_between(
-            distances_um,
-            mean_g[i, j] - std_g[i, j],
-            mean_g[i, j] + std_g[i, j],
-            color=colour,
-            alpha=0.14,
-            label="_nolegend_",
-        )
-        contact_distances_um.append(radii_um[i] + radii_um[j])
-
-    axes.axhline(1.0, color="#94a3b8", linewidth=1.1, linestyle="--")
-    axes.axvspan(
-        0.0,
-        min(contact_distances_um),
-        color="#dc2626",
-        alpha=0.12,
-        zorder=0,
-        label="_nolegend_",
-    )
-    for index, contact_distance in enumerate(sorted(set(contact_distances_um))):
-        axes.axvline(
-            contact_distance,
-            color="#dc2626",
-            linestyle=":",
-            linewidth=1.2,
-            label="_nolegend_",
-        )
-    axes.set(
-        xlim=(0, PAIR_CORRELATION_MAXIMUM_RADIUS / 2),
-        ylim=(0, 1.8),
-        xlabel=r"separation $r$ (µm)",
-        ylabel=r"$g_{ij}(r)$",
-    )
-    axes.grid(alpha=0.18)
-    axes.legend(frameon=True, fontsize=LEGEND_FONT_SIZE, loc="upper right")
-    style_axes(axes)
-
-
-def add_rsa_statistics(axes: Axes, statistics) -> None:
-    """Display compact statistics from the fixed-seed RSA realisation."""
-    acceptance_rate = statistics.accepted_insertions / statistics.attempted_insertions
-    axes.text(
-        0.04,
-        0.04,
-        (
-            f"$N = {statistics.sphere_count}$\n"
-            f"$\\phi = {statistics.packing_fraction_geometry:.3f}$\n"
-            f"acceptance = {acceptance_rate:.1%}"
-        ),
-        transform=axes.transAxes,
-        fontsize=TICK_LABEL_SIZE,
-        va="bottom",
-        ha="left",
-        color="#102a43",
-        bbox={"facecolor": "white", "edgecolor": "#94a3b8", "alpha": 0.88, "pad": 2.0},
-    )
-
-
 def plot(
     *,
     show: bool = True,
     figsize: tuple[float, float] | None = None,
     title: str | None = DEFAULT_TITLE,
     include_composition_panel: bool = INCLUDE_COMPOSITION_PANEL,
-) -> plt.Figure:
+) -> go.Figure:
     """Create the Figure 2 RSA visualisation.
 
     Parameters
@@ -225,61 +99,63 @@ def plot(
 
     Returns
     -------
-    matplotlib.figure.Figure
+    go.Figure
         The generated figure.
     """
     result = run_simulation()
     estimate, _ = estimate_pair_correlation()
-    radii_um = np.asarray(result.radii.to("micrometer").magnitude)
-    class_index = np.asarray(result.sphere_configuration.classes_index)
-
-    panel_count = 3 if include_composition_panel else 2
-    width_ratios = (1.0, 1.0, 1.65) if include_composition_panel else (1.0, 1.8)
-    figure, axes = plt.subplots(
-        1,
-        panel_count,
-        figsize=figsize or (4.65 * panel_count, 4.45),
-        constrained_layout=True,
-        gridspec_kw={"width_ratios": width_ratios},
+    panels = 3 if include_composition_panel else 2
+    titles = ["(a) RSA"] + (["Composition"] if include_composition_panel else []) + ["(b) Mean ± SD"]
+    figure = make_subplots(rows=1, cols=panels, specs=[[{"type": "scene"}] + [{}] * (panels - 1)], subplot_titles=titles)
+    for trace in result.plot_packing(show=False).data:
+        if trace.type == "mesh3d":
+            trace.showscale = False
+        figure.add_trace(trace, row=1, col=1)
+    figure.update_scenes(aspectmode="data", xaxis_title="x (µm)", yaxis_title="y (µm)", zaxis_title="z (µm)")
+    figure.add_annotation(
+        text=f"N={len(result.radii)}, φ={result.achieved_volume_fraction:.3f}",
+        xref="paper",
+        yref="paper",
+        x=0,
+        y=-0.09,
+        showarrow=False,
     )
-    axes = np.atleast_1d(axes)
-    packing_axes, correlation_axes = axes[0], axes[-1]
-    figure.set_facecolor("white")
-
-    packing_figure = result.plot_packing(show=False)
-    packing_figure.update_layout(title=None, margin=dict(l=0, r=0, t=0, b=0))
-    image = plt.imread(BytesIO(packing_figure.to_image(format="png", width=800, height=800)))
-    packing_axes.imshow(image)
-    packing_axes.axis("off")
-    add_rsa_statistics(packing_axes, result.statistics)
-    add_panel_label(packing_axes, "(a)", x=-0.23)
     if include_composition_panel:
-        plot_composition(
-            axes[1],
-            class_index,
-            particle_count=len(radii_um),
-            packing_fraction=result.statistics.packing_fraction_geometry,
+        for label, values in (
+            ("Requested", NUMBER_FRACTIONS),
+            ("Accepted", result.composition.number_fractions),
+        ):
+            figure.add_bar(x=RADII.magnitude, y=values, name=label, row=1, col=2)
+        figure.update_xaxes(title="Radius (nm)", row=1, col=2)
+        figure.update_yaxes(title="Number fraction", row=1, col=2)
+    for pair, color in zip(((0, 0), (0, 1), (1, 1)), ("#1677b8", "#d97706", "#7c3aed")):
+        add_band(
+            figure=figure,
+            x=estimate.centers.to("micrometer").magnitude,
+            mean=estimate.mean_g[pair],
+            spread=estimate.std_g[pair],
+            color=color,
+            label=f"g{pair}",
+            column=panels,
         )
-    plot_pair_correlation(correlation_axes, estimate, radii_um)
-    add_panel_label(correlation_axes, "(b)", x=-0.23)
-
-    if title is not None:
-        figure.suptitle(title, fontsize=16, fontweight="bold", color="#102a43")
-
-    if show:
-        plt.show()
-
-    return figure
-
-
-def main() -> None:
-    """Write the default Figure 2 as editable SVG and manuscript PDF files."""
-    with plt.style.context("default"):
-        figure = plot(show=False, figsize=(MANUSCRIPT_WIDTH, 3.38))
-        figure.savefig(OUTPUT_DIRECTORY / "figure2_rsa_example.svg", bbox_inches="tight")
-        figure.savefig(OUTPUT_DIRECTORY / "figure2_rsa_example.pdf", bbox_inches="tight")
-        figure.savefig(OUTPUT_DIRECTORY / "figure2_rsa_example.png", bbox_inches="tight")
+        contact = RADII[list(pair)].sum().to("micrometer").magnitude
+        figure.add_shape(
+            type="line",
+            x0=contact,
+            x1=contact,
+            y0=0,
+            y1=1,
+            yref="y domain",
+            line_dash="dot",
+            line_color=color,
+            row=1,
+            col=panels,
+        )
+    figure.update_xaxes(title="Separation (µm)", range=[0, PAIR_CORRELATION_MAXIMUM_RADIUS], row=1, col=panels)
+    figure.update_yaxes(title="Pair correlation", row=1, col=panels)
+    figsize = figsize or (4.65 * panels, 4.45)
+    return finish(figure=figure, figsize=figsize, title=title, show=show)
 
 
 if __name__ == "__main__":
-    main()
+    export(figure=plot(show=False), name="figure2_rsa_example")

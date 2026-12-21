@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Diagnose the tools and Python packages used by PackLab development."""
 
-
 import importlib
 import os
 from pathlib import Path
@@ -16,9 +15,6 @@ COMMANDS = ("git", "cmake", "latexmk", "texcount")
 MODULES = ("PackLab", "numpy", "pybind11", "pytest", "ruff", "sphinx")
 CACHE_ROOT = Path(tempfile.gettempdir()) / "packlab-doctor-cache"
 CACHE_ROOT.mkdir(parents=True, exist_ok=True)
-MATPLOTLIB_CACHE = CACHE_ROOT / "matplotlib"
-MATPLOTLIB_CACHE.mkdir(parents=True, exist_ok=True)
-os.environ.setdefault("MPLCONFIGDIR", str(MATPLOTLIB_CACHE))
 os.environ.setdefault("XDG_CACHE_HOME", str(CACHE_ROOT))
 
 
@@ -65,19 +61,13 @@ def main() -> int:
         ((name, command_version(name)) for name in ("c++", "clang++", "g++") if shutil.which(name)),
         None,
     )
-    print(
-        f"{'OK' if compiler else 'MISSING'} C++ compiler: "
-        f"{compiler[1] if compiler else 'not found'}"
-    )
+    print(f"{'OK' if compiler else 'MISSING'} C++ compiler: {compiler[1] if compiler else 'not found'}")
     if compiler is None:
         failures.append("a C++ compiler is required")
 
     for module_name in MODULES:
         version = module_version(module_name)
-        print(
-            f"{'OK' if version else 'MISSING'} Python module {module_name}: "
-            f"{version or 'not importable'}"
-        )
+        print(f"{'OK' if version else 'MISSING'} Python module {module_name}: {version or 'not importable'}")
         if version is None:
             failures.append(f"Python module not importable: {module_name}")
 

@@ -1,4 +1,4 @@
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 import numpy as np
 from typing import Literal
 
@@ -37,7 +37,7 @@ def plot_phase_function_3d(
     mode: Literal["spherical", "surface"] = "spherical",
     normalize: bool = True,
     use_magnitude: bool = True,
-) -> plt.Figure:
+) -> go.Figure:
     """
     Plot a 3D representation of the phase function P(phi, theta).
 
@@ -60,7 +60,7 @@ def plot_phase_function_3d(
     Returns
     -------
     figure
-        Matplotlib figure containing the 3D plot.
+        Plotly figure containing the 3D plot.
 
     Notes
     -----
@@ -91,35 +91,21 @@ def plot_phase_function_3d(
 
     theta_grid, phi_grid = np.meshgrid(theta, phi, indexing="xy")
 
-    figure = plt.figure()
-    ax = figure.add_subplot(111, projection="3d")
-
     if mode == "surface":
-        ax.plot_surface(theta_grid, phi_grid, values, linewidth=0, antialiased=True)
-        ax.set_xlabel("theta (rad)")
-        ax.set_ylabel("phi (rad)")
-        ax.set_zlabel("P")
-        ax.set_title("Phase function surface P(phi, theta)")
-        return figure
-
+        figure = go.Figure(go.Surface(x=theta_grid, y=phi_grid, z=values))
+        return figure.update_scenes(xaxis_title="Theta (rad)", yaxis_title="Phi (rad)", zaxis_title="P")
     if mode == "spherical":
-        r = np.clip(values, a_min=0.0, a_max=None)
-        x = r * np.sin(phi_grid) * np.cos(theta_grid)
-        y = r * np.sin(phi_grid) * np.sin(theta_grid)
-        z = r * np.cos(phi_grid)
-
-        ax.plot_surface(x, y, z, linewidth=0, antialiased=True)
-        ax.set_xlabel("x")
-        ax.set_ylabel("y")
-        ax.set_zlabel("z")
-        ax.set_title("Phase function mapped on sphere (radius proportional to P)")
-        ax.set_box_aspect([1, 1, 1])
-        ax.set(
-            xlim=[-1, 1],
-            ylim=[-1, 1],
-            zlim=[-1, 1],
+        radius = np.maximum(values, 0)
+        figure = go.Figure(
+            go.Surface(
+                x=radius * np.sin(phi_grid) * np.cos(theta_grid),
+                y=radius * np.sin(phi_grid) * np.sin(theta_grid),
+                z=radius * np.cos(phi_grid),
+                surfacecolor=values,
+                colorbar_title="P",
+            )
         )
-        return figure
+        return figure.update_scenes(aspectmode="data")
 
     raise ValueError('mode must be "spherical" or "surface".')
 
@@ -132,7 +118,7 @@ def plot_phase_function_2d(
     projection: Literal["azimuth_average", "heatmap"] = "azimuth_average",
     use_magnitude: bool = True,
     normalize: bool = False,
-) -> plt.Figure:
+) -> go.Figure:
     """
     Plot a 2D representation of the phase function.
 
@@ -155,7 +141,7 @@ def plot_phase_function_2d(
     Returns
     -------
     figure
-        Matplotlib figure containing the 2D plot.
+        Plotly figure containing the 2D plot.
 
     Notes
     -----
@@ -179,27 +165,11 @@ def plot_phase_function_2d(
         if max_value > 0:
             values = values / max_value
 
-    figure, ax = plt.subplots(1, 1)
-
     if projection == "heatmap":
-        image = ax.imshow(
-            values,
-            aspect="auto",
-            origin="lower",
-            extent=[theta.min(), theta.max(), phi.min(), phi.max()],
-        )
-        ax.set_xlabel("theta (rad)")
-        ax.set_ylabel("phi (rad)")
-        ax.set_title("Phase function heatmap P(phi, theta)")
-        figure.colorbar(image, ax=ax, label="P")
-        return figure
-
+        figure = go.Figure(go.Heatmap(x=theta, y=phi, z=values, colorbar_title="P"))
+        return figure.update_layout(xaxis_title="Theta (rad)", yaxis_title="Phi (rad)")
     if projection == "azimuth_average":
-        P_phi = np.trapezoid(values, x=theta, axis=1) / (theta.max() - theta.min())
-        ax.plot(phi, P_phi)
-        ax.set_xlabel("phi (rad)")
-        ax.set_ylabel("Azimuth averaged P(phi)")
-        ax.set_title("Azimuth averaged phase function")
-        return figure
-
+        average = np.trapezoid(values, x=theta, axis=1) / (theta.max() - theta.min())
+        figure = go.Figure(go.Scatter(x=phi, y=average))
+        return figure.update_layout(xaxis_title="Phi (rad)", yaxis_title="Azimuth averaged P")
     raise ValueError('projection must be "azimuth_average" or "heatmap".')

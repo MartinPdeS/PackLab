@@ -34,8 +34,15 @@ void visit_unordered_pairs(std::size_t count, std::size_t maximum_pairs,
     const auto prefix = [count](std::size_t first) {
         return first * (2 * count - first - 1) / 2;
     };
+    std::size_t lower = 0;
+
     for (const auto rank : ranks) {
-        std::size_t lower = 0, upper = count - 1;
+        // Sorted samples usually share a row or advance just one row.
+        if (prefix(lower + 1) <= rank)
+            ++lower;
+
+        std::size_t upper = prefix(lower + 1) > rank ? lower + 1 : count - 1;
+
         while (lower + 1 < upper) {
             const auto middle = lower + (upper - lower) / 2;
             if (prefix(middle) <= rank) lower = middle;

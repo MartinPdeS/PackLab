@@ -17,6 +17,24 @@ Start with one of these public namespaces:
 Only public classes and functions are listed below. Use the module-source link
 next to each object when implementation details are useful.
 
+Mixture and statistical workflows
+---------------------------------
+
+.. automodule:: PackLab.mixture
+   :members:
+
+.. automodule:: PackLab.monte_carlo.ensemble
+   :members:
+
+.. automodule:: PackLab.monte_carlo.reciprocal
+   :members:
+
+.. automodule:: PackLab.monte_carlo.geometry
+   :members:
+
+.. automodule:: PackLab.scattering.transport
+   :members:
+
 Radius samplers
 ---------------
 
@@ -105,6 +123,7 @@ Scattering tools
 ----------------
 
 .. automodule:: PackLab.scattering
+   :no-members:
 
 Data containers
 ~~~~~~~~~~~~~~~

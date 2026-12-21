@@ -21,9 +21,9 @@ def compute_scattering_amplitudes(
     """
     Compute far field amplitude scattering functions S1 and S2 for a set of sphere diameters.
 
-    This helper constructs a `Gaussian` source and a `Sphere` scatterer for each
-    diameter, calls `Setup.get_s1s2(...)`, and stores the resulting objects in a
-    `ScatteringDataset` container.
+    Compute amplitudes and cross sections with PyMieSim. The Simulation
+    interface uses a plane wave for intrinsic cross sections. The earlier
+    Setup interface uses the Gaussian source supported by that API.
 
     Parameters
     ----------
@@ -105,11 +105,15 @@ def compute_scattering_amplitudes(
     global Gaussian, Sphere, Setup, PolarizationState
     if Gaussian is None:
         from PyMieSim.single.scatterer import Sphere as _Sphere
-        from PyMieSim.single.source import Gaussian as _Gaussian
-        from PyMieSim.single import Setup as _Setup
+        try:
+            from PyMieSim.single import Setup as _Setup
+            from PyMieSim.single.source import Gaussian as source_type
+        except ImportError:
+            from PyMieSim.single import Simulation as _Setup
+            from PyMieSim.single.source import PlaneWave as source_type
         from PyMieSim.polarization import PolarizationState as _PolarizationState
 
-        Gaussian = _Gaussian
+        Gaussian = source_type
         Sphere = _Sphere
         Setup = _Setup
         PolarizationState = _PolarizationState
@@ -120,8 +124,11 @@ def compute_scattering_amplitudes(
         source = Gaussian(
             wavelength=wavelength,
             polarization=PolarizationState(angle=polarization),
-            optical_power=1 * ureg.watt,
-            numerical_aperture=0.3,
+            **(
+                dict(amplitude=1 * ureg.volt / ureg.meter)
+                if hasattr(Setup, "run")
+                else dict(optical_power=1 * ureg.watt, numerical_aperture=0.3)
+            ),
         )
 
         scatterer = Sphere(
@@ -138,13 +145,13 @@ def compute_scattering_amplitudes(
             S1=s1,
             S2=s2,
             k=source.wavenumber_vacuum * medium,
-            Csca=setup.get("Csca"),
+            Csca=setup.get("Csca") if hasattr(setup, "get") else setup.run("Csca").value,
             phi=polar_angles,
             diameter=diameter,
         )
 
         if plot:
-            data.plot(tight_layout=False)
+            data.plot(tight_layout=False).show()
 
         datas.append(data)
 

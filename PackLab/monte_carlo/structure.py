@@ -275,13 +275,17 @@ def empirical_structure(
         ]
     )
     h = g - 1.0
-    kernel = np.sinc(np.outer(wavenumber_values, distances_m) / np.pi)
-    transform = 4.0 * np.pi * np.trapezoid(
-        h[:, :, None, :] * (distances_m**2 * kernel)[None, None, :, :],
-        x=distances_m,
-        axis=-1,
-    )
-    H = np.sqrt(densities[:, None] * densities[None, :])[:, :, None] * transform
+    # Trapezoidal quadrature as a contraction avoids a species² × q × r array.
+    widths = np.diff(distances_m)
+    weights = (np.pad(widths, (1, 0)) + np.pad(widths, (0, 1))) / 2
+    weighted = h * (4 * np.pi * distances_m**2 * weights)
+    H = np.empty((*h.shape[:2], len(wavenumber_values)))
+    chunk = max(1, 1_000_000 // len(distances_m))
+    for start in range(0, len(wavenumber_values), chunk):
+        section = slice(start, start + chunk)
+        kernel = np.sinc(np.outer(wavenumber_values[section], distances_m) / np.pi)
+        H[:, :, section] = weighted @ kernel.T
+    H *= np.sqrt(densities[:, None] * densities[None, :])[:, :, None]
     S = H + np.eye(number_of_classes)[:, :, None]
     warnings.warn(
         "Empirical finite-configuration correlations are truncated at the sampled box range; "

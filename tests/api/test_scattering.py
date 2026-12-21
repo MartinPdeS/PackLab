@@ -114,7 +114,7 @@ def test_scattering_data_plot_returns_figure():
     )
 
     figure = data.plot()
-    assert len(figure.axes) == 1
+    assert len(figure.data) > 0
 
 
 def _dataset(phi):

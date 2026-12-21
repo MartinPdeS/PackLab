@@ -5,9 +5,7 @@
 // Discrete
 // ================================================================
 
-Discrete::Discrete(std::vector<double> _radii, std::vector<double> weights)
-: radii(std::move(_radii))
-{
+Discrete::Discrete(std::vector<double> _radii, std::vector<double> weights, bool preserve_species) : preserve_species(preserve_species), radii(std::move(_radii)) {
     number_of_bins_ = radii.size();
     if (radii.empty())
         throw std::invalid_argument("radii must not be empty.");
@@ -20,6 +18,14 @@ Discrete::Discrete(std::vector<double> _radii, std::vector<double> weights)
             throw std::invalid_argument("radii must be positive.");
 
         maximum_radius = std::max(maximum_radius, r);
+    }
+
+    if (preserve_species) {
+        auto sorted = radii;
+        std::sort(sorted.begin(), sorted.end());
+
+        if (std::adjacent_find(sorted.begin(), sorted.end()) != sorted.end())
+            throw std::invalid_argument("Discrete species require distinct radii.");
     }
 
     double weight_sum = 0.0;
@@ -65,7 +71,6 @@ Discrete::Discrete(std::vector<double> _radii, std::vector<double> weights)
     this->validate_bin_edges();
 }
 
-
 double Discrete::sample_radius(std::mt19937_64& random_generator)
 {
     std::uniform_real_distribution<double> uniform_01(0.0, 1.0);
@@ -80,10 +85,18 @@ double Discrete::sample_radius(std::mt19937_64& random_generator)
     return radii[index];
 }
 
-int Discrete::bin_index(double r) const
-{
+int Discrete::bin_index(double r) const {
     if (number_of_bins_ == 0)
         return -1;
+
+    if (preserve_species) {
+        const auto species = std::find(radii.begin(), radii.end(), r);
+
+        if (species == radii.end())
+            throw std::invalid_argument("Radius outside the discrete mixture.");
+
+        return static_cast<int>(std::distance(radii.begin(), species));
+    }
 
     auto it = std::upper_bound(bin_edges_.begin(), bin_edges_.end(), r);
     int idx = static_cast<int>(std::distance(bin_edges_.begin(), it)) - 1;
@@ -95,7 +108,6 @@ int Discrete::bin_index(double r) const
 
     return idx;
 }
-
 
 std::pair<std::vector<double>, std::vector<double>>
 Discrete::to_bins() const

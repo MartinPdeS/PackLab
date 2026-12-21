@@ -21,7 +21,7 @@ class GalleryRenderer(ExternalRenderer):
         figures, self.figures = self.figures, []
         sections = []
         for figure in figures:
-            html = pio.to_html(figure, full_html=False, include_plotlyjs=True, default_height="525px")
+            html = pio.to_html(figure, full_html=False, include_plotlyjs=False, default_height="525px")
             sections.append("\n.. raw:: html\n\n" + indent(html, "   ") + "\n")
         return "\n".join(sections)
 

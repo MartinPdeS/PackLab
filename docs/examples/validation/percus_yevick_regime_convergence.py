@@ -10,7 +10,7 @@ it does not imply that irreversible RSA is equivalent to the equilibrium
 Percus--Yevick reference.
 """
 
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 import numpy as np
 from PackLab import analytical, ureg
 
@@ -42,22 +42,9 @@ for row, fraction in enumerate(volume_fractions):
             mask = distances.magnitude > contact + 0.04
             differences.append(np.max(np.abs(automatic.g[i, j, mask] - refined.g[i, j, mask])))
         errors[row, column] = max(differences)
-        print(
-            f"volume fraction={fraction:.2f}, size ratio={ratio:.1f}: "
-            f"max change={errors[row, column]:.3g}"
-        )
+        print(f"volume fraction={fraction:.2f}, size ratio={ratio:.1f}: max change={errors[row, column]:.3g}")
 
 # %%
-figure, axis = plt.subplots()
-image = axis.imshow(errors, origin="lower", aspect="auto")
-axis.set(
-    xticks=range(len(ratios)),
-    xticklabels=ratios,
-    yticks=range(len(volume_fractions)),
-    yticklabels=volume_fractions,
-    xlabel="large/small radius",
-    ylabel="volume fraction",
-    title="Maximum change under grid refinement",
-)
-figure.colorbar(image, ax=axis, label="maximum absolute change in partial g")
-figure.tight_layout()
+figure = go.Figure(go.Heatmap(x=ratios, y=volume_fractions, z=errors, colorbar_title="Max |Δg|"))
+figure.update_layout(xaxis_title="Radius ratio", yaxis_title="Volume fraction", title="Grid refinement")
+figure.show()

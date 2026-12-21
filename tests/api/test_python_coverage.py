@@ -2,11 +2,6 @@
 
 from dataclasses import replace
 import json
-
-import matplotlib
-
-matplotlib.use("Agg")
-
 import numpy as np
 import pytest
 
@@ -82,8 +77,8 @@ def test_packing_result_properties_delegation_and_plots():
         result.plot_radius_distribution(show=False, density=False),
         result.plot_pair_correlation(show=False),
     ]
-    assert all(len(figure.axes) for figure in figures)
-    assert len(figures[0].axes[0].collections[0].get_offsets()) == 1
+    assert all(len(figure.data) for figure in figures)
+    assert len(figures[0].data[0].x) == 1
 
 
 def test_packing_3d_represents_each_sphere_and_box():
@@ -324,6 +319,8 @@ def test_scattering_model_debug_and_plot_branches(monkeypatch, capsys):
     monkeypatch.setattr(model, "Sphere", Sphere)
     monkeypatch.setattr(model, "PolarizationState", PolarizationState)
     monkeypatch.setattr(model, "Setup", Setup)
+    shown = []
+    monkeypatch.setattr("plotly.graph_objects.Figure.show", lambda figure: shown.append(figure))
     result = compute_scattering_amplitudes(
         500 * ureg.nanometer,
         [100 * ureg.nanometer],
@@ -334,4 +331,5 @@ def test_scattering_model_debug_and_plot_branches(monkeypatch, capsys):
         debug_mode=True,
     )
     assert len(result) == 1
+    assert len(shown[0].data) == 2
     assert "Diameter:" in capsys.readouterr().out

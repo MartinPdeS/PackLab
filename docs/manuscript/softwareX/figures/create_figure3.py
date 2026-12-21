@@ -10,36 +10,22 @@ panel is a separate numerical check of the analytical Fourier grid.
 from pathlib import Path
 import warnings
 
-import matplotlib.pyplot as plt
-from matplotlib.axes import Axes
-from matplotlib.lines import Line2D
+from plotly.subplots import make_subplots
+import plotly.graph_objects as go
 import numpy as np
 
 from PackLab import analytical, monte_carlo, samplers, ureg
-from manuscript_style import (
-    AXIS_LABEL_SIZE,
-    LEGEND_FONT_SIZE,
-    MANUSCRIPT_WIDTH,
-    TICK_LABEL_SIZE,
-    add_panel_label,
-    style_axes,
-)
+from manuscript_style import MANUSCRIPT_WIDTH, add_band, add_convergence, export, finish
 
-LEGEND_FONT_SIZE -= 1  # Slightly compact legend for the two-panel layout.
-AXIS_LABEL_SIZE -= 2  # Slightly compact axis labels for the two-panel layout.
 
 OUTPUT_DIRECTORY = Path(__file__).parent
 
 # Matched binary-mixture inputs.
-PARTICLE_RADII = (
-    np.array([0.5 / 1.4, 1.0 / 1.4]) * ureg.micrometer
-)  # Two hard-sphere radii shared by RSA and PY.
+PARTICLE_RADII = np.array([0.5 / 1.4, 1.0 / 1.4]) * ureg.micrometer  # Two hard-sphere radii shared by RSA and PY.
 NUMBER_FRACTIONS = np.array([0.50, 0.50])  # Equal requested counts of the two radius classes.
 VOLUME_FRACTION = 0.25  # Target total occupied volume fraction for both workflows.
 RSA_BOX_LENGTH = 30.0 * ureg.micrometer  # Side length of the periodic RSA cube.
-RSA_ENSEMBLE_SIZE = (
-    50 * 2
-)  # Independent RSA realisations used for the mean and one-standard-error band.
+RSA_ENSEMBLE_SIZE = 50 * 2  # Independent RSA realisations used for the mean and one-standard-error band.
 RSA_NUMBER_OF_BINS = 150 * 10  # Radial histogram bins used by each RSA pair-correlation estimate.
 
 # Metropolis comparison controls. Independent RSA configurations are used only
@@ -52,9 +38,7 @@ MC_NUMBER_OF_BINS = 250
 MC_MAXIMUM_PAIRS = 1_000_000
 
 # Numerical-convergence controls.
-MAXIMUM_DISTANCE = (
-    10.0 * ureg.micrometer
-)  # Largest separation included in the PY comparison and convergence test.
+MAXIMUM_DISTANCE = 10.0 * ureg.micrometer  # Largest separation included in the PY comparison and convergence test.
 NUMBER_OF_RADIAL_POINTS = 1000  # Evaluation points on the common real-space distance grid.
 SAMPLES_PER_OSCILLATION = (
     4,
@@ -199,10 +183,7 @@ def make_metropolis_estimate():
     burn_in_change = np.sqrt(np.mean((mean_g - midpoint_mean) ** 2))
     combined_standard_error = np.sqrt(midpoint_standard_error**2 + standard_error**2)
     resolved = combined_standard_error > np.finfo(float).eps
-    stability_fraction = np.mean(
-        np.abs(mean_g[resolved] - midpoint_mean[resolved])
-        <= 1.96 * combined_standard_error[resolved]
-    )
+    stability_fraction = np.mean(np.abs(mean_g[resolved] - midpoint_mean[resolved]) <= 1.96 * combined_standard_error[resolved])
     print(
         "Metropolis validation: "
         f"{MC_ENSEMBLE_SIZE} independent chains, "
@@ -279,144 +260,17 @@ def grid_convergence() -> tuple[np.ndarray, np.ndarray]:
     return np.asarray(SAMPLES_PER_OSCILLATION), np.asarray(errors)
 
 
-def plot_pair_comparisons(
-    axes: Axes,
-    *,
-    estimate,
-    completed_samples: int,
-    py_result,
-) -> None:
-    """Compare all unique RSA partial correlations with their PY references."""
-    centers = estimate.centers.to("micrometer").magnitude
-    for pair, label, colour in zip(PAIR_INDICES, PAIR_LABELS, PAIR_COLOURS, strict=True):
-        i, j = pair
-        rsa_mean = np.asarray(estimate.mean_g)[i, j]
-        rsa_standard_error = np.asarray(estimate.std_g)[i, j] / np.sqrt(completed_samples)
-        axes.plot(centers, rsa_mean, color=colour, linewidth=4.2)
-        axes.fill_between(
-            centers,
-            rsa_mean - rsa_standard_error,
-            rsa_mean + rsa_standard_error,
-            color=colour,
-            alpha=0.24,
-        )
-        axes.plot(centers, py_result.g[i, j], color="#111827", linestyle="--", linewidth=1.5)
-        contact = (PARTICLE_RADII[i] + PARTICLE_RADII[j]).to("micrometer").magnitude
-        axes.axvline(contact, color=colour, linestyle=":", linewidth=1.0)
-
-    axes.axhline(1.0, color="#94a3b8", linestyle="--", linewidth=0.9)
-    axes.set(
-        xlim=(0.0, 5.0),
-        ylim=(0.6, 2.3),
-        xlabel=r"separation $r$ (µm)",
-        ylabel=r"$g_{ij}(r)$",
-    )
-    axes.legend(
-        handles=[
-            *(
-                Line2D([], [], color=colour, linewidth=4.2, label=label)
-                for label, colour in zip(PAIR_LABELS, PAIR_COLOURS, strict=True)
-            ),
-            Line2D([], [], color="#111827", linestyle="--", linewidth=1.5, label="PY"),
-        ],
-        frameon=True,
-        fontsize=LEGEND_FONT_SIZE,
-        loc="upper right",
-        ncol=2,
-    )
-    style_axes(axes)
-
-
-def plot_metropolis_comparison(
-    axes: Axes,
-    *,
-    centers,
-    mean_g: np.ndarray,
-    standard_error: np.ndarray,
-    py_result,
-) -> None:
-    """Compare independent post-burn-in Metropolis samples with PY."""
-    center_values = centers.to("micrometer").magnitude
-    for pair, label, colour in zip(PAIR_INDICES, PAIR_LABELS, PAIR_COLOURS, strict=True):
-        i, j = pair
-        axes.plot(center_values, mean_g[i, j], color=colour, linewidth=4.2)
-        axes.fill_between(
-            center_values,
-            mean_g[i, j] - standard_error[i, j],
-            mean_g[i, j] + standard_error[i, j],
-            color=colour,
-            alpha=0.24,
-        )
-        axes.plot(
-            center_values,
-            py_result.g[i, j],
-            color="#111827",
-            linestyle="--",
-            linewidth=1.5,
-            zorder=4,
-        )
-        contact = (PARTICLE_RADII[i] + PARTICLE_RADII[j]).to("micrometer").magnitude
-        axes.axvline(contact, color=colour, linestyle=":", linewidth=1.0)
-
-    axes.axhline(1.0, color="#94a3b8", linestyle="--", linewidth=0.9)
-    axes.set(
-        xlim=(0.0, 5.0),
-        ylim=(0.6, 2.3),
-        xlabel=r"separation $r$ (µm)",
-        ylabel=r"$g_{ij}(r)$",
-    )
-    axes.legend(
-        handles=[
-            *(
-                Line2D([], [], color=colour, linewidth=4.2, label=label)
-                for label, colour in zip(PAIR_LABELS, PAIR_COLOURS, strict=True)
-            ),
-            Line2D([], [], color="#111827", linestyle="--", linewidth=1.5, label="PY"),
-        ],
-        frameon=True,
-        fontsize=LEGEND_FONT_SIZE,
-        loc="upper right",
-        ncol=2,
-    )
-    style_axes(axes)
-
-
-def plot_convergence(axes: Axes) -> None:
-    """Plot PY numerical convergence, independently of the RSA comparison."""
-    samples, errors = grid_convergence()
-    axes.semilogy(samples, errors, "o-", color="#d97706", linewidth=1.8, markersize=4.5)
-    axes.axvline(
-        WARNING_THRESHOLD, color="#b91c1c", linestyle="--", linewidth=2.0, label="warning threshold"
-    )
-    axes.axvline(
-        AUTOMATIC_GRID_DEFAULT,
-        color="#1677b8",
-        linestyle="--",
-        linewidth=2.0,
-        label="automatic default",
-    )
-    axes.set(
-        xlabel="samples per sinc-kernel oscillation",
-        ylabel=r"PY RMS difference in $g_{ij}(r)$",
-    )
-    axes.legend(frameon=True, fontsize=LEGEND_FONT_SIZE, loc="upper right")
-    axes.grid(alpha=0.18, which="both")
-    axes.tick_params(labelsize=TICK_LABEL_SIZE)
-    axes.xaxis.label.set_size(AXIS_LABEL_SIZE)
-    axes.yaxis.label.set_size(AXIS_LABEL_SIZE)
-
-
 def plot(
     *,
     show: bool = True,
     figsize: tuple[float, float] = (MANUSCRIPT_WIDTH, 6.35),
     title: str | None = DEFAULT_TITLE,
-) -> plt.Figure:
+) -> go.Figure:
     """Create the three-panel model-comparison and convergence figure.
 
     Returns
     -------
-    matplotlib.figure.Figure
+    go.Figure
         RSA--PY and Metropolis--PY comparisons with a separate PY
         wavenumber-grid convergence panel.
     """
@@ -432,57 +286,60 @@ def plot(
     ) = make_metropolis_estimate()
     mc_py_result = solve_py(mc_centers)
     mc_rms = post_contact_rms(mc_centers, mc_mean_g, mc_py_result)
-    print(
-        "Metropolis--PY post-contact RMS differences: "
-        + ", ".join(f"{label}={error:.5f}" for label, error in zip(PAIR_LABELS, mc_rms))
+    print("Metropolis--PY post-contact RMS differences: " + ", ".join(f"{label}={error:.5f}" for label, error in zip(PAIR_LABELS, mc_rms)))
+    print(f"Metropolis summary: acceptance={mc_acceptance:.3f}, burn-in RMS change={burn_in_change:.5f}, stability fraction={stability_fraction:.3f}")
+
+    figure = make_subplots(
+        rows=2,
+        cols=2,
+        specs=[[{}, {}], [{"colspan": 2}, None]],
+        subplot_titles=["(a) RSA ± SE", "(b) Metropolis ± SE", "(c) PY refinement"],
+        vertical_spacing=0.2,
     )
-    print(
-        f"Metropolis summary: acceptance={mc_acceptance:.3f}, "
-        f"burn-in RMS change={burn_in_change:.5f}, "
-        f"stability fraction={stability_fraction:.3f}"
+    for column, centers, mean, spread, reference in (
+        (
+            1,
+            estimate.centers,
+            estimate.mean_g,
+            estimate.std_g / np.sqrt(statistics.completed_samples),
+            rsa_py_result,
+        ),
+        (2, mc_centers, mc_mean_g, mc_standard_error, mc_py_result),
+    ):
+        x = centers.to("micrometer").magnitude
+        for pair, label, color in zip(PAIR_INDICES, PAIR_LABELS, PAIR_COLOURS):
+            add_band(
+                figure=figure,
+                x=x,
+                mean=mean[pair],
+                spread=spread[pair],
+                color=color,
+                label=label,
+                column=column,
+            )
+            figure.add_scatter(
+                x=x,
+                y=reference.g[pair],
+                name="PY " + label,
+                line_color=color,
+                line_dash="dash",
+                row=1,
+                col=column,
+            )
+        figure.update_xaxes(title="Separation (µm)", row=1, col=column, range=[0, MAXIMUM_DISTANCE.to("micrometer").magnitude])
+        figure.update_yaxes(title="Pair correlation", row=1, col=column)
+    samples, errors = grid_convergence()
+    add_convergence(
+        figure=figure,
+        samples=samples,
+        errors=errors,
+        row=2,
+        column=1,
+        threshold=WARNING_THRESHOLD,
+        default=AUTOMATIC_GRID_DEFAULT,
     )
-
-    figure = plt.figure(figsize=figsize, constrained_layout=True)
-    figure.set_facecolor("white")
-    grid = figure.add_gridspec(2, 2, height_ratios=(1.0, 1.05))
-    rsa_axes = figure.add_subplot(grid[0, 0])
-    metropolis_axes = figure.add_subplot(grid[0, 1])
-    convergence_axes = figure.add_subplot(grid[1, :])
-
-    plot_pair_comparisons(
-        rsa_axes,
-        estimate=estimate,
-        completed_samples=statistics.completed_samples,
-        py_result=rsa_py_result,
-    )
-    add_panel_label(rsa_axes, "(a)", x=-0.30)
-
-    plot_metropolis_comparison(
-        metropolis_axes,
-        centers=mc_centers,
-        mean_g=mc_mean_g,
-        standard_error=mc_standard_error,
-        py_result=mc_py_result,
-    )
-    add_panel_label(metropolis_axes, "(b)", x=-0.30)
-
-    plot_convergence(convergence_axes)
-    add_panel_label(convergence_axes, "(c)", x=-0.12, y_offset=20)
-    if title is not None:
-        figure.suptitle(title, fontsize=15, fontweight="bold", color="#102a43")
-    if show:
-        plt.show()
-    return figure
-
-
-def main() -> None:
-    """Write Figure 3 as editable SVG and manuscript PDF files."""
-    with plt.style.context("default"):
-        figure = plot(show=True)
-        figure.savefig(OUTPUT_DIRECTORY / "figure3_validation.png", bbox_inches="tight")
-        figure.savefig(OUTPUT_DIRECTORY / "figure3_validation.svg", bbox_inches="tight")
-        figure.savefig(OUTPUT_DIRECTORY / "figure3_validation.pdf", bbox_inches="tight")
+    return finish(figure=figure, figsize=figsize, title=title, show=show)
 
 
 if __name__ == "__main__":
-    main()
+    export(figure=plot(show=False), name="figure3_validation")

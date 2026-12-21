@@ -1,20 +1,22 @@
 from dataclasses import dataclass
+from itertools import product
 from functools import cached_property
 from functools import wraps
 import numpy as np
-import matplotlib.pyplot as plt
 import plotly.graph_objects as go
 from TypedUnit.units import Length, ureg
+from PackLab.monte_carlo.geometry import Geometry
+from PackLab.monte_carlo.reciprocal import compute_structure_factors
 
 
-def post_mpl_plot(plot_function):
+def display_plot(plot_function):
     """Return a plotting wrapper with the former ``show`` convenience option."""
 
     @wraps(plot_function)
     def wrapper(*args, show: bool = True, **kwargs):
         figure = plot_function(*args, **kwargs)
         if show:
-            plt.show()
+            figure.show()
         return figure
 
     return wrapper
@@ -328,8 +330,8 @@ class PackingResult:
         """
         return np.asarray(self.binding.pair_correlation_values)
 
-    @post_mpl_plot
-    def plot_centers(self, maximum_points: int = 10_000) -> plt.Figure:
+    @display_plot
+    def plot_centers(self, maximum_points: int = 10_000) -> go.Figure:
         """
         Plot the sphere centers in a 3D scatter plot.
 
@@ -340,49 +342,51 @@ class PackingResult:
 
         Returns
         -------
-        plt.Figure
-            The matplotlib Figure object containing the 3D scatter plot.
+        go.Figure
+            The Plotly Figure object containing the 3D scatter plot.
         """
         n = self.positions.shape[0]
-        random_generator = np.random.default_rng()
+        random_generator = np.random.default_rng(0)
 
         if n > maximum_points:
             selected = random_generator.choice(n, size=maximum_points, replace=False)
         else:
             selected = np.arange(n)
 
-        figure, axes = plt.subplots(subplot_kw={"projection": "3d"}, figsize=(8, 6))
-
         positions = self.positions
         if hasattr(positions, "to"):
             positions = positions.to("meter").magnitude
 
         lengths = (self.domain.length_x, self.domain.length_y, self.domain.length_z)
-        lengths = [
-            length.to("meter").magnitude if hasattr(length, "to") else length for length in lengths
-        ]
+        lengths = [length.to("meter").magnitude if hasattr(length, "to") else length for length in lengths]
 
-        axes.scatter(
-            positions[selected, 0],
-            positions[selected, 1],
-            positions[selected, 2],
-            s=6,
-            alpha=0.6,
+        figure = go.Figure(
+            go.Scatter3d(
+                x=positions[selected, 0],
+                y=positions[selected, 1],
+                z=positions[selected, 2],
+                mode="markers",
+                marker=dict(
+                    size=3,
+                    color=self.radii.to("meter").magnitude[selected],
+                    colorscale="Viridis",
+                    colorbar_title="Radius (m)",
+                ),
+            )
         )
-        axes.set_xlim(0, lengths[0])
-        axes.set_ylim(0, lengths[1])
-        axes.set_zlim(0, lengths[2])
-        axes.set_xlabel("x (m)")
-        axes.set_ylabel("y (m)")
-        axes.set_zlabel("z (m)")
-        axes.set_title("RSA centers (subsampled)")
-
+        figure.update_scenes(
+            aspectmode="data",
+            **{
+                f"{axis}axis": dict(title=f"{axis} (m)", range=[0, length])
+                for axis, length in zip("xyz", lengths)
+            },
+        )
         return figure
 
-    @post_mpl_plot
+    @display_plot
     def plot_radius_distribution(
         self, bins: int = 40, density: bool = True, alpha: float = 0.85
-    ) -> plt.Figure:
+    ) -> go.Figure:
         """
         Plot the distribution of sphere radii.
 
@@ -395,31 +399,42 @@ class PackingResult:
         alpha : float
             Transparency level for the histogram bars.
         """
-        radii = self.radii
-
-        figure, axes = plt.subplots()
-
-        axes.hist(radii, bins=bins, density=density, alpha=alpha)
-        axes.set_xlabel("radius")
-        axes.set_ylabel("density" if density else "count")
-        axes.set_title("Radius distribution")
-
+        values, edges = np.histogram(self.radii.to("meter").magnitude, bins=bins, density=density)
+        figure = go.Figure(
+            go.Bar(x=(edges[:-1] + edges[1:]) / 2, width=np.diff(edges), y=values, opacity=alpha)
+        )
+        figure.update_layout(xaxis_title="Radius (m)", yaxis_title="Density (1/m)" if density else "Count")
         return figure
 
-    def plot_packing(self, *, show: bool = True) -> go.Figure:
+    @cached_property
+    def geometry(self):
+        """Return periodic spatial observables for this snapshot."""
+        return Geometry(packing=self)
+
+    def compute_structure_factors(self, **options):
+        """Compute direct, FFT or radial structure factors on this snapshot."""
+        return compute_structure_factors(packing=self, **options)
+
+    def plot_packing(
+        self, *, show: bool = True, periodic_images=False, color_by="radius", contact_gap=None
+    ) -> go.Figure:
         """Show all spheres and the simulation box in an interactive 3D view.
 
         Parameters
         ----------
         show : bool, default=True
             Open the Plotly figure after constructing it.
+        periodic_images : bool, default=False
+            Include image spheres intersecting the periodic box.
+        color_by : {"radius", "species", "coordination"}
+            Choose the value shown on the color scale.
+        contact_gap : length, optional
+            Draw contacts within this surface separation. Required for coordination.
 
         Returns
         -------
         plotly.graph_objects.Figure
             A figure in micrometres, with sphere radii represented geometrically.
-            Spheres are shown whole at their stored centres; periodic images are
-            not drawn, so particles at a periodic boundary can extend outside the box.
 
         Notes
         -----
@@ -431,15 +446,39 @@ class PackingResult:
         positions = np.asarray(
             positions.to("micrometer").magnitude if hasattr(positions, "to") else positions * 1e6
         )
-        radii = np.asarray(
-            radii.to("micrometer").magnitude if hasattr(radii, "to") else radii * 1e6
-        )
+        radii = np.asarray(radii.to("micrometer").magnitude if hasattr(radii, "to") else radii * 1e6)
         lengths = np.asarray(
             [
                 length.to("micrometer").magnitude if hasattr(length, "to") else length * 1e6
                 for length in (self.domain.length_x, self.domain.length_y, self.domain.length_z)
             ]
         )
+        if self.domain.use_periodic_boundaries:
+            positions = positions % lengths
+        if color_by == "radius":
+            colors = radii
+        elif color_by == "species":
+            colors = np.asarray(self.sphere_configuration.classes_index)
+        elif color_by == "coordination" and contact_gap is not None:
+            colors = self.geometry.coordination(gap=contact_gap)
+        else:
+            raise ValueError("Choose radius, species, or coordination with contact_gap.")
+        figure = go.Figure()
+        if contact_gap is not None:
+            pairs = self.geometry.contacts(gap=contact_gap)
+            delta = positions[pairs[:, 1]] - positions[pairs[:, 0]]
+            end = positions[pairs[:, 0]] + delta - lengths * np.rint(delta / lengths)
+            edges = np.stack((positions[pairs[:, 0]], end, np.full_like(end, np.nan)), axis=1).reshape(-1, 3)
+            figure.add_scatter3d(x=edges[:, 0], y=edges[:, 1], z=edges[:, 2], mode="lines", name="Contacts")
+        if periodic_images:
+            if not self.domain.use_periodic_boundaries:
+                raise ValueError("Periodic images require a periodic domain.")
+            copies = []
+            for shift in product((-1, 0, 1), repeat=3):
+                shifted = positions + lengths * shift
+                mask = np.linalg.norm(shifted - np.clip(shifted, 0, lengths), axis=1) <= radii
+                copies.append((shifted[mask], radii[mask], colors[mask]))
+            positions, radii, colors = (np.concatenate(items) for items in zip(*copies))
         longitude = np.linspace(0, 2 * np.pi, 13)[:-1]
         latitude = np.linspace(0, np.pi, 9)
         theta, phi = np.meshgrid(longitude, latitude)
@@ -467,7 +506,6 @@ class PackingResult:
         triangles = (
             triangles[None, :, :] + np.arange(len(radii))[:, None, None] * vertices_per_sphere
         ).reshape(-1, 3)
-        figure = go.Figure()
         if len(radii):
             figure.add_trace(
                 go.Mesh3d(
@@ -477,8 +515,10 @@ class PackingResult:
                     i=triangles[:, 0],
                     j=triangles[:, 1],
                     k=triangles[:, 2],
-                    color="#2583b8",
-                    opacity=1.0,
+                    intensity=np.repeat(colors, vertices_per_sphere),
+                    colorscale="Viridis",
+                    colorbar_title="Radius (µm)" if color_by == "radius" else color_by,
+                    opacity=1.0 if contact_gap is None else 0.45,
                     flatshading=False,
                     lighting=dict(ambient=0.55, diffuse=0.8, specular=0.25),
                     hoverinfo="skip",
@@ -505,9 +545,7 @@ class PackingResult:
             )
         )
         figure.update_layout(
-            scene=dict(
-                xaxis_title="x (µm)", yaxis_title="y (µm)", zaxis_title="z (µm)", aspectmode="data"
-            ),
+            scene=dict(xaxis_title="x (µm)", yaxis_title="y (µm)", zaxis_title="z (µm)", aspectmode="data"),
             margin=dict(l=0, r=0, t=35, b=0),
             title=f"Packing: {len(radii)} spheres",
         )
@@ -515,13 +553,12 @@ class PackingResult:
             figure.show()
         return figure
 
-    @post_mpl_plot
+    @display_plot
     def plot_pair_correlation(
         self, n_bins: int = 80, maximum_pairs: int = 300_000, random_seed: int = 0
-    ) -> plt.Figure:
+    ) -> go.Figure:
         """
-        Plot the partial pair correlation functions g_ij(r) obtained from the RSA
-        configuration, overlaying all (i, j) curves on a single axis.
+        Plot each distinct partial pair correlation g_ij(r) on a common axis.
 
         Parameters
         ----------
@@ -535,49 +572,21 @@ class PackingResult:
 
         Returns
         -------
-        matplotlib.figure.Figure
+        go.Figure
             Figure containing the overlaid plot of all g_ij(r) curves.
         """
-        # Call C++ to compute (centers, g_ij)
         centers, g_matrix = self.binding.compute_partial_pair_correlations(
             n_bins=n_bins,
             maximum_pairs=maximum_pairs,
             random_seed=random_seed,
         )
 
-        centers = np.asarray(centers)
         g_matrix = np.asarray(g_matrix)  # shape (K, K, bins)
         K = g_matrix.shape[0]
 
-        figure, ax = plt.subplots(1, 1)
-
+        figure = go.Figure()
         for i in range(K):
-            for j in range(K):
-                gij = g_matrix[i, j]
-                ax.plot(
-                    centers,
-                    gij,
-                    linewidth=1.3,
-                    alpha=0.9,
-                    label=f"g[{i},{j}](r)",
-                )
-
-        ax.set_xlabel("r")
-        ax.set_ylabel("g_ij(r)")
-        ax.grid(alpha=0.2)
-
-        ax.set_title(
-            f"Partial pair correlation functions g_ij(r), "
-            f"K={K}, periodic={self.domain.use_periodic_boundaries}",
-            fontsize=12,
-            weight="bold",
-        )
-
-        # Legend can get large when K grows, so keep it compact
-        ax.legend(
-            fontsize=8,
-            ncol=min(K * K, 4),
-            frameon=False,
-        )
-
+            for j in range(i, K):
+                figure.add_scatter(x=centers, y=g_matrix[i, j], mode="lines", name=f"g[{i},{j}]")
+        figure.update_layout(xaxis_title="Separation (m)", yaxis_title="Partial pair correlation")
         return figure

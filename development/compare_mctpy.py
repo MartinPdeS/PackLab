@@ -17,12 +17,11 @@ in micrometres, and wavenumbers in micrometre**-1. See
 regeneration command.
 """
 
-
 import argparse
 from dataclasses import dataclass
 from pathlib import Path
 
-import matplotlib.pyplot as plt
+from plotly.subplots import make_subplots
 import numpy as np
 
 import PackLab
@@ -45,14 +44,7 @@ MIXTURES = (
     Mixture("ternary", (0.30, 0.50, 0.80), (0.50, 0.30, 0.20), 0.30),
 )
 
-REFERENCE_DATA_PATH = (
-    Path(__file__).parents[1]
-    / "docs"
-    / "manuscript"
-    / "softwareX"
-    / "data"
-    / "mctpy_0_0_2_structure_factors.csv"
-)
+REFERENCE_DATA_PATH = Path(__file__).parents[1] / "docs" / "manuscript" / "softwareX" / "data" / "mctpy_0_0_2_structure_factors.csv"
 
 
 def partial_number_densities(mixture: Mixture) -> np.ndarray:
@@ -63,9 +55,7 @@ def partial_number_densities(mixture: Mixture) -> np.ndarray:
     return fractions * mixture.volume_fraction / mean_particle_volume
 
 
-def packlab_structure_factor(
-    mixture: Mixture, wavenumber_um_inverse: np.ndarray
-) -> tuple[np.ndarray, np.ndarray]:
+def packlab_structure_factor(mixture: Mixture, wavenumber_um_inverse: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """Return PackLab densities and partial structure factors."""
     radii = np.asarray(mixture.radii_um) * ureg.micrometer
     density_values = partial_number_densities(mixture)
@@ -109,10 +99,7 @@ def load_mctpy_structure_factor(
         for column in range(row, species_count):
             component = selected[(selected["row"] == row) & (selected["column"] == column)]
             if component.size != wavenumber.size:
-                raise RuntimeError(
-                    f"Reference component ({row}, {column}) for {mixture.name} "
-                    f"contains {component.size} rows; expected {wavenumber.size}."
-                )
+                raise RuntimeError(f"Reference component ({row}, {column}) for {mixture.name} contains {component.size} rows; expected {wavenumber.size}.")
             order = np.argsort(component["wavenumber_um_inverse"])
             values = component["S_ij"][order]
             structure_factor[row, column] = values
@@ -129,10 +116,7 @@ def compare_mixture(mixture: Mixture) -> tuple[np.ndarray, np.ndarray, np.ndarra
     _, packlab = packlab_structure_factor(mixture, wavenumber)
 
     if packlab.shape != mctpy.shape:
-        raise RuntimeError(
-            f"Unexpected array shapes for {mixture.name}: "
-            f"PackLab {packlab.shape}, mctpy {mctpy.shape}."
-        )
+        raise RuntimeError(f"Unexpected array shapes for {mixture.name}: PackLab {packlab.shape}, mctpy {mctpy.shape}.")
 
     difference = packlab - mctpy
     maximum_absolute = float(np.max(np.abs(difference)))
@@ -149,52 +133,26 @@ def plot_comparison(
 ) -> None:
     """Save one curve-and-residual comparison figure."""
     species_count = packlab.shape[0]
-    figure, (curve_axis, residual_axis) = plt.subplots(
-        2,
-        1,
-        figsize=(7.0, 6.0),
-        sharex=True,
-        gridspec_kw={"height_ratios": (3, 1)},
-        constrained_layout=True,
-    )
-
+    figure = make_subplots(rows=2, cols=1, shared_xaxes=True, row_heights=[0.75, 0.25])
     for row in range(species_count):
         for column in range(row, species_count):
-            label = rf"$S_{{{row + 1}{column + 1}}}$"
-            (line,) = curve_axis.plot(
-                wavenumber_um_inverse,
-                packlab[row, column],
-                label=f"PackLab {label}",
+            label = f"S{row + 1}{column + 1}"
+            figure.add_scatter(x=wavenumber_um_inverse, y=packlab[row, column], name="PackLab " + label, row=1, col=1)
+            figure.add_scatter(
+                x=wavenumber_um_inverse,
+                y=mctpy[row, column],
+                name="mctpy " + label,
+                line_dash="dash",
+                row=1,
+                col=1,
             )
-            curve_axis.plot(
-                wavenumber_um_inverse,
-                mctpy[row, column],
-                "--",
-                color=line.get_color(),
-                label=f"mctpy {label}",
-            )
-            residual_axis.plot(
-                wavenumber_um_inverse,
-                packlab[row, column] - mctpy[row, column],
-                color=line.get_color(),
-                label=label,
-            )
-
-    curve_axis.set_title(
-        f"{mixture.name.capitalize()} PY structure-factor comparison "
-        f"($\\phi={mixture.volume_fraction:.2f}$)"
-    )
-    curve_axis.set_ylabel(r"$S_{ij}(k)$")
-    curve_axis.legend(ncol=2, fontsize="small")
-    curve_axis.grid(alpha=0.2)
-    residual_axis.axhline(0.0, color="black", linewidth=0.8)
-    residual_axis.set_xlabel(r"Wavenumber $k$ ($\mathrm{\mu m}^{-1}$)")
-    residual_axis.set_ylabel("Difference")
-    residual_axis.grid(alpha=0.2)
-
+            figure.add_scatter(x=wavenumber_um_inverse, y=packlab[row, column] - mctpy[row, column], name=label, row=2, col=1)
+    figure.update_layout(title=f"{mixture.name.capitalize()} PY comparison at φ={mixture.volume_fraction:.2f}")
+    figure.update_yaxes(title="Partial S", row=1, col=1)
+    figure.update_yaxes(title="Difference", row=2, col=1)
+    figure.update_xaxes(title="Wavenumber (µm⁻¹)", row=2, col=1)
     output_directory.mkdir(parents=True, exist_ok=True)
-    figure.savefig(output_directory / f"mctpy_{mixture.name}.png", dpi=180)
-    plt.close(figure)
+    figure.write_image(output_directory / f"mctpy_{mixture.name}.png", scale=2)
 
 
 def parse_arguments() -> argparse.Namespace:
@@ -223,13 +181,8 @@ def main() -> None:
     print("mixture       species    max |delta S|       RMS delta S")
     print("----------------------------------------------------------")
     for mixture in MIXTURES:
-        wavenumber, packlab, mctpy_values, maximum_absolute, root_mean_square = compare_mixture(
-            mixture
-        )
-        print(
-            f"{mixture.name:<13} {packlab.shape[0]:>3d}       "
-            f"{maximum_absolute:>12.5e}    {root_mean_square:>12.5e}"
-        )
+        wavenumber, packlab, mctpy_values, maximum_absolute, root_mean_square = compare_mixture(mixture)
+        print(f"{mixture.name:<13} {packlab.shape[0]:>3d}       {maximum_absolute:>12.5e}    {root_mean_square:>12.5e}")
         plot_comparison(
             mixture,
             wavenumber,
@@ -241,9 +194,7 @@ def main() -> None:
 
     print(f"\nFigures written to {arguments.output_directory.resolve()}")
     if failed:
-        raise SystemExit(
-            f"At least one comparison exceeded the absolute tolerance {arguments.tolerance:.5e}."
-        )
+        raise SystemExit(f"At least one comparison exceeded the absolute tolerance {arguments.tolerance:.5e}.")
 
 
 if __name__ == "__main__":

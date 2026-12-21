@@ -4,9 +4,8 @@
 from dataclasses import dataclass
 from statistics import NormalDist
 from typing import Any, Callable
-
 import numpy as np
-
+from scipy.signal import correlate
 from PackLab.units import ureg
 
 
@@ -49,7 +48,7 @@ def _autocorrelation_time(values: np.ndarray) -> float | None:
     variance = np.dot(centered, centered) / values.size
     if variance == 0.0:
         return None
-    correlations = np.correlate(centered, centered, mode="full")[values.size - 1 :] / (
+    correlations = correlate(centered, centered, mode="full", method="auto")[values.size - 1 :] / (
         variance * np.arange(values.size, 0, -1)
     )
     tau = 0.5

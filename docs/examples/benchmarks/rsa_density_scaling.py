@@ -9,7 +9,7 @@ Timings depend on the machine, build, and random seeds. RSA is irreversible.
 """
 
 from time import perf_counter
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 import numpy as np
 from PackLab import monte_carlo, samplers, ureg
 
@@ -38,10 +38,9 @@ for target in targets:
     timings.append(np.median(runs))
 
 # %%
-figure, axis = plt.subplots()
-axis.plot(targets, timings, "o-")
-axis.set(
-    xlabel="target packing fraction", ylabel="median wall time (s)", title="RSA insertion cost"
-)
-axis.grid(alpha=0.2)
-figure.tight_layout()
+figure = go.Figure()
+figure.add_scatter(x=targets, y=timings, mode="lines+markers", name=None)
+figure.update_layout(xaxis_title="target packing fraction")
+figure.update_layout(yaxis_title="median wall time (s)")
+figure.update_layout(title="RSA insertion cost")
+figure.show()

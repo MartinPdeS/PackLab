@@ -11,7 +11,7 @@ This is a *numerical* convergence check for Percus--Yevick, not a claim that
 RSA converges to Percus--Yevick. RSA and Percus--Yevick remain distinct models.
 """
 
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 import numpy as np
 
 from PackLab import analytical, ureg
@@ -60,27 +60,31 @@ print(f"Refined grid:   {len(refined.wavenumber)} wavenumber points")
 # is sufficiently resolved for this radial range. If it is not, decrease
 # ``radial_resolution`` or increase ``samples_per_oscillation``.
 
-figure, (curves_axis, error_axis) = plt.subplots(1, 2, figsize=(11, 4))
+curves = go.Figure()
+errors = go.Figure()
 
 for i, j in ((0, 0), (0, 1), (1, 1)):
     label = rf"$g_{{{i}{j}}}$"
-    _ = curves_axis.plot(distances, automatic.g[i, j], label=f"auto {label}")
-    _ = curves_axis.plot(distances, refined.g[i, j], "--", color="black", alpha=0.65)
-    _ = error_axis.semilogy(
-        distances,
-        np.maximum(np.abs(automatic.g[i, j] - refined.g[i, j]), 1e-12),
-        label=label,
+    curves.add_scatter(
+        x=distances.to("micrometer").magnitude, y=automatic.g[i, j], mode="lines", name=f"auto {label}"
     )
+    curves.add_scatter(
+        x=distances.to("micrometer").magnitude, y=refined.g[i, j], mode="lines", name=None, line_dash="dash"
+    )
+    errors.add_scatter(
+        x=distances.to("micrometer").magnitude,
+        y=np.maximum(np.abs(automatic.g[i, j] - refined.g[i, j]), 1e-12),
+        mode="lines",
+        name=label,
+    )
+    errors.update_yaxes(type="log")
 
-curves_axis.set_title("Automatic grid (colour) and refined grid (dashed)")
-curves_axis.set_xlabel("separation $r$ [$\\mu$m]")
-curves_axis.set_ylabel(r"$g_{ij}(r)$")
-_ = curves_axis.legend()
-curves_axis.grid(alpha=0.2)
+curves.update_layout(title="Automatic grid (colour) and refined grid (dashed)")
+curves.update_layout(xaxis_title="separation $r$ [$\\mu$m]")
+curves.update_layout(yaxis_title="$g_{ij}(r)$")
 
-error_axis.set_title("Absolute change after grid refinement")
-error_axis.set_xlabel("separation $r$ [$\\mu$m]")
-error_axis.set_ylabel(r"$|g_{ij}^{auto} - g_{ij}^{refined}|$")
-_ = error_axis.legend()
-error_axis.grid(alpha=0.2)
-figure.tight_layout()
+errors.update_layout(title="Absolute change after grid refinement")
+errors.update_layout(xaxis_title="separation $r$ [$\\mu$m]")
+errors.update_layout(yaxis_title="$|g_{ij}^{auto} - g_{ij}^{refined}|$")
+curves.show()
+errors.show()

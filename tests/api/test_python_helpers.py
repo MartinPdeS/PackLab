@@ -1,8 +1,5 @@
 """Coverage for validation and plotting helpers implemented in Python."""
 
-import matplotlib
-
-matplotlib.use("Agg")
 
 import numpy as np
 import pytest
@@ -86,20 +83,20 @@ def test_phase_function_plot_helpers_support_both_layouts_and_modes():
         _coerce_phase_function_axes(np.zeros((4, 4)), phi, theta)
 
     figure_3d = plot_phase_function_3d(phi, theta, values, mode="surface", normalize=False)
-    assert figure_3d.axes[0].get_zlabel() == "P"
+    assert figure_3d.layout.scene.zaxis.title.text == "P"
     figure_spherical = plot_phase_function_3d(
         phi, theta, values.T, mode="spherical", use_magnitude=False
     )
-    assert figure_spherical.axes[0].get_title().startswith("Phase function mapped")
+    assert figure_spherical.layout.scene.aspectmode == "data"
 
     figure_average = plot_phase_function_2d(
         phi, theta, values.T, projection="azimuth_average", normalize=True
     )
-    assert len(figure_average.axes[0].lines) == 1
+    assert len(figure_average.data) == 1
     figure_heatmap = plot_phase_function_2d(
         phi, theta, values, projection="heatmap", use_magnitude=False
     )
-    assert len(figure_heatmap.axes[0].images) == 1
+    assert len(figure_heatmap.data) == 1
 
     with pytest.raises(ValueError, match='projection must be'):
         plot_phase_function_2d(phi, theta, values, projection="invalid")

@@ -8,7 +8,7 @@ neighbour shell becomes more pronounced.  Each curve is an independent
 Percus--Yevick calculation; it is not an RSA packing trajectory.
 """
 
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 import numpy as np
 
 from PackLab import analytical, ureg
@@ -23,7 +23,7 @@ distances = np.linspace(0.0, 1.2, 240) * ureg.micrometer
 volume_fractions = (0.05, 0.20, 0.40)
 
 # %%
-figure, axis = plt.subplots(figsize=(6.5, 4))
+figure = go.Figure()
 for volume_fraction in volume_fractions:
     domain = analytical.PercusYevickDomain(
         size=50 * ureg.micrometer,
@@ -36,18 +36,15 @@ for volume_fraction in volume_fractions:
         radii=domain.radii,
         wavenumber="auto",
     ).compute(distances)
-    _ = axis.plot(
-        distances.to("micrometer").magnitude,
-        result.g[0, 0],
-        label=rf"$\phi={volume_fraction:.2f}$",
+    figure.add_scatter(
+        x=distances.to("micrometer").magnitude,
+        y=result.g[0, 0],
+        mode="lines",
+        name=f"$\\phi={volume_fraction:.2f}$",
     )
 
-_ = axis.axvline(2 * radius.to("micrometer").magnitude, color="0.5", linestyle="--")
-_ = axis.set(
-    xlabel=r"separation $r$ ($\mu$m)",
-    ylabel=r"pair correlation $g(r)$",
-    title="Monodisperse Percus--Yevick hard-sphere fluid",
-)
-_ = axis.legend(title="volume fraction")
-axis.grid(alpha=0.2)
-figure.tight_layout()
+figure.add_vline(x=2 * radius.to("micrometer").magnitude)
+figure.update_layout(xaxis_title="separation $r$ ($\\mu$m)")
+figure.update_layout(yaxis_title="pair correlation $g(r)$")
+figure.update_layout(title="Monodisperse Percus--Yevick hard-sphere fluid")
+figure.show()

@@ -1,40 +1,53 @@
-"""Shared physical dimensions and typography for manuscript figures."""
+"""Shared publication formatting for Plotly manuscript panels."""
 
-from matplotlib.axes import Axes
+from pathlib import Path
 
-
-# The article's 6.5-inch text block scales these 130%-width source figures
-# down on inclusion. Typography is deliberately 150% larger at the source,
-# yielding a modest, consistent increase in the printed figures.
 MANUSCRIPT_WIDTH = 8.45
-AXIS_LABEL_SIZE = 15
-TICK_LABEL_SIZE = 12
-LEGEND_FONT_SIZE = 10.5
-PANEL_LABEL_SIZE = 21
 
 
-def style_axes(axes: Axes, *, grid: bool = True) -> None:
-    """Apply the shared manuscript typography to an axes."""
-    if grid:
-        axes.grid(alpha=0.18)
-    axes.tick_params(labelsize=TICK_LABEL_SIZE)
-    axes.xaxis.label.set_size(AXIS_LABEL_SIZE)
-    axes.yaxis.label.set_size(AXIS_LABEL_SIZE)
-
-
-def add_panel_label(axes: Axes, label: str, *, x: float = -0.20, y_offset: float = 6) -> None:
-    """Place a bold panel label just outside the upper-left axes corner."""
-    axes.annotate(
-        label,
-        xy=(x, 1.00),
-        xycoords="axes fraction",
-        xytext=(0, y_offset),
-        textcoords="offset points",
-        fontsize=PANEL_LABEL_SIZE,
-        fontweight="bold",
-        va="bottom",
-        ha="left",
-        color="#102a43",
-        annotation_clip=False,
-        zorder=10,
+def finish(*, figure, figsize, title, show):
+    """Apply common dimensions in inches and optionally display the figure."""
+    figure.update_layout(
+        template="plotly_white",
+        width=int(130 * figsize[0]),
+        height=int(130 * figsize[1]),
+        title=title,
+        legend=dict(orientation="h", y=-0.18),
+        font=dict(size=14, color="#102a43"),
     )
+    if show:
+        figure.show()
+    return figure
+
+
+def export(*, figure, name):
+    """Export manuscript assets without opening a browser."""
+    for extension in ("svg", "png", "pdf"):
+        figure.write_image(Path(__file__).parent / f"{name}.{extension}", scale=2 if extension == "png" else 1)
+
+
+def add_band(*, figure, x, mean, spread, label, color, column):
+    """Draw a pointwise uncertainty band, labelled with its statistical meaning."""
+    figure.add_scatter(x=x, y=mean - spread, mode="lines", line_width=0, showlegend=False, row=1, col=column)
+    figure.add_scatter(
+        x=x,
+        y=mean + spread,
+        mode="lines",
+        line_width=0,
+        fill="tonexty",
+        line_color=color,
+        opacity=0.2,
+        showlegend=False,
+        row=1,
+        col=column,
+    )
+    figure.add_scatter(x=x, y=mean, name=label, line_color=color, mode="lines", row=1, col=column)
+
+
+def add_convergence(*, figure, samples, errors, row, column, threshold, default):
+    """Plot grid convergence with the warning and default sampling levels."""
+    figure.add_scatter(x=samples, y=errors, mode="lines+markers", name="RMS", row=row, col=column)
+    for value, color, label in ((threshold, "#b91c1c", "Warning"), (default, "#1677b8", "Default")):
+        figure.add_vline(x=value, line_color=color, line_dash="dash", annotation_text=label, row=row, col=column)
+    figure.update_xaxes(title="Samples per oscillation", row=row, col=column)
+    figure.update_yaxes(title="RMS difference", type="log", row=row, col=column)

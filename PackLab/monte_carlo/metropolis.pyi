@@ -23,6 +23,7 @@ class MetropolisStatistics:
 
 
 class MetropolisSimulator:
+    options: MetropolisOptions
     def __init__(
         self,
         domain: PackingDomain,

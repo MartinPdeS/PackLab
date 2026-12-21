@@ -86,8 +86,15 @@ static std::shared_ptr<SphereConfiguration> configuration_from_arrays(
     return configuration;
 }
 
-py::object run_and_wrap(Simulator &self) {
-    auto cpp_result = self.run(); // whatever your C++ returns
+py::object run_and_wrap(Simulator &self, bool independent) {
+    auto cpp_result = [&]() {
+        if (independent) {
+            py::gil_scoped_release release;
+            return self.run();
+        }
+
+        return self.run();
+    }();
 
     py::object ResultClass = py::module_::import("PackLab.monte_carlo.results").attr("PackingResult");
 
@@ -325,42 +332,32 @@ Notes
 -----
 Call :meth:`run` to generate a :class:`PackingResult`.
 )doc")
-        .def(
-            py::init<std::shared_ptr<MCDomain>, std::shared_ptr<RadiusSampler>, std::shared_ptr<Options>>(),
-            py::arg("domain"),
-            py::arg("radius_sampler"),
-            py::arg("options")
+        .def_static(
+            "from_mixture",
+            [](py::object mixture, py::kwargs kwargs) { return mixture.attr("rsa")(**kwargs); },
+            py::kw_only(),
+            py::arg("mixture"),
+            "Build an RSA simulation using the mixture as the proposal law."
         )
         .def(
-            "reset",
-            &Simulator::reset,
-            "Reset the simulation to its initial state."
+            "_realization",
+            [](const Simulator &self, std::uint64_t seed) {
+                auto options = std::make_shared<Options>(*self.get_options());
+                options->random_seed = seed;
+                Simulator replica(std::make_shared<MCDomain>(*self.domain), self.get_sampler(), options);
+                return run_and_wrap(replica, true);
+            },
+            "Run a seeded independent replica without advancing this simulator."
         )
+        .def(py::init<std::shared_ptr<MCDomain>, std::shared_ptr<RadiusSampler>, std::shared_ptr<Options>>(), py::arg("domain"), py::arg("radius_sampler"), py::arg("options"))
+        .def("reset", &Simulator::reset, "Reset the simulation to its initial state.")
         .def(
             "run",
-            &run_and_wrap,
+            [](Simulator &self) { return run_and_wrap(self, false); },
             "Run the simulation and return a PackingResult."
         )
-        .def(
-            "_cpp_attempt_single_insertion",
-            &Simulator::attempt_single_insertion,
-            "Attempt to insert a single sphere into the simulation."
-        )
-        .def_readonly(
-            "_cpp_statistics",
-            &Simulator::statistics,
-            py::return_value_policy::reference_internal,
-            "Simulation statistics"
-        )
-        .def_readonly(
-            "sphere_configuration",
-            &Simulator::sphere_configuration,
-            py::return_value_policy::reference_internal,
-            "Current sphere configuration"
-        )
-        .def("__repr__", [](const Simulator&) {
-            return "<RSASimulator>";
-        });
-
-
+        .def("_cpp_attempt_single_insertion", &Simulator::attempt_single_insertion, "Attempt to insert a single sphere into the simulation.")
+        .def_readonly("_cpp_statistics", &Simulator::statistics, py::return_value_policy::reference_internal, "Simulation statistics")
+        .def_readonly("sphere_configuration", &Simulator::sphere_configuration, py::return_value_policy::reference_internal, "Current sphere configuration")
+        .def("__repr__", [](const Simulator &) { return "<RSASimulator>"; });
 }

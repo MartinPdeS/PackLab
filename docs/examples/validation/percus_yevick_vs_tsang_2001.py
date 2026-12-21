@@ -16,8 +16,7 @@ high-precision error benchmark.
 import os
 from pathlib import Path
 
-import matplotlib.pyplot as plt
-from matplotlib.lines import Line2D
+import plotly.graph_objects as go
 import numpy as np
 
 from PackLab import analytical, ureg
@@ -31,13 +30,7 @@ if "PACKLAB_DOCS_ROOT" in os.environ:
     docs_root = Path(os.environ["PACKLAB_DOCS_ROOT"])
 else:
     docs_root = Path(__file__).resolve().parents[2]
-data_path = (
-    docs_root
-    / "manuscript"
-    / "softwareX"
-    / "data"
-    / "tsang_2001_figure_8_3_4_digitized.csv"
-)
+data_path = docs_root / "manuscript" / "softwareX" / "data" / "tsang_2001_figure_8_3_4_digitized.csv"
 digitized = np.genfromtxt(data_path, delimiter=",", names=True, dtype=None, encoding="utf-8")
 
 
@@ -50,7 +43,7 @@ partial_volume_fractions = np.array([0.2, 0.1])
 
 # The book reports partial *volume* fractions. Convert them to the number
 # fractions required by the mixture solver, n_i proportional to f_i/a_i^3.
-number_fractions = partial_volume_fractions / radii.to("micrometer").magnitude**3
+number_fractions = partial_volume_fractions / radii.to("micrometer").magnitude ** 3
 number_fractions /= number_fractions.sum()
 
 domain = analytical.PercusYevickDomain(
@@ -71,7 +64,7 @@ result = analytical.PercusYevickSolver(
 # Compare all three partial correlations
 # --------------------------------------
 
-figure, axis = plt.subplots(figsize=(8, 4.5))
+figure = go.Figure()
 curves = (
     (r"$g_{11}$", "g11", (0, 0), "C0", "-.", "^"),
     (r"$g_{12}$", "g12", (0, 1), "C1", "--", "s"),
@@ -79,46 +72,16 @@ curves = (
 )
 
 for label, component_pair, indices, colour, line_style, marker in curves:
-    _ = axis.plot(
-        reduced_separation,
-        result.g[indices],
-        color=colour,
-        linestyle=line_style,
-        linewidth=2,
-    )
+    figure.add_scatter(x=reduced_separation, y=result.g[indices], mode="lines", name="PackLab " + label)
     reference = digitized[digitized["component_pair"] == component_pair]
-    _ = axis.plot(
-        reference["reduced_separation"],
-        reference["g_ij"],
-        linestyle="none",
-        marker=marker,
-        markersize=4.5,
-        markerfacecolor="white",
-        markeredgecolor="black",
-        markeredgewidth=0.9,
+    figure.add_scatter(
+        x=reference["reduced_separation"], y=reference["g_ij"], mode="markers", name="Tsang " + label
     )
 
-_ = axis.axhline(1.0, color="0.65", linestyle=":", linewidth=1)
-_ = axis.set(
-    xlim=(0.0, 5.0),
-    ylim=(0.0, 3.5),
-    xlabel=r"reduced separation $r/(2a_1)$",
-    ylabel=r"partial correlation $g_{ij}(r)$",
-    title="PackLab and digitised Tsang et al. PY reference",
-)
-axis.grid(alpha=0.2)
-_ = axis.legend(
-    handles=[
-        Line2D([], [], color=colour, linestyle=line_style, label=f"PackLab {label}")
-        for label, _, _, colour, line_style, _ in curves
-    ]
-    + [
-        Line2D(
-            [], [], color="black", linestyle="none", marker="o", markerfacecolor="white",
-            label="digitised Tsang PY",
-        )
-    ],
-    ncol=2,
-)
-figure.tight_layout()
-plt.show()
+figure.add_hline(y=1.0)
+figure.update_layout(xaxis_range=(0.0, 5.0))
+figure.update_layout(yaxis_range=(0.0, 3.5))
+figure.update_layout(xaxis_title="reduced separation $r/(2a_1)$")
+figure.update_layout(yaxis_title="partial correlation $g_{ij}(r)$")
+figure.update_layout(title="PackLab and digitised Tsang et al. PY reference")
+figure.show()

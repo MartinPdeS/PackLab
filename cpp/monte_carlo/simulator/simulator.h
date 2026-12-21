@@ -41,6 +41,10 @@ public:
     */
     Result run();
 
+    [[nodiscard]] std::shared_ptr<RadiusSampler> get_sampler() const {
+        return radius_sampler;
+    }
+
     [[nodiscard]] const char *stop_reason() const;
 
     [[nodiscard]] std::pair<std::vector<double>, std::vector<double>> requested_composition() const;

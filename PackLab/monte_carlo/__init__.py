@@ -12,3 +12,6 @@ from PackLab.monte_carlo.results import PackingComposition, PackingResult  # noq
 from PackLab.monte_carlo.persistence import LoadedPackingConfiguration, load_packing, save_packing  # noqa: F401
 from PackLab.monte_carlo.diagnostics import MetropolisDiagnosticReport, run_metropolis_diagnostics  # noqa: F401
 from PackLab.monte_carlo.structure import EmpiricalStructure, StructureFactorDiagnostics, empirical_structure  # noqa: F401
+from PackLab.monte_carlo.ensemble import Ensemble, EnsembleResult, Estimate, sample_chain  # noqa: F401
+from PackLab.monte_carlo.geometry import Geometry, plot_trajectory  # noqa: F401
+from PackLab.monte_carlo.reciprocal import ReciprocalModes, compute_structure_factors  # noqa: F401

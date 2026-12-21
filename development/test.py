@@ -1,7 +1,6 @@
 from PackLab import monte_carlo, samplers
 from TypedUnit.units import ureg
-import matplotlib.pyplot as plt
-import numpy as np
+import plotly.graph_objects as go
 
 domain = monte_carlo.PackingDomain(
     length_x=6.0 * ureg.millimeter,
@@ -35,13 +34,15 @@ estimate_result = estimator.estimate(number_of_samples=10, maximum_pairs=10_000_
 mean_g_array = estimate_result.mean_g
 std_g_array = estimate_result.std_g
 
-plt.figure()
+figure = go.Figure()
+x = estimate_result.centers.to("millimeter").magnitude
 for i in range(2):
     for j in range(2):
         mean_g = mean_g_array[i, j, :]
         std_g = std_g_array[i, j, :]
 
-        plt.plot(mean_g, label=f"g_{i + 1}{j + 1}(r)")
-        plt.fill_between(np.arange(len(mean_g)), mean_g - std_g, mean_g + std_g, alpha=0.3)
-
-plt.show()
+        figure.add_scatter(x=x, y=mean_g - std_g, line_width=0, showlegend=False)
+        figure.add_scatter(x=x, y=mean_g + std_g, fill="tonexty", line_width=0, showlegend=False)
+        figure.add_scatter(x=x, y=mean_g, name=f"g_{i + 1}{j + 1}(r) ± SD")
+figure.update_layout(xaxis_title="Separation (mm)", yaxis_title="Pair correlation")
+figure.show()

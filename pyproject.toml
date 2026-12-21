@@ -42,10 +42,10 @@ classifiers = [
   "Topic :: Scientific/Engineering",
 ]
 dependencies = [
-    "matplotlib",
+    "scipy>=1.15",
     "plotly>=6.1.1",
-    "numpy",
-    "TypedUnit>=0.6.0,<0.7",
+    "numpy>=2",
+    "TypedUnit>=0.6.0,<1.1",
 ]
 
 [project.urls]
@@ -70,11 +70,11 @@ testing = ["martinpdes-maintenance[testing]"]
 documentation = [
     "MartinPdeS-docs",
     "kaleido>=1",
-    "PyMieSim>=6.0.4,<6.1",
+    "PyMieSim>=6.0.4,<6.4",
 ]
 
 scattering = [
-    "PyMieSim>=6.0.4,<6.1",
+    "PyMieSim>=6.0.4,<6.4",
 ]
 
 dev = ["martinpdes-maintenance[dev]"]

@@ -49,6 +49,33 @@ public:
         cell_to_sphere_indices_[cell_index].push_back(sphere_index);
     }
 
+    [[nodiscard]] bool matches_domain(const MCDomain &domain) const {
+        return domain.length_x == length_x_value_ && domain.length_y == length_y_value_ && domain.length_z == length_z_value_ && domain.use_periodic_boundaries == use_periodic_boundaries;
+    }
+
+    void move_sphere(std::size_t index, const Vector3d &previous, const Vector3d &candidate) {
+        const auto source = cell_index_from_position(previous);
+        const auto destination = cell_index_from_position(candidate);
+
+        if (CellIndexEqual{}(source, destination))
+            return;
+
+        // Insert before removal so allocation failure preserves the old membership.
+        auto &members = cell_to_sphere_indices_.at(source);
+        auto entry = std::find(members.begin(), members.end(), index);
+
+        if (entry == members.end())
+            throw std::logic_error("Moving sphere is missing from its source cell.");
+
+        // Rehashing preserves references to the mapped vectors.
+        cell_to_sphere_indices_[destination].push_back(index);
+        *entry = members.back();
+        members.pop_back();
+
+        if (members.empty())
+            cell_to_sphere_indices_.erase(source);
+    }
+
     std::vector<std::size_t> query_neighbor_sphere_indices(const Vector3d& center_position) const {
         return query_neighbor_sphere_indices(center_position, 1);
     }

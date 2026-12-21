@@ -10,7 +10,7 @@ software versions and thread settings when comparing measurements.
 """
 
 from time import perf_counter
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 import numpy as np
 from PackLab import analytical, ureg
 
@@ -35,12 +35,9 @@ for divisor in (5, 10, 15, 20):
     print(f"{len(grid)} wavenumbers: median {timings[-1]:.4f} s")
 
 # %%
-figure, axis = plt.subplots()
-axis.plot(counts, timings, "o-")
-axis.set(
-    xlabel="wavenumber points",
-    ylabel="median wall time (s)",
-    title="Grid resolution and evaluation cost",
-)
-axis.grid(alpha=0.2)
-figure.tight_layout()
+figure = go.Figure()
+figure.add_scatter(x=counts, y=timings, mode="lines+markers", name=None)
+figure.update_layout(xaxis_title="wavenumber points")
+figure.update_layout(yaxis_title="median wall time (s)")
+figure.update_layout(title="Grid resolution and evaluation cost")
+figure.show()

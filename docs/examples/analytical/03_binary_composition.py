@@ -8,7 +8,7 @@ contribute more volume per particle. These curves are equilibrium
 Percus--Yevick references, not RSA configurations.
 """
 
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 import numpy as np
 from PackLab import analytical, ureg
 
@@ -16,7 +16,7 @@ radii = np.array([0.1, 0.2]) * ureg.micrometer
 distances = np.linspace(0, 1.5, 200) * ureg.micrometer
 
 # %%
-figure, axis = plt.subplots()
+figure = go.Figure()
 for small_fraction in (0.25, 0.5, 0.75):
     domain = analytical.PercusYevickDomain(
         size=100 * ureg.micrometer,
@@ -29,8 +29,10 @@ for small_fraction in (0.25, 0.5, 0.75):
         radii=domain.radii,
         wavenumber="auto",
     ).compute(distances)
-    axis.plot(distances.magnitude, result.g[0, 1], label=f"small fraction = {small_fraction:.2f}")
-axis.set(xlabel="separation (µm)", ylabel=r"$g_{12}(r)$", title="Effect of mixture composition")
-axis.legend()
-axis.grid(alpha=0.2)
-figure.tight_layout()
+    figure.add_scatter(
+        x=distances.magnitude, y=result.g[0, 1], mode="lines", name=f"small fraction = {small_fraction:.2f}"
+    )
+figure.update_layout(xaxis_title="separation (µm)")
+figure.update_layout(yaxis_title="$g_{12}(r)$")
+figure.update_layout(title="Effect of mixture composition")
+figure.show()

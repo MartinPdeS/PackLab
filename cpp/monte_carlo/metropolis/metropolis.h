@@ -1,5 +1,6 @@
 #pragma once
 
+#include "monte_carlo/simulator/spatial_grid_index.h"
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -44,11 +45,7 @@ public:
     MetropolisStatistics statistics;
     std::vector<Vector3d> cumulative_displacements;
 
-    MetropolisSimulator(
-        std::shared_ptr<MCDomain> domain,
-        std::shared_ptr<SphereConfiguration> initial_configuration,
-        std::shared_ptr<MetropolisOptions> options
-    );
+    MetropolisSimulator(std::shared_ptr<MCDomain> domain, std::shared_ptr<SphereConfiguration> initial_configuration, std::shared_ptr<MetropolisOptions> options);
 
     /// Restore the supplied initial configuration and clear move statistics.
     void reset();
@@ -59,16 +56,27 @@ public:
     /// Run an explicit number of sweeps without resetting the current state.
     Result run_sweeps(std::size_t number_of_sweeps);
 
-    [[nodiscard]] std::shared_ptr<MetropolisOptions> get_options() const { return options; }
+    [[nodiscard]] std::shared_ptr<MetropolisOptions> get_options() const {
+        return options;
+    }
 
 private:
     std::shared_ptr<SphereConfiguration> initial_configuration;
     std::shared_ptr<MetropolisOptions> options;
     std::mt19937_64 random_generator;
 
+    std::unique_ptr<SpatialGridIndex> grid;
+    std::vector<std::size_t> neighbors;
+    std::vector<std::vector<std::size_t>> verlet_lists;
+    double skin = 0.0;
+
     void validate_initial_configuration() const;
-    [[nodiscard]] bool is_inside_nonperiodic_domain(const Vector3d& position, double radius) const;
-    [[nodiscard]] bool overlaps_another_sphere(std::size_t moved_index, const Vector3d& candidate) const;
-    [[nodiscard]] double squared_center_distance(const Vector3d& a, const Vector3d& b) const;
+
+    [[nodiscard]] bool is_inside_nonperiodic_domain(const Vector3d &position, double radius) const;
+
+    [[nodiscard]] bool overlaps_another_sphere(std::size_t moved_index, const Vector3d &candidate);
+
+    [[nodiscard]] double squared_center_distance(const Vector3d &a, const Vector3d &b) const;
+
     [[nodiscard]] Statistics result_statistics() const;
 };

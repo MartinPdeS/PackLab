@@ -16,6 +16,10 @@ class PercusYevickResult:
     def structure_factors(self) -> NDArray[np.float64]: ...
 
 class PercusYevickSolver:
+    @staticmethod
+    def from_packing(*, packing: Any, **grid: Any) -> "PercusYevickSolver": ...
+    @staticmethod
+    def from_mixture(*, mixture: Any, **options: Any) -> "PercusYevickSolver": ...
     def __init__(
         self,
         densities: Any,

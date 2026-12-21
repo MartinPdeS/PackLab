@@ -609,7 +609,7 @@ def test_plot_packing_runs():
     assert len(figure.data) == 2
 
 
-@patch("matplotlib.pyplot.show")
+@patch("plotly.graph_objects.Figure.show")
 def test_plot_pair_correlation_runs(patch):
     domain = monte_carlo.PackingDomain(
         4.0 * ureg.meter, 4.0 * ureg.meter, 4.0 * ureg.meter, use_periodic_boundaries=True
@@ -623,7 +623,7 @@ def test_plot_pair_correlation_runs(patch):
     result = monte_carlo.RSASimulator(domain, radius_sampler, options).run()
     figure = result.plot_pair_correlation(n_bins=16, maximum_pairs=10_000)
 
-    assert len(figure.axes) == 1
+    assert len(figure.data) > 0
 
 
 if __name__ == "__main__":

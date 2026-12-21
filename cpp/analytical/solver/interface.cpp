@@ -261,6 +261,13 @@ has fewer than eight samples per kernel oscillation. Use
             py::arg("samples_per_oscillation") = 12,
             "Create a Percus-Yevick solver."
         )
+        .def_static("from_mixture", [](py::object mixture, py::kwargs kwargs) {
+            return mixture.attr("percus_yevick")(**kwargs);
+        }, py::kw_only(), py::arg("mixture"), "Build a reference for a discrete Mixture.")
+        .def_static("from_packing", [](py::object packing, py::kwargs kwargs) {
+            auto mixture = py::module_::import("PackLab").attr("Mixture").attr("from_packing")(py::arg("packing") = packing);
+            return mixture.attr("percus_yevick")(**kwargs);
+        }, py::kw_only(), py::arg("packing"), "Use occupied species and measured geometric volume fraction.")
         .def_static(
             "from_composition",
             &make_composition_solver,

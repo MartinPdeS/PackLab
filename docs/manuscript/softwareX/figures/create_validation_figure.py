@@ -3,12 +3,12 @@
 from pathlib import Path
 import warnings
 
-import matplotlib.pyplot as plt
-from matplotlib.axes import Axes
+from plotly.subplots import make_subplots
+import plotly.graph_objects as go
 import numpy as np
 
 from PackLab import analytical, ureg
-from manuscript_style import LEGEND_FONT_SIZE, MANUSCRIPT_WIDTH, style_axes
+from manuscript_style import MANUSCRIPT_WIDTH, add_convergence, export, finish
 
 
 OUTPUT_DIRECTORY = Path(__file__).parent
@@ -44,10 +44,7 @@ def make_mixture_domain() -> analytical.PercusYevickDomain:
 
 def distances():
     """Return the common radial evaluation grid."""
-    return (
-        np.linspace(0.0, MAXIMUM_DISTANCE.to("micrometer").magnitude, NUMBER_OF_RADIAL_POINTS)
-        * ureg.micrometer
-    )
+    return np.linspace(0.0, MAXIMUM_DISTANCE.to("micrometer").magnitude, NUMBER_OF_RADIAL_POINTS) * ureg.micrometer
 
 
 def solve(distances, *, wavenumber="auto"):
@@ -90,89 +87,12 @@ def grid_convergence(radial_distances, reference) -> tuple[np.ndarray, np.ndarra
     return np.asarray(SAMPLES_PER_OSCILLATION), np.asarray(errors)
 
 
-def plot_binary_mixture(axes: Axes, radial_distances, result) -> None:
-    """Show the three unique partial correlations of the binary mixture."""
-    distances_um = radial_distances.to("micrometer").magnitude
-    for (i, j), label, colour in zip(PAIR_INDICES, PAIR_LABELS, PAIR_COLOURS, strict=True):
-        axes.plot(distances_um, result.g[i, j], color=colour, linewidth=1.8, label=label)
-
-    for contact, colour in zip(
-        (2 * PARTICLE_RADII[0], PARTICLE_RADII.sum(), 2 * PARTICLE_RADII[1]),
-        PAIR_COLOURS,
-        strict=True,
-    ):
-        axes.axvline(contact.to("micrometer").magnitude, color=colour, linestyle=":", linewidth=1.0)
-
-    axes.axhline(1.0, color="#94a3b8", linestyle="--", linewidth=0.9)
-    axes.set(
-        xlim=(0.0, MAXIMUM_DISTANCE.to("micrometer").magnitude),
-        ylim=(0.0, 2.8),
-        xlabel=r"separation $r$ (µm)",
-        ylabel=r"partial $g_{ij}(r)$",
-    )
-    axes.legend(frameon=True, fontsize=LEGEND_FONT_SIZE, loc="upper right", ncols=3)
-    style_axes(axes)
-
-
-def plot_auto_residual(axes: Axes, radial_distances, automatic, reference) -> None:
-    """Show a readable local error measure for the automatic solution."""
-    distances_um = radial_distances.to("micrometer").magnitude
-    bin_size = 10
-    usable_size = (len(distances_um) // bin_size) * bin_size
-    binned_distances = distances_um[:usable_size].reshape(-1, bin_size).mean(axis=1)
-    for (i, j), label, colour in zip(PAIR_INDICES, PAIR_LABELS, PAIR_COLOURS, strict=True):
-        difference = automatic.g[i, j] - reference.g[i, j]
-        local_rms = np.sqrt(np.mean(difference[:usable_size].reshape(-1, bin_size) ** 2, axis=1))
-        # The solver enforces the hard core exactly, so residuals there are
-        # identically zero and cannot be represented on a logarithmic axis.
-        nonzero = local_rms > 1e-14
-        axes.semilogy(
-            binned_distances[nonzero],
-            local_rms[nonzero],
-            color=colour,
-            linewidth=1.5,
-            label=label,
-        )
-
-    axes.set(
-        xlim=(0.0, MAXIMUM_DISTANCE.to("micrometer").magnitude),
-        xlabel=r"separation $r$ (µm)",
-        ylabel=r"local RMS difference in $g_{ij}(r)$",
-    )
-    axes.legend(frameon=True, fontsize=LEGEND_FONT_SIZE, loc="upper right", ncols=3)
-    style_axes(axes)
-    axes.grid(alpha=0.18, which="both")
-
-
-def plot_convergence(axes: Axes, radial_distances, reference) -> None:
-    """Show convergence to the independently specified refined grid."""
-    samples, errors = grid_convergence(radial_distances, reference)
-    axes.semilogy(samples, errors, "o-", color="#d97706", linewidth=1.8, markersize=4.5)
-    axes.axvline(
-        WARNING_THRESHOLD, color="#b91c1c", linestyle="--", linewidth=1.1, label="warning threshold"
-    )
-    axes.axvline(
-        AUTOMATIC_GRID_DEFAULT,
-        color="#1677b8",
-        linestyle="--",
-        linewidth=1.1,
-        label="automatic default",
-    )
-    axes.set(
-        xlabel="samples per sinc-kernel oscillation",
-        ylabel=r"RMS difference in $g_{ij}(r)$",
-    )
-    axes.legend(frameon=True, fontsize=LEGEND_FONT_SIZE, loc="upper right")
-    style_axes(axes)
-    axes.grid(alpha=0.18, which="both")
-
-
 def plot(
     *,
     show: bool = True,
     figsize: tuple[float, float] = (MANUSCRIPT_WIDTH, 3.38),
     title: str | None = DEFAULT_TITLE,
-) -> plt.Figure:
+) -> go.Figure:
     """Create the complete manuscript validation figure.
 
     The panels respectively demonstrate binary-mixture output, local agreement
@@ -182,26 +102,35 @@ def plot(
     automatic = solve(radial_distances)
     reference = refined_result(radial_distances)
 
-    figure, axes = plt.subplots(1, 3, figsize=figsize, constrained_layout=True)
-    figure.set_facecolor("white")
-    plot_binary_mixture(axes[0], radial_distances, automatic)
-    plot_auto_residual(axes[1], radial_distances, automatic, reference)
-    plot_convergence(axes[2], radial_distances, reference)
-    if title is not None:
-        figure.suptitle(title, fontsize=15, fontweight="bold", color="#102a43")
-    if show:
-        plt.show()
-    return figure
-
-
-def main() -> None:
-    """Write the validation figure as editable SVG and manuscript PDF files."""
-    with plt.style.context("default"):
-        figure = plot(show=True)
-        figure.savefig(OUTPUT_DIRECTORY / "validation_figure.png", bbox_inches="tight")
-        # figure.savefig(OUTPUT_DIRECTORY / "validation_figure.svg", bbox_inches="tight")
-        # figure.savefig(OUTPUT_DIRECTORY / "validation_figure.pdf", bbox_inches="tight")
+    figure = make_subplots(rows=1, cols=3, subplot_titles=["Partial g", "Local RMS", "PY refinement"])
+    x = radial_distances.to("micrometer").magnitude
+    for pair, label, color in zip(PAIR_INDICES, PAIR_LABELS, PAIR_COLOURS):
+        figure.add_scatter(x=x, y=automatic.g[pair], name=label, line_color=color, row=1, col=1)
+        residual = automatic.g[pair] - reference.g[pair]
+        rms = np.sqrt(np.mean(residual.reshape(-1, 10) ** 2, axis=1))
+        valid = rms > 1e-14
+        figure.add_scatter(
+            x=x.reshape(-1, 10).mean(axis=1)[valid],
+            y=rms[valid],
+            line_color=color,
+            showlegend=False,
+            row=1,
+            col=2,
+        )
+    figure.update_xaxes(title="Separation (µm)")
+    figure.update_yaxes(type="log", row=1, col=2)
+    samples, errors = grid_convergence(radial_distances, reference)
+    add_convergence(
+        figure=figure,
+        samples=samples,
+        errors=errors,
+        row=1,
+        column=3,
+        threshold=WARNING_THRESHOLD,
+        default=AUTOMATIC_GRID_DEFAULT,
+    )
+    return finish(figure=figure, figsize=figsize, title=title, show=show)
 
 
 if __name__ == "__main__":
-    main()
+    export(figure=plot(show=False), name="validation_figure")

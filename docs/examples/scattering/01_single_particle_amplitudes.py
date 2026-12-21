@@ -7,7 +7,7 @@ scattering cross section. This example uses PackLab's optional PyMieSim
 integration and does not require a packing configuration.
 """
 
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 import numpy as np
 
 from PackLab import scattering, ureg
@@ -32,7 +32,8 @@ dataset = scattering.compute_scattering_amplitudes(
 # -----------------------------------------------------------
 
 figure = dataset[0].plot()
-_ = figure.suptitle("Amplitude functions for a 150 nm sphere")
+figure.update_layout(title="Amplitude functions for a 150 nm sphere")
+figure.show()
 
 
 # %%
@@ -42,16 +43,14 @@ _ = figure.suptitle("Amplitude functions for a 150 nm sphere")
 dataset.process()
 
 # %%
-figure, axis = plt.subplots(figsize=(6, 4))
-_ = axis.plot(
-    diameters.to("nanometer").magnitude,
-    dataset.Csca.to("nanometer**2").magnitude,
-    "o-",
+figure = go.Figure()
+figure.add_scatter(
+    x=diameters.to("nanometer").magnitude,
+    y=dataset.Csca.to("nanometer**2").magnitude,
+    mode="lines+markers",
+    name=None,
 )
-_ = axis.set(
-    xlabel="sphere diameter (nm)",
-    ylabel=r"scattering cross section (nm$^2$)",
-    title="Single-particle scattering cross section",
-)
-axis.grid(alpha=0.25)
-figure.tight_layout()
+figure.update_layout(xaxis_title="sphere diameter (nm)")
+figure.update_layout(yaxis_title="scattering cross section (nm$^2$)")
+figure.update_layout(title="Single-particle scattering cross section")
+figure.show()

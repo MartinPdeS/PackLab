@@ -2,7 +2,7 @@
 
 from pathlib import Path
 from runpy import run_path
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 import numpy as np
 from PackLab import analytical, monte_carlo, samplers, ureg
 
@@ -35,7 +35,6 @@ def create_rsa_packing_figure() -> None:
     figure.write_image(OUTPUT_DIRECTORY / "readme_rsa_packing.png", width=800, height=680, scale=2)
 
 
-
 def create_percus_yevick_figure() -> None:
     """Save partial pair correlations for a binary PY hard-sphere mixture."""
     radii = np.array([75, 140]) * ureg.nanometer
@@ -48,20 +47,16 @@ def create_percus_yevick_figure() -> None:
     result = solver.compute(distances=distances)
     pair_correlations = result.pair_correlations
 
-    figure, axis = plt.subplots(figsize=(5.2, 4.4))
+    figure = go.Figure()
     for i, j, label in ((0, 0, r"$g_{11}$"), (0, 1, r"$g_{12}$"), (1, 1, r"$g_{22}$")):
-        _ = axis.plot(distances.to("micrometer").magnitude, pair_correlations[i, j], label=label)
+        figure.add_scatter(
+            x=distances.to("micrometer").magnitude, y=pair_correlations[i, j], mode="lines", name=label
+        )
 
-    _ = axis.set(
-        xlabel=r"separation $r$ ($\mu$m)",
-        ylabel=r"partial correlation $g_{ij}(r)$",
-        title="Binary Percus--Yevick mixture",
-    )
-    _ = axis.legend()
-    axis.grid(alpha=0.2)
-    figure.tight_layout()
-    figure.savefig(OUTPUT_DIRECTORY / "readme_percus_yevick.png", dpi=180, bbox_inches="tight")
-    plt.close(figure)
+    figure.update_layout(xaxis_title="separation $r$ ($\\mu$m)")
+    figure.update_layout(yaxis_title="partial correlation $g_{ij}(r)$")
+    figure.update_layout(title="Binary Percus--Yevick mixture")
+    figure.write_image(OUTPUT_DIRECTORY / "readme_percus_yevick.png", scale=2)
 
 
 def create_metropolis_figure() -> None:
@@ -98,8 +93,7 @@ def create_scattering_comparison_figure() -> None:
     """Save the gallery comparison of independent and structure-corrected scattering."""
     example = OUTPUT_DIRECTORY.parent / "examples/scattering/02_structure_factor_phase_function.py"
     figure = run_path(str(example))["figure"]
-    figure.savefig(OUTPUT_DIRECTORY / "readme_scattering_comparison.png", dpi=180)
-    plt.close(figure)
+    figure.write_image(OUTPUT_DIRECTORY / "readme_scattering_comparison.png", scale=2)
 
 
 if __name__ == "__main__":

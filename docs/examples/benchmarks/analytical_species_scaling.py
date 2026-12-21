@@ -12,9 +12,10 @@ verify convergence separately before using it in a scientific calculation.
 The reported median of seven runs includes result construction. Timings depend
 on hardware, compiler, package versions and thread settings.
 """
+
 from time import perf_counter
 
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 import numpy as np
 
 from PackLab import analytical, ureg
@@ -51,12 +52,9 @@ for count in class_counts:
     print(f"{count} classes, {len(wavenumber)} wavenumbers: {medians[-1]:.4f} s")
 
 # %%
-figure, axis = plt.subplots()
-axis.plot(class_counts, medians, "o-")
-axis.set(
-    xlabel="radius classes",
-    ylabel="median wall time (s)",
-    title="Percus--Yevick mixture-size scaling",
-)
-axis.grid(alpha=0.2)
-figure.tight_layout()
+figure = go.Figure()
+figure.add_scatter(x=class_counts, y=medians, mode="lines+markers", name=None)
+figure.update_layout(xaxis_title="radius classes")
+figure.update_layout(yaxis_title="median wall time (s)")
+figure.update_layout(title="Percus--Yevick mixture-size scaling")
+figure.show()
