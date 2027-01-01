@@ -70,11 +70,11 @@ testing = ["martinpdes-maintenance[testing]"]
 documentation = [
     "MartinPdeS-docs",
     "kaleido>=1",
-    "PyMieSim>=6.0.4,<6.4",
+    "PyMieSim>=6.0.4,<7.1",
 ]
 
 scattering = [
-    "PyMieSim>=6.0.4,<6.4",
+    "PyMieSim>=6.0.4,<7.1",
 ]
 
 dev = ["martinpdes-maintenance[dev]"]
